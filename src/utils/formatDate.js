@@ -3,6 +3,7 @@ export function formatDate(isoString, locale = "uk") {
     uk: "uk-UA",
     en: "en-US",
     de: "de-DE",
+    pl: "pl-PL",
   };
   const localeStr = localeMap[locale] || "uk-UA";
   return new Date(isoString).toLocaleDateString(localeStr, {

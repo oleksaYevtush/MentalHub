@@ -79,7 +79,7 @@ export default function Navbar() {
             role="group"
             aria-label="Language"
           >
-            {(supportedLanguages || ["uk", "en", "de"]).map((lang) => (
+            {(supportedLanguages || ["uk", "en", "de", "pl"]).map((lang) => (
               <button
                 key={lang}
                 type="button"
@@ -171,9 +171,9 @@ export default function Navbar() {
           </div>
 
           <div className="pt-2 flex items-center justify-between text-xs text-muted">
-            <span>Мова / Language:</span>
+            <span>{t("navbar.languageLabel")}</span>
             <div className="flex items-center bg-surfaceSubtle p-0.5 rounded-lg border border-default">
-              {(supportedLanguages || ["uk", "en", "de"]).map((lang) => (
+              {(supportedLanguages || ["uk", "en", "de", "pl"]).map((lang) => (
                 <button
                   key={lang}
                   type="button"

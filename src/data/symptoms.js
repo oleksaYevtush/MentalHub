@@ -673,6 +673,231 @@ const symptomsData = {
       },
     },
   ],
+
+  pl: [
+    {
+      id: "anxiety",
+      icon: "⚡",
+      title: "Lęk",
+      short: "Ciągłe napięcie, wyczekiwanie zagrożenia, trudność z rozluźnieniem się.",
+      color: "from-amber-50/90 to-yellow-50/70 border-amber-200 hover:border-amber-400 dark:from-amber-950/25 dark:to-yellow-950/15 dark:border-amber-500/30 dark:hover:border-amber-400/60 dark:bg-[#181424]",
+      iconBg: "bg-amber-100 dark:bg-amber-900/40",
+      accentColor: "text-amber-800 dark:text-amber-300",
+      badgeColor: "bg-amber-100 text-amber-900 dark:bg-amber-900/40 dark:text-amber-200",
+      meaning: {
+        title: "Co to może oznaczać",
+        content: [
+          "Lęk jest naturalną reakcją organizmu na zagrożenie. Podczas wojny układ nerwowy przechodzi w tryb «stałej gotowości bojowej», nawet gdy nie ma bezpośredniego niebezpieczeństwa.",
+          "To nie słabość ani wada. Twoje ciało próbuje cię chronić, wydzielając adrenalinę i kortyzol, abyś był/a gotowy/a do reakcji.",
+          "Problem pojawia się wtedy, gdy lęk staje się chroniczny i utrudnia sen, jedzenie, pracę lub relacje.",
+        ],
+      },
+      actions: {
+        title: "Co możesz zrobić od razu",
+        items: [
+          { icon: "🫁", text: "Wypróbuj ćwiczenie oddechowe 4-7-8: wdech przez 4 sekundy, zatrzymanie na 7, powolny wydech przez 8. Powtórz 4 razy." },
+          { icon: "🦶", text: "Uziemienie «5-4-3-2-1»: znajdź wzrokiem 5 rzeczy wokół, dotknij 4 faktur, usłysz 3 dźwięki, poczuj 2 zapachy, weź 1 głęboki oddech." },
+          { icon: "📵", text: "Ogranicz wiadomości: wyznacz 2 stałe okna w ciągu dnia (np. 10:00 i 18:00) na sprawdzenie informacji, maksymalnie po 20 minut." },
+          { icon: "🚶", text: "Ruch fizyczny: spacer, lekkie rozciąganie lub sprzątanie pomagają rozładować nadmiar hormonów stresu." },
+          { icon: "☕", text: "Ogranicz kofeinę: kawa i napoje energetyczne nasilają objawy lękowe, imitując fizjologiczne reakcje paniki." },
+        ],
+      },
+      help: {
+        title: "Kiedy warto poszukać pomocy",
+        items: [
+          "Lęk utrzymuje się tygodniami i nie słabnie nawet w bezpiecznym otoczeniu",
+          "Pojawiają się ataki paniki (nagłe kołatanie serca, duszność, lęk przed śmiercią)",
+          "Lęk uniemożliwia wyjście z domu, pracę lub dbanie o podstawowe potrzeby",
+          "Pojawiają się natrętne myśli, których nie sposób zatrzymać",
+        ],
+      },
+    },
+    {
+      id: "exhaustion",
+      icon: "🔋",
+      title: "Wyczerpanie",
+      short: "Ciągłe zmęczenie, brak sił nawet na proste czynności, poczucie «pustki».",
+      color: "from-blue-50/90 to-sky-50/70 border-blue-200 hover:border-blue-400 dark:from-blue-950/25 dark:to-sky-950/15 dark:border-blue-500/30 dark:hover:border-blue-400/60 dark:bg-[#181424]",
+      iconBg: "bg-blue-100 dark:bg-blue-900/40",
+      accentColor: "text-blue-800 dark:text-blue-300",
+      badgeColor: "bg-blue-100 text-blue-900 dark:bg-blue-900/40 dark:text-blue-200",
+      meaning: {
+        title: "Co to może oznaczać",
+        content: [
+          "Wyczerpanie emocjonalne i fizyczne jest skutkiem długotrwałego funkcjonowania w warunkach chronicznego stresu. Organizm po prostu wyczerpał swoje rezerwy energii adaptacyjnej.",
+          "Wyczerpanie bywa mylone z lenistwem, ale to zupełnie różne stany: lenistwo jest wtedy, gdy się nie chce, a wyczerpanie — gdy bardzo się chce, ale fizycznie brakuje zasobów.",
+          "To naturalny sygnał ciała: «Zatrzymaj się. Potrzebuję regeneracji».",
+        ],
+      },
+      actions: {
+        title: "Co możesz zrobić",
+        items: [
+          { icon: "🛑", text: "Zalegalizuj odpoczynek: pozwól sobie nic nie robić bez poczucia winy. Odpoczynek to nie nagroda, lecz podstawowa potrzeba." },
+          { icon: "📋", text: "Skróć listę spraw do 1–3 priorytetów dziennie. Małe sukcesy przywracają poczucie sprawczości." },
+          { icon: "🍽️", text: "Zadbaj o podstawy: jedzenie, woda, sen. W stanie wyczerpania ciało często ignoruje głód i pragnienie." },
+          { icon: "🌿", text: "Znajdź małą «ładowarkę» — coś, co daje choć trochę sił: muzyka, natura, kawa w ciszy." },
+          { icon: "🤝", text: "Poproś o pomoc. Wyczerpana osoba nie musi radzić sobie ze wszystkim sama." },
+        ],
+      },
+      help: {
+        title: "Kiedy warto poszukać pomocy",
+        items: [
+          "Zmęczenie nie mija nawet po odpoczynku i trwa dłużej niż miesiąc",
+          "Pojawiają się trudności z wykonywaniem podstawowych czynności higienicznych",
+          "Wyczerpaniu towarzyszy poczucie beznadziei lub obojętności wobec wszystkiego",
+          "Występuje wyraźna utrata wagi, apetytu lub gwałtowne zaburzenia snu",
+        ],
+      },
+    },
+    {
+      id: "sleep",
+      icon: "🌙",
+      title: "Problemy ze snem",
+      short: "Trudności z zasypianiem, nocne wybudzenia lub ciągłe niewyspanie.",
+      color: "from-indigo-50/90 to-blue-50/70 border-indigo-200 hover:border-indigo-400 dark:from-indigo-950/25 dark:to-blue-950/15 dark:border-indigo-500/30 dark:hover:border-indigo-400/60 dark:bg-[#181424]",
+      iconBg: "bg-indigo-100 dark:bg-indigo-900/40",
+      accentColor: "text-indigo-800 dark:text-indigo-300",
+      badgeColor: "bg-indigo-100 text-indigo-900 dark:bg-indigo-900/40 dark:text-indigo-200",
+      meaning: {
+        title: "Co to może oznaczać",
+        content: [
+          "Zaburzenia snu to jeden z najczęstszych objawów stresu i lęku. Układ nerwowy pozostający w stanie czuwania «nie pozwala» ciału się rozluźnić.",
+          "Możliwe przyczyny: natłok lękowych myśli przed snem, nadmierne pobudzenie układu nerwowego, rozregulowany rytm dnia.",
+          "Chroniczny niedobór snu z kolei wzmacnia lęk i wyczerpanie — powstaje błędne koło.",
+        ],
+      },
+      actions: {
+        title: "Co możesz zrobić",
+        items: [
+          { icon: "🕯️", text: "Trzymaj się stałego rytmu: kładź się i wstawaj o tej samej porze, także w weekendy." },
+          { icon: "📵", text: "Na godzinę przed snem odłóż telefon. Niebieskie światło i wiadomości blokują wydzielanie melatoniny." },
+          { icon: "🛁", text: "Wieczorny rytuał: ciepła kąpiel, spokojna muzyka lub książka dają mózgowi sygnał do wyciszenia." },
+          { icon: "🫁", text: "Technika 4-7-8 lub progresywna relaksacja mięśni przed snem obniżają pobudzenie." },
+          { icon: "📓", text: "Zapisz dręczące myśli w notesie przed snem — to pomaga «odciążyć» głowę." },
+        ],
+      },
+      help: {
+        title: "Kiedy warto poszukać pomocy",
+        items: [
+          "Problemy ze snem utrzymują się dłużej niż miesiąc mimo dbania o higienę snu",
+          "Powtarzają się koszmary nocne lub sny o traumatycznych wydarzeniach",
+          "Senność w ciągu dnia zagraża pracy lub bezpieczeństwu (zwłaszcza za kierownicą)",
+          "Sen od dłuższego czasu nie przynosi żadnej regeneracji",
+        ],
+      },
+    },
+    {
+      id: "anger",
+      icon: "🔴",
+      title: "Złość i drażliwość",
+      short: "Irytują cię ludzie, dźwięki lub sytuacje, które wcześniej nie przeszkadzały.",
+      color: "from-rose-50/90 to-red-50/70 border-rose-200 hover:border-rose-400 dark:from-rose-950/25 dark:to-red-950/15 dark:border-rose-500/30 dark:hover:border-rose-400/60 dark:bg-[#181424]",
+      iconBg: "bg-rose-100 dark:bg-rose-900/40",
+      accentColor: "text-rose-800 dark:text-rose-300",
+      badgeColor: "bg-rose-100 text-rose-900 dark:bg-rose-900/40 dark:text-rose-200",
+      meaning: {
+        title: "Co to może oznaczać",
+        content: [
+          "Złość to naturalna reakcja na niesprawiedliwość, stratę lub bezsilność. W czasie wojny złość często przykrywa strach albo ból.",
+          "Wzmożona drażliwość bywa objawem przewlekłego stresu i wyczerpania zasobów psychicznych.",
+          "Ważne: złość na sytuację jest zrozumiała. Jeśli jednak zaczyna być kierowana na bliskich, to sygnał, by zadbać o własne granice i regenerację.",
+        ],
+      },
+      actions: {
+        title: "Co możesz zrobić",
+        items: [
+          { icon: "⏸️", text: "Pauza: gdy czujesz wybuch złości — zatrzymaj się, policz powoli do 10 i zrób głęboki wydech." },
+          { icon: "🏃", text: "Rozładowanie ruchem: złość to zmobilizowana energia. Szybki spacer lub bieg pomagają ją rozładować." },
+          { icon: "✍️", text: "Przelej złość na papier — opisz wszystko, co cię denerwuje, a potem zniszcz kartkę." },
+          { icon: "💬", text: "Nazwij swój stan: powiedzenie «Jestem teraz bardzo spięty/a» zmniejsza wewnętrzne ciśnienie." },
+          { icon: "🔍", text: "Zapytaj siebie, co kryje się pod złością — często jest to lęk, zmęczenie lub bezradność." },
+        ],
+      },
+      help: {
+        title: "Kiedy warto poszukać pomocy",
+        items: [
+          "Złość wymyka się spod kontroli i niszczy relacje lub prowadzi do krzywdzenia siebie",
+          "Pojawiają się myśli lub impulsy do przemocy fizycznej",
+          "Złości towarzyszy długotrwałe poczucie nienawiści do siebie lub innych",
+          "Drażliwość nasiliła się gwałtownie po konkretnym traumatycznym zdarzeniu",
+        ],
+      },
+    },
+    {
+      id: "apathy",
+      icon: "🩵",
+      title: "Obojętność i odrętwienie",
+      short: "Jakby nic nie cieszyło i nie chciało się niczego robić.",
+      color: "from-cyan-50/90 to-sky-50/70 border-cyan-200 hover:border-cyan-400 dark:from-cyan-950/25 dark:to-sky-950/15 dark:border-cyan-500/30 dark:hover:border-cyan-400/60 dark:bg-[#181424]",
+      iconBg: "bg-cyan-100 dark:bg-cyan-900/40",
+      accentColor: "text-cyan-800 dark:text-cyan-300",
+      badgeColor: "bg-cyan-100 text-cyan-900 dark:bg-cyan-900/40 dark:text-cyan-200",
+      meaning: {
+        title: "Co to może oznaczać",
+        content: [
+          "Obojętność albo «emocjonalne odrętwienie» to mechanizm obronny. Gdy bólu lub strachu jest za dużo, mózg tymczasowo «wyłącza» emocje.",
+          "Może to być objaw wypalenia lub dysocjacji po silnych wstrząsach.",
+          "Obojętność nie jest cechą charakteru. To tymczasowy pancerz ochronny psychiki.",
+        ],
+      },
+      actions: {
+        title: "Co możesz zrobić",
+        items: [
+          { icon: "🌱", text: "Zacznij od mikrokroków: nie «posprzątać całe mieszkanie», lecz «umyć jeden kubek»." },
+          { icon: "☀️", text: "Wychodź na światło dzienne na 10–15 minut każdego dnia — to biologicznie reguluje nastrój." },
+          { icon: "📞", text: "Utrzymuj prosty kontakt z bliskimi, nawet jeśli wydaje się, że nie masz na to sił." },
+          { icon: "🎯", text: "Zrób jedną drobną rzecz dla kogoś innego, by poczuć odrobinę sprawczości." },
+          { icon: "🎵", text: "Muzyka i bodźce dotykowe delikatnie pomagają wrócić do kontaktu z ciałem." },
+        ],
+      },
+      help: {
+        title: "Kiedy warto poszukać pomocy",
+        items: [
+          "Obojętność trwa bez zmian dłużej niż dwa tygodnie",
+          "Pojawiają się myśli, że lepiej byłoby nie istnieć",
+          "Przestajesz dbać o jedzenie, picie lub sen",
+          "Towarzyszy temu poczucie całkowitego oderwania od rzeczywistości",
+        ],
+      },
+    },
+    {
+      id: "concentration",
+      icon: "🟣",
+      title: "Problemy z koncentracją",
+      short: "Trudno czytać, pracować, zapamiętywać lub doprowadzać sprawy do końca.",
+      color: "from-purple-50/90 to-violet-50/70 border-purple-200 hover:border-purple-400 dark:from-purple-950/25 dark:to-violet-950/15 dark:border-purple-500/30 dark:hover:border-purple-400/60 dark:bg-[#181424]",
+      iconBg: "bg-purple-100 dark:bg-purple-900/40",
+      accentColor: "text-purple-800 dark:text-purple-300",
+      badgeColor: "bg-purple-100 text-purple-900 dark:bg-purple-900/40 dark:text-purple-200",
+      meaning: {
+        title: "Co to może oznaczać",
+        content: [
+          "W przewlekłym stresie kora przedczołowa otrzymuje mniej zasobów, ponieważ mózg jest zajęty skanowaniem zagrożeń.",
+          "Trudności ze skupieniem i wrażenie «mgły mózgowej» to neurobiologiczna reakcja na długotrwałe niebezpieczeństwo.",
+          "To naturalna właściwość mózgu w warunkach niepewności, a nie utrata inteligencji.",
+        ],
+      },
+      actions: {
+        title: "Co możesz zrobić",
+        items: [
+          { icon: "⏱️", text: "Technika Pomodoro: 25 minut skupienia → 5 minut pełnego odpoczynku od ekranu." },
+          { icon: "📝", text: "Zapisuj wszystko, co ważne — nie przeciążaj pamięci roboczej." },
+          { icon: "📵", text: "Wyłącz rozpraszające powiadomienia i serwisy informacyjne na czas pracy." },
+          { icon: "🧩", text: "Dziel duże zadania na najmniejsze, konkretne etapy." },
+          { icon: "💧", text: "Pij wodę i dbaj o sen — nawet lekkie odwodnienie wyraźnie obniża sprawność myślenia." },
+        ],
+      },
+      help: {
+        title: "Kiedy warto poszukać pomocy",
+        items: [
+          "«Mgła w głowie» utrzymuje się miesiącami i nie ustępuje po odpoczynku",
+          "Problemy z koncentracją zagrażają bezpieczeństwu lub pracy",
+          "Pojawiają się wyraźne luki w pamięci dotyczące niedawnych wydarzeń",
+          "Objawy pojawiły się nagle po silnym wstrząsie psychicznym",
+        ],
+      },
+    },
+  ],
 };
 
 export const getSymptoms = (locale = "uk") => {

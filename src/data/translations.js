@@ -30,7 +30,8 @@ export const translations = {
       moodTracker: "Трекер настрою",
       sos: "SOS Допомога",
       hotlineLabel: "Гаряча лінія допомоги:",
-      hotlineTooltip: "Безкоштовна психологічна підтримка"
+      hotlineTooltip: "Безкоштовна психологічна підтримка",
+      languageLabel: "Мова:"
     },
     hero: {
       masthead: "Простір взаємопідтримки під час війни",
@@ -233,14 +234,19 @@ export const translations = {
       context2: "Офіційні звернення до служб підтримки",
       context3: "Оцінка потенційної потреби (ВООЗ)",
       protocolBadge: "ПРОТОКОЛ",
+      protocol: "ПРОТОКОЛ",
       integrationNote: "Практика для інтеграції",
+      practice: "Практика для інтеграції",
       basicTools: "3 базові інструменти"
     },
     stats: {
       anxiety: "українців відчувають хронічну тривогу",
+      anxietyContext: "Опитування Gradus Research / МОЗ",
       support: "людей потребують психологічної підтримки",
+      supportContext: "Офіційні звернення до служб підтримки",
       ptsdNumber: "1 з 5",
-      ptsd: "має симптоми ПТСР"
+      ptsd: "має симптоми ПТСР",
+      ptsdContext: "Оцінка потенційної потреби (ВООЗ)"
     },
     tips: {
       heading: "Поради для сьогодні",
@@ -287,7 +293,20 @@ export const translations = {
       progress: "Запитання {num} з {total}",
       next: "Далі",
       retake: "Пройти ще раз",
+      backHome: "Повернутися на головну",
       resultTitle: "Твій результат",
+      resultTag: "Результат скринінгу",
+      localAnalysis: "Локальний аналіз",
+      interpretationTitle: "Інтерпретація та рекомендації:",
+      nextStepsTitle: "Рекомендовані наступні кроки:",
+      stepBreathingTitle: "🌬️ Дихальне святилище",
+      stepBreathingDesc: "Швидке зниження пульсу через техніку 4-7-8",
+      stepTrackerTitle: "📓 Щоденник емоцій",
+      stepTrackerDesc: "Зафіксуй свій стан і думки без оцінок",
+      highLevelWarning: "Твій рівень виснаження високий",
+      highLevelText: "Не залишайся наодинці з цим станом. Звернись за безкоштовною підтримкою.",
+      sliderNever: "0 (Зовсім ні)",
+      sliderAlways: "4 (Постійно)",
       labels: {
         never: "Ніколи",
         rarely: "Рідко",
@@ -377,7 +396,16 @@ export const translations = {
       totalEntries: "Всього записів: {count}",
       historyTitle: "Історія спостережень",
       placeholder: "Коротка замітка (за бажанням)...",
+      contextTitle: "Контекст дня (обери за бажанням):",
       save: "Зберегти",
+      saved: "Зафіксовано в хроніці",
+      moodScale: {
+        1: "Виснаження",
+        2: "Тривога",
+        3: "Заціпеніння",
+        4: "Проблиски",
+        5: "Опора"
+      },
       tags: {
         siren: "🚨 Сирена / Обстріл",
         insomnia: "💤 Безсоння",
@@ -413,17 +441,28 @@ export const translations = {
     },
     footer: {
       description: "Платформа психоемоційної підтримки та документування досвіду українців під час повномасштабної війни. Створено для відновлення внутрішнього ресурсу та взаємної солідарності.",
+      tagline: "Платформа психоемоційної підтримки та документування досвіду українців під час повномасштабної війни. Створено для відновлення внутрішнього ресурсу та взаємної солідарності.",
       confidentiality: "🛡️ Повна конфіденційність: твої записи, тести та настрій зберігаються лише на твоєму пристрої.",
+      privacyNote: "🛡️ Повна конфіденційність: твої записи, тести та настрій зберігаються лише на твоєму пристрої.",
       hotlinesTitle: "Цілодобові гарячі лінії (Україна)",
       psychHelp: "Психологічна допомога:",
-      lifeline: "Запобігання кризам / Lifeline:",
+      psychologicalHelp: "Психологічна допомога",
+      lifeline: "Запобігання кризам / Lifeline",
       veteranSupport: "Підтримка ветеранів та сімей:",
+      veteransSupport: "Підтримка ветеранів та сімей",
       sectionsTitle: "Розділи платформи",
       secStories: "• Хроніки тихих історій",
       secAtlas: "• Психосоматичний атлас",
       secBreathing: "• Дихальне святилище",
       secSymptoms: "• Реєстр психологічних станів",
       secTips: "• Барометр та щоденні опори",
+      silentStories: "Хроніки тихих історій",
+      psychosomaticAtlas: "Психосоматичний атлас",
+      breathingSanctuary: "Дихальне святилище",
+      psychologicalStates: "Реєстр психологічних станів",
+      barometer: "Барометр та щоденні опори",
+      glory: "Слава Україні! 🇺🇦",
+      stayStrong: "Тримаємо стрій",
       copyright: "© 2022—2026 MentalHub • Платформа психоемоційної стійкості"
     }
   },
@@ -459,7 +498,8 @@ export const translations = {
       moodTracker: "Mood Tracker",
       sos: "SOS Help",
       hotlineLabel: "Help hotline:",
-      hotlineTooltip: "Free psychological support"
+      hotlineTooltip: "Free psychological support",
+      languageLabel: "Language:"
     },
     hero: {
       masthead: "Mutual support space during wartime",
@@ -662,14 +702,19 @@ export const translations = {
       context2: "Official support helpline registrations",
       context3: "Potential mental health need assessment (WHO)",
       protocolBadge: "PROTOCOL",
+      protocol: "PROTOCOL",
       integrationNote: "Practice for daily integration",
+      practice: "Practice for daily integration",
       basicTools: "3 foundational tools"
     },
     stats: {
       anxiety: "of Ukrainians experience chronic anxiety",
+      anxietyContext: "Gradus Research / Ministry of Health survey",
       support: "people need psychological support",
+      supportContext: "Official support helpline registrations",
       ptsdNumber: "1 in 5",
-      ptsd: "shows symptoms of PTSD"
+      ptsd: "shows symptoms of PTSD",
+      ptsdContext: "Potential mental health need assessment (WHO)"
     },
     tips: {
       heading: "Tips for Today",
@@ -716,7 +761,20 @@ export const translations = {
       progress: "Question {num} of {total}",
       next: "Next",
       retake: "Retake test",
+      backHome: "Back to Home",
       resultTitle: "Your Result",
+      resultTag: "Screening Result",
+      localAnalysis: "Local analysis",
+      interpretationTitle: "Interpretation and recommendations:",
+      nextStepsTitle: "Recommended next steps:",
+      stepBreathingTitle: "🌬️ Breathing Sanctuary",
+      stepBreathingDesc: "Rapid heart-rate regulation using the 4-7-8 technique",
+      stepTrackerTitle: "📓 Emotion Journal",
+      stepTrackerDesc: "Capture your state and somatic sensations without self-judgment",
+      highLevelWarning: "Your exhaustion level is high",
+      highLevelText: "Do not remain isolated in this state. Contact free professional support lines.",
+      sliderNever: "0 (Not at all)",
+      sliderAlways: "4 (Constantly)",
       labels: {
         never: "Never",
         rarely: "Rarely",
@@ -806,7 +864,16 @@ export const translations = {
       totalEntries: "Total entries: {count}",
       historyTitle: "Recent entries",
       placeholder: "Brief note (optional)...",
+      contextTitle: "Daily context tags (optional):",
       save: "Save",
+      saved: "Recorded in chronicle",
+      moodScale: {
+        1: "Exhaustion",
+        2: "Anxiety",
+        3: "Numbness",
+        4: "Glimmers",
+        5: "Anchored"
+      },
       tags: {
         siren: "🚨 Air raid / Shelling",
         insomnia: "💤 Insomnia",
@@ -842,17 +909,28 @@ export const translations = {
     },
     footer: {
       description: "Platform for psycho-emotional support and documenting Ukrainian experiences during the full-scale war. Built to restore inner resources and foster mutual solidarity.",
+      tagline: "Platform for psycho-emotional support and documenting Ukrainian experiences during the full-scale war. Built to restore inner resources and foster mutual solidarity.",
       confidentiality: "🛡️ Total confidentiality: your notes, tests, and mood entries are stored strictly on your device.",
+      privacyNote: "🛡️ Total confidentiality: your notes, tests, and mood entries are stored strictly on your device.",
       hotlinesTitle: "24/7 Crisis Hotlines (Ukraine)",
       psychHelp: "Psychological Support:",
-      lifeline: "Crisis Prevention / Lifeline:",
+      psychologicalHelp: "Psychological Support",
+      lifeline: "Crisis Prevention / Lifeline",
       veteranSupport: "Veterans & Families Support:",
+      veteransSupport: "Veterans & Families Support",
       sectionsTitle: "Platform Sections",
       secStories: "• Silent Stories Archive",
       secAtlas: "• Psychosomatic Atlas",
       secBreathing: "• Breathing Sanctuary",
       secSymptoms: "• Registry of States",
       secTips: "• Barometer & Daily Anchors",
+      silentStories: "Silent Stories Archive",
+      psychosomaticAtlas: "Psychosomatic Atlas",
+      breathingSanctuary: "Breathing Sanctuary",
+      psychologicalStates: "Registry of States",
+      barometer: "Barometer & Daily Anchors",
+      glory: "Glory to Ukraine! 🇺🇦",
+      stayStrong: "Standing strong",
       copyright: "© 2022—2026 MentalHub • Psycho-Emotional Resilience Platform"
     }
   },
@@ -888,7 +966,8 @@ export const translations = {
       moodTracker: "Stimmungs-Tracker",
       sos: "SOS-Hilfe",
       hotlineLabel: "Krisen-Hotline:",
-      hotlineTooltip: "Kostenlose psychologische Unterstützung"
+      hotlineTooltip: "Kostenlose psychologische Unterstützung",
+      languageLabel: "Sprache:"
     },
     hero: {
       masthead: "Raum für gegenseitige Unterstützung im Krieg",
@@ -1091,14 +1170,19 @@ export const translations = {
       context2: "Offizielle Anfragen an psychologische Hilfsdienste",
       context3: "Einschätzung des Hilfebedarfs (WHO)",
       protocolBadge: "PROTOKOLL",
+      protocol: "PROTOKOLL",
       integrationNote: "Praxis für den Alltag",
+      practice: "Praxis für den Alltag",
       basicTools: "3 essenzielle Werkzeuge"
     },
     stats: {
       anxiety: "der Ukrainer spüren chronische Angst",
+      anxietyContext: "Umfrage von Gradus Research / Gesundheitsministerium",
       support: "Menschen benötigen psychologische Unterstützung",
+      supportContext: "Offizielle Anfragen an psychologische Hilfsdienste",
       ptsdNumber: "1 von 5",
-      ptsd: "zeigt Symptome einer PTBS"
+      ptsd: "zeigt Symptome einer PTBS",
+      ptsdContext: "Einschätzung des Hilfebedarfs (WHO)"
     },
     tips: {
       heading: "Tipps für heute",
@@ -1145,7 +1229,20 @@ export const translations = {
       progress: "Frage {num} von {total}",
       next: "Weiter",
       retake: "Erneut versuchen",
+      backHome: "Zurück zur Startseite",
       resultTitle: "Dein Ergebnis",
+      resultTag: "Screening-Ergebnis",
+      localAnalysis: "Lokale Auswertung",
+      interpretationTitle: "Interpretation und Empfehlungen:",
+      nextStepsTitle: "Empfohlene nächste Schritte:",
+      stepBreathingTitle: "🌬️ Atem-Zufluchtsort",
+      stepBreathingDesc: "Schnelle Beruhigung des Pulses durch die 4-7-8 Technik",
+      stepTrackerTitle: "📓 Gefühlstagebuch",
+      stepTrackerDesc: "Halte deinen Zustand und deine Gedanken wertfrei fest",
+      highLevelWarning: "Dein Erschöpfungsgrad ist hoch",
+      highLevelText: "Bleibe mit diesem Zustand nicht allein. Wende dich an kostenlose Krisenhelfer.",
+      sliderNever: "0 (Gar nicht)",
+      sliderAlways: "4 (Ständig)",
       labels: {
         never: "Nie",
         rarely: "Selten",
@@ -1235,7 +1332,16 @@ export const translations = {
       totalEntries: "Einträge insgesamt: {count}",
       historyTitle: "Letzte Einträge",
       placeholder: "Kurze Notiz (optional)...",
+      contextTitle: "Tageskontext (optional auswählen):",
       save: "Speichern",
+      saved: "In Chronik gespeichert",
+      moodScale: {
+        1: "Erschöpfung",
+        2: "Angst",
+        3: "Erstarrung",
+        4: "Lichtblicke",
+        5: "Halt"
+      },
       tags: {
         siren: "🚨 Luftalarm / Beschuss",
         insomnia: "💤 Schlaflosigkeit",
@@ -1271,18 +1377,497 @@ export const translations = {
     },
     footer: {
       description: "Plattform für psycho-emotionale Unterstützung und Dokumentation von Erfahrungen während des Krieges. Geschaffen zur Stärkung innerer Ressourcen und solidarischem Beistand.",
+      tagline: "Plattform für psycho-emotionale Unterstützung und Dokumentation von Erfahrungen während des Krieges. Geschaffen zur Stärkung innerer Ressourcen und solidarischem Beistand.",
       confidentiality: "🛡️ Höchste Vertraulichkeit: deine Aufzeichnungen, Tests und Stimmungsdaten verbleiben nur auf deinem Gerät.",
+      privacyNote: "🛡️ Höchste Vertraulichkeit: deine Aufzeichnungen, Tests und Stimmungsdaten verbleiben nur auf deinem Gerät.",
       hotlinesTitle: "Rund-um-die-Uhr Notfall-Hotlines (Ukraine)",
       psychHelp: "Psychologische Hilfe:",
-      lifeline: "Krisenprävention / Lifeline:",
+      psychologicalHelp: "Psychologische Hilfe",
+      lifeline: "Krisenprävention / Lifeline",
       veteranSupport: "Unterstützung für Veteranen & Familien:",
+      veteransSupport: "Unterstützung für Veteranen & Familien",
       sectionsTitle: "Plattform-Bereiche",
       secStories: "• Chroniken stiller Geschichten",
       secAtlas: "• Psychosomatischer Atlas",
       secBreathing: "• Atem-Zufluchtsort",
       secSymptoms: "• Register psychischer Zustände",
       secTips: "• Barometer & tägliche Anker",
+      silentStories: "Chroniken stiller Geschichten",
+      psychosomaticAtlas: "Psychosomatischer Atlas",
+      breathingSanctuary: "Atem-Zufluchtsort",
+      psychologicalStates: "Register psychischer Zustände",
+      barometer: "Barometer & tägliche Anker",
+      glory: "Ruhm der Ukraine! 🇺🇦",
+      stayStrong: "Wir halten stand",
       copyright: "© 2022—2026 MentalHub • Plattform für seelische Resilienz"
+    }
+  },
+
+  pl: {
+    common: {
+      close: "Zamknij",
+      closeRecord: "Zamknij wpis",
+      hotline: "Linia wsparcia: ",
+      hotlineNumber: "0 800 505 101",
+      free247: "0 800 505 101 (24/7, bezpłatnie)",
+      backHome: "Wróć na stronę główną",
+      reset: "Resetuj",
+      menu: "Menu",
+      toggleTheme: "Przełącz motyw",
+      nightMode: "Włącz tryb nocny",
+      dayMode: "Włącz tryb dzienny",
+      gloryToUkraine: "Chwała Ukrainie! 🇺🇦",
+      standingStrong: "Trzymamy się razem",
+      anonymous: "Anonimowo • Bez oceniania",
+      paletteName: "Paleta oceaniczna",
+      spaceOpen: "Przestrzeń otwarta",
+      mentalSupport: "MentalHub Wsparcie Psychologiczne",
+      careForSelf: "MentalHub • Troska o siebie",
+      selfCare: "Troska o siebie",
+      validFeelings: "Masz prawo to wszystko czuć."
+    },
+    navbar: {
+      brand: "MentalHub",
+      subtitle: "Wsparcie psychologiczne",
+      home: "Strona główna",
+      stressTest: "Test stresu",
+      moodTracker: "Dziennik nastroju",
+      sos: "Pomoc SOS",
+      hotlineLabel: "Linia wsparcia:",
+      hotlineTooltip: "Bezpłatne wsparcie psychologiczne",
+      languageLabel: "Język:"
+    },
+    hero: {
+      masthead: "Przestrzeń wzajemnego wsparcia w czasie wojny",
+      titleStart: "Nie musisz być ",
+      titleEm: "niezłomny/a",
+      titleEnd: " w każdej sekundzie.",
+      subtitle: "Wojna trwa zbyt długo, by przeżywać ją bez wyczerpania. Lęk, odrętwienie, problemy ze snem czy bezpodstawna złość to normalne reakcje żywej psychiki na nienormalne wydarzenia.",
+      buttons: {
+        test: "Zrób test stresu",
+        tracker: "Śledź nastrój",
+        breathingCta: "🌬️ Wypróbuj oddech 4-7-8"
+      },
+      grounding: {
+        title: "Szybkie mikrouziemienie (wybierz jedno działanie):",
+        feet: "🦶 Poczuj stopy na podłodze",
+        feetMsg: "Poczuj swoje stopy oparte mocno o podłogę. Jesteś tu i teraz.",
+        jaw: "💆 Rozluźnij szczękę",
+        jawMsg: "Opuść ramiona i rozluźnij zaciśnięte zęby.",
+        exhale: "🌬️ 1 długi wydech",
+        exhaleMsg: "Zrób powolny, długi wydech przez lekko uchylone usta."
+      },
+      mirror: {
+        title: "Lustro stanu",
+        prompt: "Wybierz swój stan",
+        verified: "Porady oparte na wiedzy klinicznej",
+        checkins: {
+          exhaustion: {
+            label: "Mgła i zmęczenie",
+            phrase: "«Jestem po prostu wyczerpany/a»",
+            anchor: "Twoje zmęczenie to nie słabość, lecz naturalna reakcja organizmu na lata ogromnego napięcia.",
+            action: "Czytaj o zmęczeniu"
+          },
+          anxiety: {
+            label: "Przewlekły lęk",
+            phrase: "«Czekam na zagrożenie w każdej chwili»",
+            anchor: "Mózg działa w trybie przetrwania. Zrób teraz jeden powolny, długi wydech.",
+            action: "Do praktyki oddechowej"
+          },
+          guilt: {
+            label: "Syndrom ocalałego",
+            phrase: "«Wstydzę się czuć spokój»",
+            anchor: "Twoja radość nikomu nie odbiera sił. Daje ci energię, by żyć i pomagać dalej.",
+            action: "Otwórz dziennik"
+          },
+          numbness: {
+            label: "Odrętwienie",
+            phrase: "«Nic nie czuję»",
+            anchor: "Psychika włączyła znieczulenie, aby ochronić cię przed przeciążeniem.",
+            action: "Dowiedz się więcej"
+          }
+        }
+      }
+    },
+    warEffectsSection: {
+      badge: "[ SEKCJA 02 • ATLAS PSYCHOSOMATYCZNY ]",
+      tag: "Atlas psychosomatyczny",
+      tagline: "Ciało i biochemia",
+      biochem: "Ciało i biochemia",
+      atlas: "Atlas psychosomatyczny",
+      title: "Jak wojna odbija się w ciele i psychice",
+      subtitle: "Przewlekły stres to nie metafora. To zmiany poziomu kortyzolu, napięcie mięśni, obronne odrętwienie czy mgła w głowie. Wybierz obszar, aby dowiedzieć się, co z tym zrobić:",
+      explore: "Poznaj mechanizm",
+      exploreAction: "Poznaj mechanizm",
+      reminderTitle: "Ważne przypomnienie",
+      reminderText: "Objawy fizyczne (zaciśnięte szczęki, bóle głowy, kołatanie serca) to realne reakcje ciała. Jeśli stan się pogarsza, skonsultuj się z lekarzem lub terapeutą.",
+      consultation: "Konsultacja 24/7",
+      calloutTitle: "Ważne przypomnienie:",
+      calloutText: "Objawy fizyczne (zaciśnięte szczęki, bóle głowy, kołatanie serca) to realne reakcje ciała. Jeśli stan się pogarsza, skonsultuj się z lekarzem lub terapeutą.",
+      calloutBtn: "Konsultacja 24/7",
+      modalBadge: "Atlas psychosomatyczny"
+    },
+    silentStoriesSection: {
+      badge: "[ ARCHIWUM DOŚWIADCZEŃ ]",
+      tag: "Kroniki doświadczeń",
+      tagline: "Świadectwa i dzienniki",
+      category: "Świadectwa i dzienniki",
+      title: "O czym milczymy",
+      subtitle: "Myśli, które często wstydzimy się wypowiedzieć na głos, ale które codziennie przeżywają tysiące osób. Masz prawo czuć to wszystko.",
+      all: "Wszystkie",
+      clickToRead: "Kliknij, aby przeczytać",
+      resonated: "poruszyło",
+      solidarityTooltip: "Czuję to samo",
+      footnote: "Wszystkie wpisy są zanonimizowane. Twoje uczucia w czasie wojny są uzasadnione, niezależnie od tego, jak trudne się wydają.",
+      testimony: "Świadectwo",
+      testimonyBadge: "Świadectwo"
+    },
+    storiesSection: {
+      badge: "[ ARCHIWUM DOŚWIADCZEŃ ]",
+      tag: "Kroniki doświadczeń",
+      tagline: "Świadectwa i dzienniki",
+      category: "Świadectwa i dzienniki",
+      title: "O czym milczymy",
+      subtitle: "Myśli, które często wstydzimy się wypowiedzieć na głos, ale które codziennie przeżywają tysiące osób. Masz prawo czuć to wszystko.",
+      all: "Wszystkie",
+      clickToRead: "Kliknij, aby przeczytać",
+      resonated: "poruszyło",
+      solidarityTooltip: "Czuję to samo",
+      footnote: "Wszystkie wpisy są zanonimizowane. Twoje uczucia w czasie wojny są uzasadnione, niezależnie od tego, jak trudne się wydają.",
+      testimony: "Świadectwo",
+      testimonyBadge: "Świadectwo"
+    },
+    breathingSection: {
+      badge: "[ SEKCJA 03 • PRAKTYKA ODDECHOWA ]",
+      tag: "Przystań oddechu",
+      tagline: "Neuroregulacja",
+      neuroregulation: "Neuroregulacja",
+      title: "Przystań oddechu",
+      description: "Oddech to jedyna świadoma dźwignia wpływu na nerw błędny. Gdy serce bije szybko przez wiadomości lub lęk, spokojny wydech wysyła mózgowi sygnał: «W tej chwili nie ma bezpośredniego zagrożenia»."
+    },
+    breathing: {
+      start: "Rozpocznij praktykę",
+      stop: "Zatrzymaj praktykę",
+      pause: "Zatrzymaj praktykę",
+      reset: "Resetuj",
+      ready: "Gotowy/a zacząć?",
+      clickStart: "Kliknij «Rozpocznij»",
+      pressStart: "Kliknij «Rozpocznij»",
+      cycle: "Cykl nr {num}",
+      freePace: "Swobodne tempo",
+      freeTempo: "Swobodne tempo",
+      soundOn: "🔔 Dźwięk włączony",
+      soundOff: "🔕 Bez dźwięku",
+      soundTooltip: "Delikatny sygnał dźwiękowy na początku każdej fazy",
+      protocols: {
+        "478": {
+          name: "4-7-8 (Antylękowy)",
+          subtitle: "Szybkie wyciszenie współczulnego układu nerwowego",
+          inhale: "Wdech przez nos",
+          hold: "Zatrzymaj oddech",
+          exhale: "Wydech przez usta",
+          phases: {
+            inhale: "Wdech przez nos",
+            hold: "Zatrzymaj oddech",
+            exhale: "Wydech przez usta"
+          }
+        },
+        p478: {
+          name: "4-7-8 (Antylękowy)",
+          subtitle: "Szybkie wyciszenie współczulnego układu nerwowego",
+          inhale: "Wdech przez nos",
+          hold: "Zatrzymaj oddech",
+          exhale: "Wydech przez usta",
+          phases: {
+            inhale: "Wdech przez nos",
+            hold: "Zatrzymaj oddech",
+            exhale: "Wydech przez usta"
+          }
+        },
+        box: {
+          name: "Kwadrat 4-4-4-4",
+          subtitle: "Taktyczny oddech dla jasności umysłu i uziemienia",
+          inhale: "Wdech",
+          hold: "Zatrzymaj",
+          exhale: "Wydech",
+          pause: "Pauza na bezdechu",
+          phases: {
+            inhale: "Wdech",
+            hold: "Zatrzymaj",
+            exhale: "Wydech",
+            pause: "Pauza na bezdechu"
+          }
+        },
+        sigh: {
+          name: "Westchnienie fizjologiczne",
+          subtitle: "Podwójny wdech + długi wydech dla natychmiastowej ulgi",
+          inhale: "Głęboki wdech",
+          hold: "Krótki dowdech",
+          exhale: "Powolny wydech przez usta",
+          phases: {
+            inhale: "Głęboki wdech",
+            hold: "Krótki dowdech",
+            exhale: "Powolny wydech przez usta"
+          }
+        }
+      }
+    },
+    symptomsSection: {
+      badge: "[ SEKCJA 04 • REJESTR STANÓW ]",
+      tag: "Rejestr stanów",
+      tagline: "Diagnostyka i wyjaśnienia",
+      category: "Diagnostyka i wyjaśnienia",
+      title: "Co się z tobą dzieje?",
+      subtitle: "Psychika próbuje przystosować się do przedłużonego zagrożenia. Wybierz stan najbliższy twojemu doświadczeniu, aby poznać jego sens, kroki samopomocy i sygnały alarmowe:",
+      catalog: "KATALOG",
+      analysis: "Analiza i wskazówki",
+      action: "Analiza i wskazówki",
+      registry: "Rejestr stanów psychicznych",
+      modalBadge: "Rejestr stanów psychicznych",
+      hotlineLabel: "Całodobowa linia wsparcia:",
+      hotlineNumber: "0 800 505 101"
+    },
+    tipsSection: {
+      badge: "[ SEKCJA 05 • PROTOKOŁY ODPORNOŚCI ]",
+      tag: "Protokoły odporności",
+      tagline: "Statystyki i codzienne oparcia",
+      category: "Statystyki i codzienne oparcia",
+      title: "Barometr nastrojów i codzienne oparcia",
+      subtitle: "Nie jesteś sam/a w swoim wyczerpaniu. Zweryfikowane dane pokazują skalę obciążenia społecznego, a te proste protokoły pomagają zachować równowagę:",
+      context1: "Badanie Gradus Research / Ministerstwo Zdrowia",
+      context2: "Oficjalne zgłoszenia do służb wsparcia",
+      context3: "Szacunek potrzeb wsparcia (WHO)",
+      protocolBadge: "PROTOKÓŁ",
+      protocol: "PROTOKÓŁ",
+      integrationNote: "Praktyka na co dzień",
+      practice: "Praktyka na co dzień",
+      basicTools: "3 podstawowe narzędzia"
+    },
+    stats: {
+      anxiety: "Ukraińców odczuwa przewlekły lęk",
+      anxietyContext: "Badanie Gradus Research / Ministerstwo Zdrowia",
+      support: "osób potrzebuje wsparcia psychologicznego",
+      supportContext: "Oficjalne zgłoszenia do służb wsparcia",
+      ptsdNumber: "1 na 5",
+      ptsd: "ma objawy PTSD",
+      ptsdContext: "Szacunek potrzeb wsparcia (WHO)"
+    },
+    tips: {
+      heading: "Wskazówki na dziś",
+      t1: {
+        title: "Oddychanie 4-7-8",
+        description: "Wdychaj przez 4 sekundy, zatrzymaj oddech na 7, wydychaj przez 8 sekund. Powtórz 3 razy — to obniża lęk w minutę."
+      },
+      t2: {
+        title: "Cyfrowy detoks",
+        description: "Wyznacz 2 godziny dziennie bez wiadomości i mediów społecznościowych. Ograniczenie bodźców to higiena psychiczna, nie słabość."
+      },
+      t3: {
+        title: "Odezwij się do bliskich",
+        description: "Nawet krótka wiadomość do przyjaciela obniża poziom kortyzolu. Nie musisz dźwigać tego w pojedynkę."
+      }
+    },
+    testPage: {
+      badge: "[ SAMOOCENA ]",
+      tagline: "Przesiewowy test stresu",
+      title: "Diagnostyka poziomu stresu i wyczerpania",
+      description: "Kwestionariusz pomoże ocenić bieżące obciążenie psychoemocjonalne. Odpowiadaj szczerze, opierając się na odczuciach z ostatnich tygodni.",
+      questionBadge: "PYTANIE {current} Z {total}",
+      wellbeingEval: "Ocena samopoczucia",
+      scaleMin: "0 (Wcale)",
+      scaleMax: "4 (Stale)",
+      resultBadge: "[ WYNIK BADANIA ]",
+      localAnalysis: "Analiza lokalna",
+      interpretation: "Interpretacja i zalecenia:",
+      nextSteps: "Zalecane kolejne kroki:",
+      stepBreathingTitle: "🌬️ Przystań oddechu",
+      stepBreathingDesc: "Szybkie obniżenie tętna dzięki technice 4-7-8",
+      stepTrackerTitle: "📓 Dziennik emocji",
+      stepTrackerDesc: "Zapisz swój stan i myśli bez oceniania",
+      highLevelAlert: "Twój poziom wyczerpania jest wysoki",
+      highLevelSub: "Nie zostawaj z tym stanem sam/a. Skorzystaj z bezpłatnego wsparcia."
+    },
+    test: {
+      tag: "Samoocena",
+      distressScreening: "Przesiewowy test stresu",
+      title: "Diagnostyka poziomu stresu i wyczerpania",
+      subtitle: "Kwestionariusz pomoże ocenić bieżące obciążenie psychoemocjonalne. Odpowiadaj szczerze, opierając się na odczuciach z ostatnich tygodni.",
+      questionMeta: "Pytanie {current} z {total}",
+      assessment: "Ocena samopoczucia",
+      progress: "Pytanie {num} z {total}",
+      next: "Dalej",
+      retake: "Wypełnij ponownie",
+      backHome: "Wróć na stronę główną",
+      resultTitle: "Twój wynik",
+      resultTag: "Wynik badania",
+      localAnalysis: "Analiza lokalna",
+      interpretationTitle: "Interpretacja i zalecenia:",
+      nextStepsTitle: "Zalecane kolejne kroki:",
+      stepBreathingTitle: "🌬️ Przystań oddechu",
+      stepBreathingDesc: "Szybkie obniżenie tętna dzięki technice 4-7-8",
+      stepTrackerTitle: "📓 Dziennik emocji",
+      stepTrackerDesc: "Zapisz swój stan i myśli bez oceniania",
+      highLevelWarning: "Twój poziom wyczerpania jest wysoki",
+      highLevelText: "Nie zostawaj z tym stanem sam/a. Skorzystaj z bezpłatnego wsparcia.",
+      sliderNever: "0 (Wcale)",
+      sliderAlways: "4 (Stale)",
+      labels: {
+        never: "Nigdy",
+        rarely: "Rzadko",
+        sometimes: "Czasami",
+        often: "Często",
+        always: "Zawsze"
+      },
+      questions: {
+        q1: "Jak często odczuwasz lęk lub niepokój?",
+        q2: "Jak często masz trudności z zasypianiem lub budzisz się w nocy?",
+        q3: "Jak często czujesz zmęczenie nawet po odpoczynku?",
+        q4: "Jak często trudno ci się skoncentrować na zadaniu?",
+        q5: "Jak często unikasz wiadomości z powodu przeciążenia emocjonalnego?",
+        q6: "Jak często odczuwasz rozdrażnienie lub złość bez wyraźnego powodu?",
+        q7: "Jak często czujesz się odizolowany/a od bliskich?",
+        q8: "Jak często dręczą cię niespokojne myśli o przyszłości?",
+        q9: "Jak często odczuwasz fizyczne objawy stresu (bóle głowy, napięcie mięśni)?",
+        q10: "Jak często brakuje ci sił na codzienne sprawy i hobby?"
+      },
+      stressLevels: {
+        low: {
+          label: "Niski poziom stresu",
+          advice: "Świetnie! Twój poziom stresu mieści się w normie. Dbaj dalej o regenerację i kontakt z bliskimi."
+        },
+        medium: {
+          label: "Umiarkowany poziom stresu",
+          advice: "Odczuwasz wyraźny stres. Wypróbuj ćwiczenia oddechowe, ogranicz przeglądanie wiadomości i wygospodaruj czas na odpoczynek."
+        },
+        high: {
+          label: "Wysoki poziom stresu",
+          advice: "Twój poziom stresu jest wysoki. Zalecamy rozmowę ze specjalistą lub telefon na bezpłatną linię wsparcia 0 800 505 101."
+        }
+      }
+    },
+    trackerPage: {
+      badge: "[ WEWNĘTRZNY KRONIKARZ ]",
+      tagline: "Kontakt ze sobą",
+      title: "Dziennik stanu wewnętrznego",
+      description: "Wojna zmusza do tłumienia uczuć w imię przetrwania. Zapisywanie swojego stanu bez samooceny pomaga odzyskać sprawczość i dostrzec chwile regeneracji.",
+      privacyNotice: "🔒 Twoje wpisy są całkowicie poufne i zapisywane wyłącznie w tej przeglądarce.",
+      newEntryBadge: "[ NOWY WPIS ]",
+      contextLabel: "Kontekst dnia (wybierz opcjonalnie):",
+      savedNote: "✓ Zapisano w kronice",
+      chartBadge: "[ DYNAMIKA ZASOBÓW ]",
+      lastEntries: "Ostatnie {num} wpisów",
+      chartSubtitle: "Wizualizacja wahań nastroju (skala 1: wyczerpanie → 5: zasobność)",
+      historyBadge: "[ ARCHIWUM STANÓW ]",
+      totalEntries: "Łącznie wpisów: {num}",
+      tags: {
+        siren: "🚨 Alarm / Ostrzał",
+        insomnia: "💤 Bezsenność",
+        talk: "☕ Rozmowa z bliskimi",
+        rage: "⚡ Złość / Mobilizacja",
+        fog: "🌫️ Mgła w głowie",
+        armedForces: "🇺🇦 Wiara w Siły Zbrojne",
+        blackout: "🕯️ Brak prądu / Blackout",
+        joy: "🌱 Mała radość"
+      },
+      moodLabels: {
+        bad: "Wyczerpanie / Ciężar",
+        anxious: "Lęk / Niepokój",
+        normal: "Odrętwienie / Stabilnie",
+        good: "Przebłyski światła",
+        great: "Oparcie / Ciepło"
+      },
+      moodShort: {
+        bad: "Wyczerpanie",
+        anxious: "Lęk",
+        normal: "Odrętwienie",
+        good: "Przebłyski",
+        great: "Oparcie"
+      }
+    },
+    tracker: {
+      tag: "Wewnętrzny kronikarz",
+      contactWithSelf: "Kontakt ze sobą",
+      heading: "Dziennik stanu wewnętrznego",
+      title: "Jak się teraz czujesz?",
+      description: "Wojna zmusza do tłumienia uczuć w imię przetrwania. Zapisywanie swojego stanu bez samooceny pomaga odzyskać sprawczość i dostrzec chwile regeneracji.",
+      confidentiality: "🔒 Twoje wpisy są całkowicie poufne i zapisywane wyłącznie w tej przeglądarce.",
+      newEntry: "Nowy wpis",
+      dynamicsTag: "Dynamika zasobów",
+      lastEntries: "Ostatnie {count} wpisów",
+      chartTitle: "Dynamika tła emocjonalnego",
+      chartSubtitle: "Wizualizacja wahań nastroju (skala 1: wyczerpanie → 5: zasobność)",
+      archiveTag: "Archiwum stanów",
+      totalEntries: "Łącznie wpisów: {count}",
+      historyTitle: "Historia obserwacji",
+      placeholder: "Krótka notatka (opcjonalnie)...",
+      contextTitle: "Kontekst dnia (wybierz opcjonalnie):",
+      save: "Zapisz",
+      saved: "Zapisano w kronice",
+      moodScale: {
+        1: "Wyczerpanie",
+        2: "Lęk",
+        3: "Odrętwienie",
+        4: "Przebłyski",
+        5: "Oparcie"
+      },
+      tags: {
+        siren: "🚨 Alarm / Ostrzał",
+        insomnia: "💤 Bezsenność",
+        talk: "☕ Rozmowa z bliskimi",
+        rage: "⚡ Złość / Mobilizacja",
+        brainFog: "🌫️ Mgła w głowie",
+        fog: "🌫️ Mgła w głowie",
+        faith: "🇺🇦 Wiara w Siły Zbrojne",
+        armedForces: "🇺🇦 Wiara w Siły Zbrojne",
+        blackout: "🕯️ Brak prądu / Blackout",
+        joy: "🌱 Mała radość"
+      },
+      moodLabels: {
+        1: "Wyczerpanie / Ciężar",
+        2: "Lęk / Niepokój",
+        3: "Odrętwienie / Stabilnie",
+        4: "Przebłyski światła",
+        5: "Zasobność / Oparcie",
+        bad: "Wyczerpanie / Ciężar",
+        anxious: "Lęk / Niepokój",
+        normal: "Odrętwienie / Stabilnie",
+        good: "Przebłyski światła",
+        great: "Oparcie / Ciepło",
+        default: "Zapisano"
+      },
+      moods: {
+        bad: "Źle",
+        anxious: "Niespokojnie",
+        normal: "Normalnie",
+        good: "Dobrze",
+        great: "Świetnie"
+      }
+    },
+    footer: {
+      description: "Platforma wsparcia psychoemocjonalnego oraz dokumentowania doświadczeń w czasie pełnoskalowej wojny. Stworzona z myślą o odbudowie zasobów wewnętrznych i wzajemnej solidarności.",
+      tagline: "Platforma wsparcia psychoemocjonalnego oraz dokumentowania doświadczeń w czasie pełnoskalowej wojny. Stworzona z myślą o odbudowie zasobów wewnętrznych i wzajemnej solidarności.",
+      confidentiality: "🛡️ Pełna poufność: twoje zapiski, testy i wpisy nastroju są przechowywane wyłącznie na twoim urządzeniu.",
+      privacyNote: "🛡️ Pełna poufność: twoje zapiski, testy i wpisy nastroju są przechowywane wyłącznie na twoim urządzeniu.",
+      hotlinesTitle: "Całodobowe linie wsparcia (Ukraina)",
+      psychHelp: "Pomoc psychologiczna:",
+      psychologicalHelp: "Pomoc psychologiczna",
+      lifeline: "Zapobieganie kryzysom / Lifeline",
+      veteranSupport: "Wsparcie weteranów i rodzin:",
+      veteransSupport: "Wsparcie weteranów i rodzin",
+      sectionsTitle: "Sekcje platformy",
+      secStories: "• Kroniki cichych historii",
+      secAtlas: "• Atlas psychosomatyczny",
+      secBreathing: "• Przystań oddechu",
+      secSymptoms: "• Rejestr stanów psychicznych",
+      secTips: "• Barometr i codzienne oparcia",
+      silentStories: "Kroniki cichych historii",
+      psychosomaticAtlas: "Atlas psychosomatyczny",
+      breathingSanctuary: "Przystań oddechu",
+      psychologicalStates: "Rejestr stanów psychicznych",
+      barometer: "Barometr i codzienne oparcia",
+      glory: "Chwała Ukrainie! 🇺🇦",
+      stayStrong: "Trzymamy się razem",
+      copyright: "© 2022—2026 MentalHub • Platforma odporności psychoemocjonalnej"
     }
   }
 };

@@ -43,7 +43,13 @@ export default function MoodCheckIn() {
     setTimeout(() => setIsSavedRecently(false), 3000);
   };
 
-  const dateLocaleString = locale === "uk" ? "uk-UA" : locale === "de" ? "de-DE" : "en-US";
+  const dateLocaleMap = {
+    uk: "uk-UA",
+    en: "en-US",
+    de: "de-DE",
+    pl: "pl-PL",
+  };
+  const dateLocaleString = dateLocaleMap[locale] || "uk-UA";
 
   return (
     <div className="bg-surface border border-default rounded-2xl p-6 sm:p-8 shadow-xs">

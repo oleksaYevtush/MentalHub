@@ -262,6 +262,94 @@ const storiesData = {
       },
     },
   ],
+
+  pl: [
+    {
+      id: "war-fatigue",
+      quote: "Wstydzę się tego, że jestem zmęczony/a wojną.",
+      tag: "Zmęczenie",
+      tagColor: "bg-amber-100 text-amber-800 dark:bg-amber-950/50 dark:text-amber-300",
+      story: {
+        title: "Wstyd z powodu zmęczenia",
+        paragraphs: [
+          "Jest takie uczucie, które trudno wypowiedzieć na głos. Wydaje się, że wszyscy wokół się trzymają, robią swoje, pomagają — a ty po prostu... już nie dajesz rady. I zamiast pozwolić sobie to poczuć, czujesz wstyd.",
+          "«Nie mam prawa narzekać. Inni przeszli znacznie więcej. Inni stracili o wiele więcej.» Ta myśl staje się klatką, z której nie wychodzisz — bo wyjście z niej również wydaje się wstydliwe.",
+          "Ale oto prawda: zmęczenie długotrwałym stresem to nie słabość charakteru. To fizjologia. Układ nerwowy nie jest zaprojektowany na lata w trybie ciągłego oczekiwania na zagrożenie. Wyczerpuje się — dokładnie tak samo, jak mięsień, gdy trzyma się go w napięciu bez przerwy.",
+          "Twoje zmęczenie to nie zdrada. To sygnał, że żyjesz. Że czujesz. Że ciało i psychika próbują cię chronić.",
+          "Pozwolić sobie na zmęczenie to nie poddanie się. To pierwszy krok do tego, by znów ruszyć naprzód.",
+        ],
+        closing: "Twoje zmęczenie jest uzasadnione. Nie musisz trzymać tego w sobie.",
+      },
+    },
+    {
+      id: "safe-but-scared",
+      quote: "Żyję we względnym bezpieczeństwie, ale i tak ciągle się boję.",
+      tag: "Lęk",
+      tagColor: "bg-blue-100 text-blue-800 dark:bg-blue-950/50 dark:text-blue-300",
+      story: {
+        title: "Bezpieczeństwo, które nie daje poczucia bezpieczeństwa",
+        paragraphs: [
+          "Jesteś daleko od linii frontu. Albo za granicą. Albo w mieście, gdzie jest względnie spokojnie. A mimo to — strach nigdzie nie odszedł. Mieszka gdzieś w klatce piersiowej, budzi się razem z tobą rano, śledzi każdy dźwięk.",
+          "I czujesz się niezręcznie z tym strachem. Jakbyś nie miał/a prawa go odczuwać — przecież są ludzie w realnym niebezpieczeństwie. Przecież «u mnie wszystko w porządku».",
+          "Ale mózg nie zna słowa «względnie». Reaguje na informacje o zagrożeniu — wiadomości, rozmowy, zdjęcia — tak samo jak na bezpośrednie niebezpieczeństwo. Lęk, który czujesz, nie jest wymyślony ani przesadzony. Jest prawdziwy, nawet jeśli źródło zagrożenia jest daleko.",
+          "Poczucie winy z powodu własnego bezpieczeństwa to też forma bólu. I wyczerpuje nie mniej niż strach. «Dlaczego ja jestem tutaj, a nie tam?» — pytanie, na które nie ma dobrej odpowiedzi.",
+          "Masz prawo się bać. Masz prawo do swojego bólu — nawet jeśli nie jest tak widoczny jak u innych.",
+        ],
+        closing: "Strach bez widocznej przyczyny to nie słabość. To reakcja na to, co naprawdę dzieje się wokół.",
+      },
+    },
+    {
+      id: "cant-be-happy",
+      quote: "Trudno mi się cieszyć, kiedy wokół jest tyle bólu.",
+      tag: "Poczucie winy",
+      tagColor: "bg-rose-100 text-rose-800 dark:bg-rose-950/50 dark:text-rose-300",
+      story: {
+        title: "Pozwolenie na radość",
+        paragraphs: [
+          "Zamówiłeś/aś kawę i okazała się bardzo smaczna. Przez chwilę — dosłownie przez ułamek sekundy — zrobiło się nieco lżej. A zaraz potem — ukłucie winy. Jak mogę cieszyć się kawą, kiedy...",
+          "Albo dziecko rozśmieszyło cię czymś drobnym. Zaśmiałeś/aś się — i niemal natychmiast poczułeś/aś, że śmiać się teraz nie wolno. Że to jakoś niewłaściwe.",
+          "Nazywa się to syndromem ocalałego — i nie zależy od tego, czy naprawdę «ocalałeś/aś» fizycznie. Pojawia się zawsze wtedy, gdy człowiek odczuwa dysonans między własnym stanem a bólem innych.",
+          "Ale oto paradoks: twoja radość nikomu niczego nie odbiera. Kiedy pozwalasz sobie poczuć coś przyjemnego — nie zdradzasz tych, którzy cierpią. Pozostajesz żywy/a. A żywy człowiek może pomagać, wspierać, być obok.",
+          "Radość w trudnym czasie to nie obojętność. To sposób, by przetrwać i nie pęknąć.",
+        ],
+        closing: "Masz prawo do małych radości. Nie umniejszają twojego współczucia dla innych — dają ci siłę.",
+      },
+    },
+    {
+      id: "irritated-by-loved-ones",
+      quote: "Kocham bliskich, ale czasem drażni mnie nawet ich obecność.",
+      tag: "Relacje",
+      tagColor: "bg-purple-100 text-purple-800 dark:bg-purple-950/50 dark:text-purple-300",
+      story: {
+        title: "Drażliwość to nie brak miłości",
+        paragraphs: [
+          "On albo ona po prostu wszedł/weszła do pokoju. Albo zapytał/a o coś prostego. Albo włączył/a telewizor. A w tobie pojawił się nagły wewnętrzny wybuch — i zaraz po nim wstyd: czy ja już nie kocham swojej rodziny?",
+          "Kocham. Oczywiście, że kocham. I właśnie dlatego tak bardzo to boli.",
+          "Kiedy człowiek przez długi czas znajduje się w stresie, jego układ nerwowy staje się nadmiernie pobudzony. Progi reakcji spadają — to, co wcześniej było niezauważalne, teraz wywołuje gwałtowną odpowiedź. To nie zmiana charakteru. To wyczerpanie.",
+          "Wyczerpany człowiek nie potrafi być bezgranicznie cierpliwy — nawet wobec tych, których kocha. Szczególnie wobec nich — bo przy bliskich zdejmujemy «zbroję ochronną», którą nosimy przez cały dzień.",
+          "Drażliwość to sygnał. Nie świadczy o tym, że jesteś złym człowiekiem. Mówi, że potrzebujesz wsparcia, przestrzeni albo po prostu prawa powiedzieć: «Jestem teraz na granicy sił, daj mi chwilę czasu».",
+        ],
+        closing: "To, że się denerwujesz, nie znaczy, że nie kochasz. Oznacza, że potrzebujesz wytchnienia i pomocy.",
+      },
+    },
+    {
+      id: "living-but-not-back",
+      quote: "Niby żyję dalej, ale nie czuję, że naprawdę wróciłem/am do życia.",
+      tag: "Wyobcowanie",
+      tagColor: "bg-teal-100 text-teal-800 dark:bg-teal-950/50 dark:text-teal-300",
+      story: {
+        title: "Gdy ciało się porusza, a uczucia są zamrożone",
+        paragraphs: [
+          "Wstajesz. Jesz. Pracujesz. Odpowiadasz na wiadomości. Czasem nawet się śmiejesz. Ale gdzieś w środku jest poczucie, że patrzysz na to wszystko z boku — jakby przez grubą szybę. Jakby to się działo, ale nie do końca z tobą.",
+          "Nazywa się to dysocjacją albo emocjonalnym odrętwieniem. I nie jest oznaką tego, że jesteś zepsuty/a. To obrona. Psychika, która otrzymała zbyt wiele bodźców, po prostu tymczasowo ściszyła głośność.",
+          "Wiele osób opisuje to jako życie na autopilocie albo czekanie, aż wszystko znów stanie się prawdziwe.",
+          "To czekanie może potrwać — i to jest normalne. Powrót do siebie po długotrwałym stresie nie dzieje się z dnia na dzień. Czasem zaczyna się od drobiazgów: smaku jedzenia, muzyki, która nagle poruszy, czy rozmowy, po której robi się nieco cieplej.",
+          "Nie zostaniesz «za szybą» na zawsze. Ten stan jest tymczasowym pomostem na drodze powrotnej.",
+        ],
+        closing: "Poczucie, że «nie wróciłeś/aś do siebie», to nie wyrok. To jeden z etapów drogi powrotnej.",
+      },
+    },
+  ],
 };
 
 export const getSilentStories = (locale = "uk") => {

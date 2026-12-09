@@ -3,7 +3,7 @@ import { translations } from "../data/translations";
 
 const LanguageContext = createContext();
 
-export const SUPPORTED_LANGUAGES = ["uk", "en", "de"];
+export const SUPPORTED_LANGUAGES = ["uk", "en", "de", "pl"];
 
 export function LanguageProvider({ children }) {
   const [locale, setLocale] = useState(() => {

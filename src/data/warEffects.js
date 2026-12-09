@@ -943,6 +943,321 @@ const warEffectsData = {
       },
     },
   ],
+
+  pl: [
+    {
+      id: "brain",
+      icon: "🧠",
+      title: "Mózg i myślenie",
+      subtitle: "«Mgła mózgowa», problemy z pamięcią, niemożność skupienia uwagi.",
+      color: "from-purple-50 to-indigo-50/80 dark:from-purple-950/25 dark:to-indigo-950/15 dark:bg-[#181424]",
+      border: "border-purple-200 hover:border-purple-400 dark:border-purple-500/30 dark:hover:border-purple-400/60",
+      iconBg: "bg-purple-100 dark:bg-purple-900/40",
+      accentColor: "text-purple-800 dark:text-purple-300",
+      badgeColor: "bg-purple-100 text-purple-900 dark:bg-purple-900/40 dark:text-purple-200",
+      headerGradient: "from-purple-100 to-indigo-50 dark:from-purple-950/60 dark:to-[#171324]",
+      article: {
+        intro:
+          "Przewlekły stres zmienia sposób funkcjonowania mózgu. To nie metafora — to neurobiologia. Zrozumienie tego procesu pomaga zdjąć poczucie winy za mniejszą wydajność.",
+        blocks: [
+          {
+            icon: "🔬",
+            label: "Co dzieje się w mózgu podczas długotrwałego stresu",
+            type: "paragraphs",
+            content: [
+              "Ciało migdałowate — ośrodek strachu i wykrywania zagrożeń — znajduje się w stanie nadaktywności. Nieustannie skanuje otoczenie i wysyła sygnały alarmowe nawet wtedy, gdy bezpośredniego zagrożenia nie ma.",
+              "Kora przedczołowa — obszar odpowiedzialny za logikę, planowanie, koncentrację i samokontrolę — otrzymuje mniej zasobów, ponieważ priorytetem staje się przetrwanie.",
+              "Hipokamp — centrum pamięci — cierpi z powodu przewlekle podwyższonego kortyzolu. Stąd biorą się luki w pamięci, zapomniane spotkania i poczucie, że słowa uciekają z głowy.",
+            ],
+          },
+          {
+            icon: "📋",
+            label: "Jak wygląda to w codziennym życiu",
+            type: "list",
+            items: [
+              "Trudno doczytać nawet krótki artykuł do końca",
+              "Zapominasz, po co wszedłeś/weszłaś do pokoju",
+              "Proste decyzje (co ugotować na obiad) wywołują blokadę",
+              "Uczucie «waty» lub «mgły» w głowie",
+              "Trudność w planowaniu dalej niż na jeden dzień do przodu",
+            ],
+          },
+          {
+            icon: "💡",
+            label: "Co pomaga odbudować sprawność mózgu",
+            type: "tips",
+            items: [
+              { icon: "📝", text: "Zewnętrzny mózg: zapisuj wszystko — listy zadań, zakupy, pomysły. Nie obciążaj pamięci tym, co można zapisać." },
+              { icon: "⏱️", text: "Jednozadaniowość: jedna rzecz naraz. Wielozadaniowość szybko wypala i tak ograniczone zasoby." },
+              { icon: "🚶", text: "Ruch na świeżym powietrzu: nawet 20 minut spokojnego spaceru obniża kortyzol i wspiera neuroplastyczność." },
+              { icon: "💤", text: "Sen jako priorytet: mózg oczyszcza się z toksyn metabolicznych wyłącznie w fazie głębokiego snu." },
+              { icon: "🧩", text: "Obniż poprzeczkę: zaakceptowanie pracy na 60–70% dawnych możliwości to realizm, nie lenistwo." },
+            ],
+          },
+        ],
+      },
+    },
+    {
+      id: "sleep",
+      icon: "🌙",
+      title: "Sen",
+      subtitle: "Bezsenność, płytki sen, lękowe przebudzenia, koszmary nocne.",
+      color: "from-blue-50 to-indigo-50/80 dark:from-blue-950/25 dark:to-indigo-950/15 dark:bg-[#181424]",
+      border: "border-blue-200 hover:border-blue-400 dark:border-blue-500/30 dark:hover:border-blue-400/60",
+      iconBg: "bg-blue-100 dark:bg-blue-900/40",
+      accentColor: "text-blue-800 dark:text-blue-300",
+      badgeColor: "bg-blue-100 text-blue-900 dark:bg-blue-900/40 dark:text-blue-200",
+      headerGradient: "from-blue-100 to-indigo-50 dark:from-blue-950/60 dark:to-[#171324]",
+      article: {
+        intro:
+          "Sen to nie tylko odpoczynek. To czas, gdy mózg przetwarza emocje, regeneruje ciało i porządkuje pamięć. Przewlekły stres zaburza ten proces na poziomie fizjologicznym.",
+        blocks: [
+          {
+            icon: "🔬",
+            label: "Dlaczego sen psuje się w stresie",
+            type: "paragraphs",
+            content: [
+              "W warunkach stałego zagrożenia układ nerwowy pozostaje «na warcie» również w nocy. Poziom kortyzolu i adrenaliny nie spada wystarczająco, by umożliwić głęboki sen.",
+              "Nocne wybudzenia około 3–4 nad ranem oraz intensywne, niepokojące sny są typowymi objawami nadmiernego pobudzenia układu autonomicznego.",
+              "Niedobór snu wzmacnia dzienny lęk i drażliwość — powstaje wyczerpujące błędne koło.",
+            ],
+          },
+          {
+            icon: "📋",
+            label: "Jak wygląda to w codziennym życiu",
+            type: "list",
+            items: [
+              "Kładziesz się spać, ale myśli krążą i nie chcą się wyłączyć",
+              "Budzisz się o 3–4 rano i długo nie możesz ponownie zasnąć",
+              "Rano czujesz się bardziej zmęczony/a niż wieczorem",
+              "Wyraziste lub koszmarne sny zostawiające uczucie ciężaru",
+              "W ciągu dnia chce się spać, ale w nocy sen nie nadchodzi",
+            ],
+          },
+          {
+            icon: "💡",
+            label: "Co pomaga poprawić jakość snu",
+            type: "tips",
+            items: [
+              { icon: "🕯️", text: "Stały rytm: kładź się i wstawaj o tej samej porze — to stabilizuje zegar biologiczny." },
+              { icon: "📵", text: "Odłóż telefon na 60 minut przed snem. Wiadomości i ekrany blokują melatoninę." },
+              { icon: "🌡️", text: "Chłodna sypialnia (18–20°C) daje mózgowi sygnał do przejścia w tryb nocny." },
+              { icon: "📓", text: "Na 30 minut przed snem zapisz wszystko, co cię martwi — opróżnij głowę na papier." },
+              { icon: "🫁", text: "Oddychanie 4-7-8 przed zaśnięciem aktywuje przywspółczulny układ nerwowy." },
+            ],
+          },
+        ],
+      },
+    },
+    {
+      id: "relationships",
+      icon: "❤️",
+      title: "Relacje",
+      subtitle: "Oddalenie, konflikty, trudność w mówieniu o uczuciach.",
+      color: "from-rose-50 to-pink-50/80 dark:from-rose-950/25 dark:to-pink-950/15 dark:bg-[#181424]",
+      border: "border-rose-200 hover:border-rose-400 dark:border-rose-500/30 dark:hover:border-rose-400/60",
+      iconBg: "bg-rose-100 dark:bg-rose-900/40",
+      accentColor: "text-rose-800 dark:text-rose-300",
+      badgeColor: "bg-rose-100 text-rose-900 dark:bg-rose-900/40 dark:text-rose-200",
+      headerGradient: "from-rose-100 to-pink-50 dark:from-rose-950/60 dark:to-[#171324]",
+      article: {
+        intro:
+          "Wojna wpływa nie tylko na pojedynczą osobę — wnika w relacje między ludźmi, zmienia komunikację, bliskość i zdolność bycia obecnym.",
+        blocks: [
+          {
+            icon: "🔬",
+            label: "Co dzieje się z relacjami w warunkach stresu",
+            type: "paragraphs",
+            content: [
+              "Gdy każda osoba w rodzinie przeżywa własny stres, trudno pozostać emocjonalnie dostępnym dla innych. Ludzie zamykają się w sobie z braku zasobów.",
+              "Przewlekły lęk zwiększa drażliwość, przez co kłótnie o drobiazgi wybuchają znacznie częściej.",
+              "Czasami pojawia się poczucie wyobcowania nawet wobec najbliższych — to naturalna reakcja obronna.",
+            ],
+          },
+          {
+            icon: "📋",
+            label: "Jak wygląda to w codziennym życiu",
+            type: "list",
+            items: [
+              "Nie chce się mówić o tym, co czujesz — łatwiej milczeć",
+              "Drobne nieporozumienia wymykają się spod kontroli",
+              "Czujesz się samotny/a nawet będąc obok bliskich",
+              "Trudno przyjmować troskę lub prosić o wsparcie",
+              "Nie wiesz, jak wesprzeć kogoś, gdy sam/a jesteś na skraju wyczerpania",
+            ],
+          },
+          {
+            icon: "💡",
+            label: "Co pomaga chronić bliskość",
+            type: "tips",
+            items: [
+              { icon: "🗣️", text: "Mów o swoim stanie zamiast oskarżać: «Jestem teraz bardzo zmęczony/a»." },
+              { icon: "🤝", text: "Małe wspólne rytuały — poranna kawa albo krótki wieczorny spacer." },
+              { icon: "💬", text: "Zapytaj bliską osobę «Jak się czujesz?» i po prostu wysłuchaj bez dawania rad." },
+              { icon: "🔇", text: "Jeśli potrzebujesz chwili samotności — powiedz o tym spokojnie i szczerze." },
+              { icon: "👨‍👩‍👧", text: "Konsultacja z psychologiem pomaga odbudować porozumienie i poczucie bezpieczeństwa." },
+            ],
+          },
+        ],
+      },
+    },
+    {
+      id: "body",
+      icon: "🍽️",
+      title: "Ciało",
+      subtitle: "Apetyt, napięcie mięśniowe, zmęczenie, reakcje somatyczne na stres.",
+      color: "from-emerald-50 to-green-50/80 dark:from-emerald-950/25 dark:to-green-950/15 dark:bg-[#181424]",
+      border: "border-emerald-200 hover:border-emerald-400 dark:border-emerald-500/30 dark:hover:border-emerald-400/60",
+      iconBg: "bg-emerald-100 dark:bg-emerald-900/40",
+      accentColor: "text-emerald-800 dark:text-emerald-300",
+      badgeColor: "bg-emerald-100 text-emerald-900 dark:bg-emerald-900/40 dark:text-emerald-200",
+      headerGradient: "from-emerald-100 to-green-50 dark:from-emerald-950/60 dark:to-[#171324]",
+      article: {
+        intro:
+          "Ciało i psychika to jeden system. To, co dzieje się w głowie, zawsze odbija się w ciele — i odwrotnie.",
+        blocks: [
+          {
+            icon: "🔬",
+            label: "Jak stres objawia się w ciele",
+            type: "paragraphs",
+            content: [
+              "Przewlekły stres utrzymuje ciało w trybie «walcz lub uciekaj». Mięśnie są stale napięte, trawienie spowolnione, a odporność osłabiona.",
+              "Kortyzol wpływa na apetyt: u jednych gwałtownie spada, u innych pojawia się silna ochota na słodycze.",
+              "Częste bóle głowy, napięcie w karku i plecach czy zaciskanie szczęk to somatyczne przejawy lęku.",
+            ],
+          },
+          {
+            icon: "📋",
+            label: "Jak wygląda to w codziennym życiu",
+            type: "list",
+            items: [
+              "Stałe napięcie w ramionach, szyi lub szczęce",
+              "Bóle głowy bez wyraźnej przyczyny medycznej",
+              "Wyraźny spadek lub nagły wzrost apetytu",
+              "Częste przeziębienia przez osłabioną odporność",
+              "Uczucie ciężaru w klatce piersiowej lub «guli» w gardle",
+            ],
+          },
+          {
+            icon: "💡",
+            label: "Jak pomóc swojemu ciału",
+            type: "tips",
+            items: [
+              { icon: "🚶", text: "15–20 minut marszu pomaga spalić nagromadzone hormony stresu." },
+              { icon: "🫁", text: "Oddychanie przeponowe rozluźnia przeponę oraz mięśnie pleców." },
+              { icon: "🛁", text: "Ciepły prysznic lub kąpiel rozszerzają naczynia i łagodzą skurcze mięśni." },
+              { icon: "🍎", text: "Regularne ciepłe napoje i proste, zbilansowane posiłki stabilizują organizm." },
+              { icon: "🤲", text: "Delikatny automasaż karku i ramion zmniejsza napięcie somatyczne." },
+            ],
+          },
+        ],
+      },
+    },
+    {
+      id: "work",
+      icon: "💼",
+      title: "Praca",
+      subtitle: "Utrata motywacji, trudności ze skupieniem, odkładanie zadań.",
+      color: "from-amber-50 to-yellow-50/80 dark:from-amber-950/25 dark:to-yellow-950/15 dark:bg-[#181424]",
+      border: "border-amber-200 hover:border-amber-400 dark:border-amber-500/30 dark:hover:border-amber-400/60",
+      iconBg: "bg-amber-100 dark:bg-amber-900/40",
+      accentColor: "text-amber-800 dark:text-amber-300",
+      badgeColor: "bg-amber-100 text-amber-900 dark:bg-amber-900/40 dark:text-amber-200",
+      headerGradient: "from-amber-100 to-yellow-50 dark:from-amber-950/60 dark:to-[#171324]",
+      article: {
+        intro:
+          "Wydajność w czasie wojny nie może być taka sama jak w czasie pokoju. Twój organizm zużywa ogromną ilość energii na samą adaptację.",
+        blocks: [
+          {
+            icon: "🔬",
+            label: "Dlaczego praca w stresie jest tak trudna",
+            type: "paragraphs",
+            content: [
+              "Mózg w trybie zagrożenia wyłącza energochłonne procesy planowania i myślenia abstrakcyjnego.",
+              "Prokrastynacja w kryzysie to nie lenistwo, lecz tarcza ochronna przeciążonej psychiki.",
+              "Utrata poczucia sensu zadań («po co to wszystko?») jest naturalną reakcją egzystencjalną na wojnę.",
+            ],
+          },
+          {
+            icon: "📋",
+            label: "Jak wygląda to w codziennym życiu",
+            type: "list",
+            items: [
+              "Siedzisz przed ekranem i nie możesz zacząć nawet prostego zadania",
+              "Praca, która zajmowała godzinę, teraz ciągnie się pół dnia",
+              "Ciągłe poczucie winy z powodu wolniejszego tempa",
+              "Brak satysfakcji nawet po ukończeniu ważnych projektów",
+              "Wypalenie emocjonalne w codziennej rutynie zawodowej",
+            ],
+          },
+          {
+            icon: "💡",
+            label: "Jak odzyskać sprawczość w pracy",
+            type: "tips",
+            items: [
+              { icon: "📌", text: "Wybierz tylko 1 najważniejsze zadanie na dany dzień roboczy." },
+              { icon: "⏱️", text: "Pracuj w blokach po 20 minut z obowiązkowymi przerwami." },
+              { icon: "🧩", text: "Rozbij duże zadanie na drobne, wykonalne mikrokroki." },
+              { icon: "🎯", text: "Doceniaj każdą wykonaną czynność bez umniejszania swoich wysiłków." },
+              { icon: "💬", text: "Szczerze ustalaj realistyczne terminy z zespołem." },
+            ],
+          },
+        ],
+      },
+    },
+    {
+      id: "future",
+      icon: "🌫️",
+      title: "Przyszłość",
+      subtitle: "Poczucie niepewności, wyrzuty sumienia przy odpoczynku, utrata planów.",
+      color: "from-slate-50 to-gray-50/80 dark:from-slate-900/40 dark:to-gray-900/30 dark:bg-[#181424]",
+      border: "border-slate-200 hover:border-slate-400 dark:border-slate-700/60 dark:hover:border-slate-500/80",
+      iconBg: "bg-slate-100 dark:bg-slate-800/70",
+      accentColor: "text-slate-800 dark:text-slate-200",
+      badgeColor: "bg-slate-100 text-slate-800 dark:bg-slate-800/60 dark:text-slate-200",
+      headerGradient: "from-slate-100 to-gray-50 dark:from-slate-900/70 dark:to-[#171324]",
+      article: {
+        intro:
+          "Niepewność to jedno z najcięższych obciążeń psychicznych. Mózg dąży do przewidywalności, a wojna zmusza do życia w horyzoncie kilku godzin.",
+        blocks: [
+          {
+            icon: "🔬",
+            label: "Dlaczego przyszłość przeraża w czasie wojny",
+            type: "paragraphs",
+            content: [
+              "Wojna burzy dotychczasowe punkty odniesienia i poczucie kontroli nad własnym życiem.",
+              "Syndrom ocalałego wywołuje wstyd przed snuciem osobistych planów lub marzeń.",
+              "Zawężenie horyzontu planowania do kilku dni to naturalny mechanizm chroniący przed rozczarowaniem.",
+            ],
+          },
+          {
+            icon: "📋",
+            label: "Jak wygląda to w codziennym życiu",
+            type: "list",
+            items: [
+              "«Nie ma sensu niczego planować, i tak wszystko może runąć»",
+              "Strach przed kupowaniem rzeczy lub rozpoczynaniem nauki",
+              "Wstyd wobec osób, które straciły dom lub bliskich",
+              "Myśli o kolejnym roku wywołują paraliżujący niepokój",
+              "Poczucie zamrożonego, odłożonego na później życia",
+            ],
+          },
+          {
+            icon: "💡",
+            label: "Jak odzyskać poczucie perspektywy",
+            type: "tips",
+            items: [
+              { icon: "📅", text: "Planuj nie na lata, lecz na najbliższe 2–3 dni." },
+              { icon: "🌱", text: "Skup się na obszarze, na który masz bezpośredni wpływ tu i teraz." },
+              { icon: "💆", text: "Pozwól sobie na odpoczynek — dbanie o siebie pomaga przetrwać i wspierać innych." },
+              { icon: "🤝", text: "Wsparcie i pomoc innym przywracają poczucie sensu." },
+              { icon: "📖", text: "Zapisuj drobne codzienne sukcesy i chwile wdzięczności w dzienniku." },
+            ],
+          },
+        ],
+      },
+    },
+  ],
 };
 
 export const getWarEffects = (locale = "uk") => {
