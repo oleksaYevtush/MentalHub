@@ -47,6 +47,10 @@ export default function MoodChart() {
               stroke="var(--color-border)"
             />
             <Tooltip
+              formatter={(value) => [
+                `${value} — ${t(`tracker.moodLabels.${value}`)}`,
+                t("tracker.tooltipLabel"),
+              ]}
               contentStyle={{
                 backgroundColor: "var(--color-surface)",
                 borderColor: "var(--color-border)",
@@ -59,6 +63,7 @@ export default function MoodChart() {
             <Line
               type="monotone"
               dataKey="mood"
+              name={t("tracker.tooltipLabel")}
               stroke="var(--color-primary)"
               strokeWidth={2.5}
               dot={{ r: 4, fill: "var(--color-primary)", stroke: "var(--color-surface)", strokeWidth: 2 }}

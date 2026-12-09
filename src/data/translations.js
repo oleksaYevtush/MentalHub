@@ -1,5 +1,9 @@
 export const translations = {
   uk: {
+    meta: {
+      title: "MentalHub — Ментальне здоров'я під час війни",
+      description: "Платформа підтримки ментального здоров'я під час війни з трекером настрою, тестами рівня стресу та дихальними практиками."
+    },
     common: {
       close: "Закрити",
       closeRecord: "Закрити запис",
@@ -399,6 +403,7 @@ export const translations = {
       contextTitle: "Контекст дня (обери за бажанням):",
       save: "Зберегти",
       saved: "Зафіксовано в хроніці",
+      tooltipLabel: "Настрій",
       moodScale: {
         1: "Виснаження",
         2: "Тривога",
@@ -440,6 +445,7 @@ export const translations = {
       }
     },
     footer: {
+      badge: "АРХІВ І ТУРБОТА",
       description: "Платформа психоемоційної підтримки та документування досвіду українців під час повномасштабної війни. Створено для відновлення внутрішнього ресурсу та взаємної солідарності.",
       tagline: "Платформа психоемоційної підтримки та документування досвіду українців під час повномасштабної війни. Створено для відновлення внутрішнього ресурсу та взаємної солідарності.",
       confidentiality: "🛡️ Повна конфіденційність: твої записи, тести та настрій зберігаються лише на твоєму пристрої.",
@@ -468,6 +474,10 @@ export const translations = {
   },
 
   en: {
+    meta: {
+      title: "MentalHub — Mental Health During Wartime",
+      description: "Wartime mental health support platform with a mood tracker, stress screening test, and guided breathing practices."
+    },
     common: {
       close: "Close",
       closeRecord: "Close entry",
@@ -867,6 +877,7 @@ export const translations = {
       contextTitle: "Daily context tags (optional):",
       save: "Save",
       saved: "Recorded in chronicle",
+      tooltipLabel: "Mood",
       moodScale: {
         1: "Exhaustion",
         2: "Anxiety",
@@ -908,6 +919,7 @@ export const translations = {
       }
     },
     footer: {
+      badge: "ARCHIVE & CARE",
       description: "Platform for psycho-emotional support and documenting Ukrainian experiences during the full-scale war. Built to restore inner resources and foster mutual solidarity.",
       tagline: "Platform for psycho-emotional support and documenting Ukrainian experiences during the full-scale war. Built to restore inner resources and foster mutual solidarity.",
       confidentiality: "🛡️ Total confidentiality: your notes, tests, and mood entries are stored strictly on your device.",
@@ -936,6 +948,10 @@ export const translations = {
   },
 
   de: {
+    meta: {
+      title: "MentalHub — Psychische Gesundheit im Krieg",
+      description: "Plattform für psychologische Unterstützung im Krieg mit Stimmungstracker, Stresstest und geführten Atemübungen."
+    },
     common: {
       close: "Schließen",
       closeRecord: "Eintrag schließen",
@@ -1335,6 +1351,7 @@ export const translations = {
       contextTitle: "Tageskontext (optional auswählen):",
       save: "Speichern",
       saved: "In Chronik gespeichert",
+      tooltipLabel: "Stimmung",
       moodScale: {
         1: "Erschöpfung",
         2: "Angst",
@@ -1376,6 +1393,7 @@ export const translations = {
       }
     },
     footer: {
+      badge: "ARCHIV & FÜRSORGE",
       description: "Plattform für psycho-emotionale Unterstützung und Dokumentation von Erfahrungen während des Krieges. Geschaffen zur Stärkung innerer Ressourcen und solidarischem Beistand.",
       tagline: "Plattform für psycho-emotionale Unterstützung und Dokumentation von Erfahrungen während des Krieges. Geschaffen zur Stärkung innerer Ressourcen und solidarischem Beistand.",
       confidentiality: "🛡️ Höchste Vertraulichkeit: deine Aufzeichnungen, Tests und Stimmungsdaten verbleiben nur auf deinem Gerät.",
@@ -1404,6 +1422,10 @@ export const translations = {
   },
 
   pl: {
+    meta: {
+      title: "MentalHub — Zdrowie psychiczne w czasie wojny",
+      description: "Platforma wsparcia zdrowia psychicznego w czasie wojny z dziennikiem nastroju, testem stresu i praktykami oddechowymi."
+    },
     common: {
       close: "Zamknij",
       closeRecord: "Zamknij wpis",
@@ -1803,6 +1825,7 @@ export const translations = {
       contextTitle: "Kontekst dnia (wybierz opcjonalnie):",
       save: "Zapisz",
       saved: "Zapisano w kronice",
+      tooltipLabel: "Nastrój",
       moodScale: {
         1: "Wyczerpanie",
         2: "Lęk",
@@ -1844,6 +1867,7 @@ export const translations = {
       }
     },
     footer: {
+      badge: "ARCHIWUM I TROSKA",
       description: "Platforma wsparcia psychoemocjonalnego oraz dokumentowania doświadczeń w czasie pełnoskalowej wojny. Stworzona z myślą o odbudowie zasobów wewnętrznych i wzajemnej solidarności.",
       tagline: "Platforma wsparcia psychoemocjonalnego oraz dokumentowania doświadczeń w czasie pełnoskalowej wojny. Stworzona z myślą o odbudowie zasobów wewnętrznych i wzajemnej solidarności.",
       confidentiality: "🛡️ Pełna poufność: twoje zapiski, testy i wpisy nastroju są przechowywane wyłącznie na twoim urządzeniu.",

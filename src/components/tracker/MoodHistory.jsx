@@ -36,6 +36,15 @@ export default function MoodHistory() {
         {recent.map((e, i) => {
           const emoji = moodEmojis[e.mood] || "📝";
           const label = t(`tracker.moodLabels.${e.mood}`) || t("tracker.moodLabels.default");
+          const hasTagKeys = Array.isArray(e.tagKeys);
+          const displayNote = hasTagKeys
+            ? [
+                e.tagKeys.map((k) => t(`tracker.tags.${k}`)).join(" • "),
+                e.rawNote || "",
+              ]
+                .filter(Boolean)
+                .join(" — ")
+            : e.note;
           return (
             <div
               key={i}
@@ -54,9 +63,9 @@ export default function MoodHistory() {
                     {formatDate(e.date, locale)}
                   </span>
                 </div>
-                {e.note && (
+                {displayNote && (
                   <p className="text-xs sm:text-sm text-default/90 font-sans leading-relaxed break-words">
-                    {e.note}
+                    {displayNote}
                   </p>
                 )}
               </div>

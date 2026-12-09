@@ -6,8 +6,8 @@ import StoryModal from "./StoryModal";
 
 export default function SilentStoriesSection() {
   const { locale, t } = useLanguage();
-  const [selectedStory, setSelectedStory] = useState(null);
-  const [selectedTag, setSelectedTag] = useState(t("silentStoriesSection.all"));
+  const [selectedStoryId, setSelectedStoryId] = useState(null);
+  const [selectedFilterId, setSelectedFilterId] = useState("all");
   const [solidarityCounts, setSolidarityCounts] = useState({
     "war-fatigue": 342,
     "safe-but-scared": 289,
@@ -18,15 +18,19 @@ export default function SilentStoriesSection() {
   const stories = getSilentStories(locale);
   const allLabel = t("silentStoriesSection.all");
 
-  const tags = [allLabel, ...new Set(stories.map((s) => s.tag))];
+  const filterOptions = [
+    { id: "all", label: allLabel },
+    ...stories.map((s) => ({ id: s.id, label: s.tag })),
+  ];
 
-  // If selected tag is not in current language tags, reset to all
-  const activeTag = tags.includes(selectedTag) ? selectedTag : allLabel;
+  const activeFilter = filterOptions.find((f) => f.id === selectedFilterId) || filterOptions[0];
 
   const filteredStories =
-    activeTag === allLabel
+    activeFilter.id === "all"
       ? stories
-      : stories.filter((s) => s.tag === activeTag);
+      : stories.filter((s) => s.id === activeFilter.id);
+
+  const selectedStory = stories.find((s) => s.id === selectedStoryId) || null;
 
   const toggleSolidarity = (id, e) => {
     e.stopPropagation();
@@ -58,17 +62,17 @@ export default function SilentStoriesSection() {
 
             {/* Filter Pills */}
             <div className="flex flex-wrap items-center gap-1.5">
-              {tags.map((tag) => (
+              {filterOptions.map((opt) => (
                 <button
-                  key={tag}
-                  onClick={() => setSelectedTag(tag)}
+                  key={opt.id}
+                  onClick={() => setSelectedFilterId(opt.id)}
                   className={`px-3 py-1.5 rounded-lg text-xs font-mono transition-all cursor-pointer ${
-                    activeTag === tag
+                    activeFilter.id === opt.id
                       ? "bg-primary text-white font-semibold"
                       : "bg-surface border border-default text-muted hover:text-default hover:border-default"
                   }`}
                 >
-                  {tag}
+                  {opt.label}
                 </button>
               ))}
             </div>
@@ -85,7 +89,7 @@ export default function SilentStoriesSection() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.95 }}
                   transition={{ duration: 0.25, delay: i * 0.05 }}
-                  onClick={() => setSelectedStory(item)}
+                  onClick={() => setSelectedStoryId(item.id)}
                   className="group relative flex flex-col justify-between p-7 rounded-2xl bg-surface border border-default hover:border-primary/60 transition-all duration-200 cursor-pointer shadow-xs hover:shadow-sm"
                 >
                   <div>
@@ -114,7 +118,7 @@ export default function SilentStoriesSection() {
 
                     <button
                       onClick={(e) => toggleSolidarity(item.id, e)}
-                      title={t("silentStoriesSection.resonated")}
+                      title={t("silentStoriesSection.solidarityTooltip")}
                       className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-mono bg-surfaceSubtle border border-default hover:border-secondary/40 text-muted hover:text-secondary transition-colors"
                     >
                       <span>🤝</span>
@@ -138,7 +142,7 @@ export default function SilentStoriesSection() {
       {selectedStory && (
         <StoryModal
           storyItem={selectedStory}
-          onClose={() => setSelectedStory(null)}
+          onClose={() => setSelectedStoryId(null)}
         />
       )}
     </>

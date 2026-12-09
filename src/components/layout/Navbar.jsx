@@ -4,9 +4,13 @@ import { useLanguage } from "../../context/LanguageContext";
 
 export default function Navbar() {
   const { locale, changeLanguage, supportedLanguages, t } = useLanguage();
-  const [theme, setTheme] = useState(
-    localStorage.getItem("theme") || "light"
-  );
+  const [theme, setTheme] = useState(() => {
+    try {
+      return localStorage.getItem("theme") || "light";
+    } catch {
+      return "light";
+    }
+  });
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
@@ -15,7 +19,11 @@ export default function Navbar() {
     } else {
       document.documentElement.classList.remove("dark");
     }
-    localStorage.setItem("theme", theme);
+    try {
+      localStorage.setItem("theme", theme);
+    } catch {
+      // Ignore storage errors
+    }
   }, [theme]);
 
   const toggleTheme = () => {
@@ -62,7 +70,7 @@ export default function Navbar() {
         </nav>
 
         {/* Right Actions */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3">
           {/* Emergency Hotline (Desktop) */}
           <a
             href="tel:0800505101"
@@ -86,7 +94,7 @@ export default function Navbar() {
                 onClick={() => changeLanguage(lang)}
                 aria-pressed={locale === lang}
                 aria-label={`Switch language to ${lang.toUpperCase()}`}
-                className={`px-2 py-1 text-[11px] font-mono font-bold rounded uppercase transition-all duration-150 cursor-pointer ${
+                className={`px-1.5 sm:px-2 py-1 text-[10px] sm:text-[11px] font-mono font-bold rounded uppercase transition-all duration-150 cursor-pointer ${
                   locale === lang
                     ? "bg-surface text-primary shadow-xs font-extrabold border border-border"
                     : "text-muted hover:text-default"
@@ -172,12 +180,14 @@ export default function Navbar() {
 
           <div className="pt-2 flex items-center justify-between text-xs text-muted">
             <span>{t("navbar.languageLabel")}</span>
-            <div className="flex items-center bg-surfaceSubtle p-0.5 rounded-lg border border-default">
+            <div className="flex items-center bg-surfaceSubtle p-0.5 rounded-lg border border-default" role="group" aria-label="Language">
               {(supportedLanguages || ["uk", "en", "de", "pl"]).map((lang) => (
                 <button
                   key={lang}
                   type="button"
                   onClick={() => changeLanguage(lang)}
+                  aria-pressed={locale === lang}
+                  aria-label={`Switch language to ${lang.toUpperCase()}`}
                   className={`px-2.5 py-1 text-xs font-mono font-bold rounded uppercase transition-all duration-150 cursor-pointer ${
                     locale === lang
                       ? "bg-surface text-primary shadow-xs font-extrabold border border-border"

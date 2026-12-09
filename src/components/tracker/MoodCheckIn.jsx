@@ -35,7 +35,13 @@ export default function MoodCheckIn() {
       ? `${localizedTags.join(" • ")}${note ? ` — ${note}` : ""}`
       : note;
 
-    addEntry({ mood, note: finalNote, date: new Date().toISOString() });
+    addEntry({
+      mood,
+      note: finalNote,
+      tagKeys: selectedTagKeys,
+      rawNote: note,
+      date: new Date().toISOString(),
+    });
     setMood(null);
     setNote("");
     setSelectedTagKeys([]);

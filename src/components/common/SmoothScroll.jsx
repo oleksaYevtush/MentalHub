@@ -31,14 +31,29 @@ export default function SmoothScroll() {
     };
   }, []);
 
-  // Scroll to top on route change
+  // Scroll to hash target or top on route change
   useEffect(() => {
+    if (location.hash) {
+      const targetId = location.hash.slice(1);
+      const timer = setTimeout(() => {
+        const el = document.getElementById(targetId);
+        if (el) {
+          if (window.__lenis) {
+            window.__lenis.scrollTo(el);
+          } else {
+            el.scrollIntoView({ behavior: "smooth" });
+          }
+        }
+      }, 60);
+      return () => clearTimeout(timer);
+    }
+
     if (window.__lenis) {
       window.__lenis.scrollTo(0, { immediate: true });
     } else {
       window.scrollTo(0, 0);
     }
-  }, [location.pathname]);
+  }, [location.pathname, location.hash]);
 
   return null;
 }

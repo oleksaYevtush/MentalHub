@@ -6,8 +6,9 @@ import SymptomModal from "./SymptomModal";
 
 export default function SymptomsSection() {
   const { locale, t } = useLanguage();
-  const [selected, setSelected] = useState(null);
+  const [selectedId, setSelectedId] = useState(null);
   const symptoms = getSymptoms(locale);
+  const selected = symptoms.find((s) => s.id === selectedId) || null;
 
   return (
     <>
@@ -39,7 +40,7 @@ export default function SymptomsSection() {
                 transition={{ duration: 0.3, delay: i * 0.05 }}
                 whileHover={{ y: -3 }}
                 whileTap={{ scale: 0.99 }}
-                onClick={() => setSelected(symptom)}
+                onClick={() => setSelectedId(symptom.id)}
                 className="group text-left p-6 rounded-2xl bg-surface border border-default hover:border-primary/50 transition-all duration-200 cursor-pointer shadow-xs flex flex-col justify-between"
               >
                 <div>
@@ -71,7 +72,7 @@ export default function SymptomsSection() {
 
       {/* Modal */}
       {selected && (
-        <SymptomModal symptom={selected} onClose={() => setSelected(null)} />
+        <SymptomModal symptom={selected} onClose={() => setSelectedId(null)} />
       )}
     </>
   );

@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { useLanguage } from "../../context/LanguageContext";
 
 export default function Footer() {
@@ -12,7 +13,7 @@ export default function Footer() {
             <span className="w-3 h-3 rounded-full bg-primary" />
             <span className="font-serif font-bold text-xl tracking-tight">MentalHub</span>
             <span className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-surfaceSubtle border border-default text-muted">
-              ARCHIVE & CARE
+              {t("footer.badge")}
             </span>
           </div>
           <p className="text-xs sm:text-sm text-muted leading-relaxed font-sans max-w-sm">
@@ -57,29 +58,29 @@ export default function Footer() {
           </div>
           <ul className="space-y-2 text-xs font-sans text-muted">
             <li>
-              <a href="/#silent-stories" className="hover:text-primary transition-colors">
+              <Link to="/#silent-stories" className="hover:text-primary transition-colors">
                 • {t("footer.silentStories")}
-              </a>
+              </Link>
             </li>
             <li>
-              <a href="/#war-effects" className="hover:text-primary transition-colors">
+              <Link to="/#war-effects" className="hover:text-primary transition-colors">
                 • {t("footer.psychosomaticAtlas")}
-              </a>
+              </Link>
             </li>
             <li>
-              <a href="/#breathing-section" className="hover:text-primary transition-colors">
+              <Link to="/#breathing-section" className="hover:text-primary transition-colors">
                 • {t("footer.breathingSanctuary")}
-              </a>
+              </Link>
             </li>
             <li>
-              <a href="/#symptoms-section" className="hover:text-primary transition-colors">
+              <Link to="/#symptoms-section" className="hover:text-primary transition-colors">
                 • {t("footer.psychologicalStates")}
-              </a>
+              </Link>
             </li>
             <li>
-              <a href="/#tips-section" className="hover:text-primary transition-colors">
+              <Link to="/#tips-section" className="hover:text-primary transition-colors">
                 • {t("footer.barometer")}
-              </a>
+              </Link>
             </li>
           </ul>
         </div>

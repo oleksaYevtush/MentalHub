@@ -57,8 +57,9 @@ const CARD_THEMES = [
 
 export default function WarEffectsSection() {
   const { locale, t } = useLanguage();
-  const [selected, setSelected] = useState(null);
+  const [selectedId, setSelectedId] = useState(null);
   const effects = getWarEffects(locale);
+  const selected = effects.find((e) => e.id === selectedId) || null;
 
   return (
     <>
@@ -92,7 +93,7 @@ export default function WarEffectsSection() {
                   transition={{ duration: 0.3, delay: i * 0.05 }}
                   whileHover={{ y: -3 }}
                   whileTap={{ scale: 0.99 }}
-                  onClick={() => setSelected(item)}
+                  onClick={() => setSelectedId(item.id)}
                   className={`group text-left p-6 rounded-2xl bg-surface border ${theme.border} transition-all duration-200 cursor-pointer shadow-xs hover:shadow-md flex flex-col justify-between`}
                 >
                   <div>
@@ -148,7 +149,7 @@ export default function WarEffectsSection() {
 
       {/* Article modal */}
       {selected && (
-        <ArticleModal item={selected} onClose={() => setSelected(null)} />
+        <ArticleModal item={selected} onClose={() => setSelectedId(null)} />
       )}
     </>
   );

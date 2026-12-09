@@ -6,24 +6,38 @@ const LanguageContext = createContext();
 export const SUPPORTED_LANGUAGES = ["uk", "en", "de", "pl"];
 
 export function LanguageProvider({ children }) {
+  const normalizeLocale = (raw) => {
+    if (!raw || typeof raw !== "string") return "";
+    const lower = raw.toLowerCase().trim();
+    if (SUPPORTED_LANGUAGES.includes(lower)) return lower;
+    const base = lower.split(/[-_]/)[0];
+    return SUPPORTED_LANGUAGES.includes(base) ? base : "";
+  };
+
   const [locale, setLocale] = useState(() => {
     if (typeof window === "undefined") return "uk";
     
     // 1. Check URL search param (?lang=en or ?locale=en)
     try {
       const urlParams = new URLSearchParams(window.location.search);
-      const urlLang = urlParams.get("lang") || urlParams.get("locale") || urlParams.get("lng");
-      if (urlLang && SUPPORTED_LANGUAGES.includes(urlLang.toLowerCase())) {
-        return urlLang.toLowerCase();
+      const urlLang = normalizeLocale(
+        urlParams.get("lang") || urlParams.get("locale") || urlParams.get("lng")
+      );
+      if (urlLang) {
+        return urlLang;
       }
     } catch {
       // Ignore URL parsing errors
     }
 
     // 2. Check localStorage
-    const saved = window.localStorage.getItem("locale");
-    if (saved && SUPPORTED_LANGUAGES.includes(saved)) {
-      return saved;
+    try {
+      const saved = normalizeLocale(window.localStorage.getItem("locale"));
+      if (saved) {
+        return saved;
+      }
+    } catch {
+      // Ignore storage access errors
     }
 
     // 3. Fallback to default
@@ -32,8 +46,8 @@ export function LanguageProvider({ children }) {
 
   // Method to change language across the app, sync storage, URL, and document
   const changeLanguage = (newLocale) => {
-    const target = (newLocale || "").toLowerCase();
-    if (!SUPPORTED_LANGUAGES.includes(target)) {
+    const target = normalizeLocale(newLocale);
+    if (!target) {
       console.warn(`[LanguageContext] Unsupported locale: ${newLocale}`);
       return;
     }
@@ -41,7 +55,11 @@ export function LanguageProvider({ children }) {
     setLocale(target);
 
     if (typeof window !== "undefined") {
-      window.localStorage.setItem("locale", target);
+      try {
+        window.localStorage.setItem("locale", target);
+      } catch {
+        // Ignore storage errors
+      }
       document.documentElement.lang = target;
 
       // Update URL query parameter without full reload
@@ -57,8 +75,20 @@ export function LanguageProvider({ children }) {
 
   useEffect(() => {
     if (typeof window !== "undefined") {
-      window.localStorage.setItem("locale", locale);
+      try {
+        window.localStorage.setItem("locale", locale);
+      } catch {
+        // Ignore storage errors
+      }
       document.documentElement.lang = locale;
+      const meta = translations[locale]?.meta || translations.uk?.meta;
+      if (meta?.title) {
+        document.title = meta.title;
+      }
+      if (meta?.description) {
+        const descEl = document.querySelector('meta[name="description"]');
+        if (descEl) descEl.setAttribute("content", meta.description);
+      }
     }
   }, [locale]);
 
@@ -67,9 +97,11 @@ export function LanguageProvider({ children }) {
     const handleLocationChange = () => {
       try {
         const urlParams = new URLSearchParams(window.location.search);
-        const urlLang = urlParams.get("lang") || urlParams.get("locale") || urlParams.get("lng");
-        if (urlLang && SUPPORTED_LANGUAGES.includes(urlLang.toLowerCase()) && urlLang.toLowerCase() !== locale) {
-          setLocale(urlLang.toLowerCase());
+        const urlLang = normalizeLocale(
+          urlParams.get("lang") || urlParams.get("locale") || urlParams.get("lng")
+        );
+        if (urlLang && urlLang !== locale) {
+          setLocale(urlLang);
         }
       } catch {
         // Ignore errors
