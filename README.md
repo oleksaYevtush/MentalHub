@@ -6,7 +6,7 @@ Living through war is exhausting. 😮‍💨 Mental Hub is a calm corner of the
 
 🚀 **[Try the live demo](https://mentalhub-nine.vercel.app/)** ✨
 
-🌍 Speaks Ukrainian 🇺🇦, English 🇬🇧 and German 🇩🇪
+🌍 Speaks Ukrainian 🇺🇦, English 🇬🇧, German 🇩🇪 and Polish 🇵🇱
 
 ## ✨ What you can do here
 
@@ -30,12 +30,12 @@ Living through war is exhausting. 😮‍💨 Mental Hub is a calm corner of the
 
 ## ⚡ Getting started
 
-Requires Node.js 18 or newer.
+Use Node.js 24 LTS.
 
 ```bash
 git clone https://github.com/oleksaYevtush/MentalHub.git
 cd MentalHub
-npm install
+npm ci
 npm run dev
 ```
 
@@ -61,7 +61,20 @@ src/
 └── utils/        # Stress calculation, date formatting
 ```
 
+## Checks
+
+Run `npm run lint`, `npm run typecheck`, `npm test` and `npm run build`. Install Chromium once with
+`npx playwright install chromium`, then run `npm run e2e` against the built site.
+Set `BROWSER_CHANNEL=chrome` to use an installed Chrome instead.
+
 ## 🔒 Privacy
+
+Anyone using the same browser profile can read the unencrypted mood history.
+Use Clear history to delete it. New notes are limited to 4,000 characters.
+New saves stop at a 4 MiB UTF-16 history budget or the browser quota, whichever comes first.
+If storage is full, the draft stays in the form. When recovery is offered,
+confirming it keeps readable entries and discards malformed rows.
+
 
 Your feelings stay with you. 🤍 Mood entries are stored in your browser’s localStorage. The app has no backend for them.
 

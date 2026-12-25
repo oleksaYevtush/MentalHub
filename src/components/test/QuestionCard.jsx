@@ -23,7 +23,7 @@ export default function QuestionCard() {
         {t(`test.questions.q${question.id}`)}
       </h2>
 
-      <AnswerSlider onAnswer={(val) => setAnswer(currentQuestion, val)} />
+      <AnswerSlider key={question.id} onAnswer={(val) => setAnswer(currentQuestion, val)} />
     </div>
   );
 }

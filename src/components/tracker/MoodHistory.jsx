@@ -1,3 +1,4 @@
+import { useState } from "react";
 import useMoodStore from "../../store/useMoodStore";
 import { formatDate } from "../../utils/formatDate";
 import { useLanguage } from "../../context/LanguageContext";
@@ -12,10 +13,11 @@ const moodEmojis = {
 
 export default function MoodHistory() {
   const { locale, t } = useLanguage();
-  const { entries } = useMoodStore();
-  const recent = [...entries].reverse().slice(0, 8);
+  const { entries, error, damaged, clearEntries, recoverEntries } = useMoodStore();
+  const [limit, setLimit] = useState(8);
+  const recent = entries.slice(-limit).reverse();
 
-  if (recent.length === 0) return null;
+  if (!recent.length && !damaged && !error) return null;
 
   return (
     <div className="bg-surface border border-default rounded-2xl p-6 sm:p-8 shadow-xs">
@@ -35,19 +37,12 @@ export default function MoodHistory() {
       <div className="space-y-3">
         {recent.map((e, i) => {
           const emoji = moodEmojis[e.mood] || "📝";
-          const label = t(`tracker.moodLabels.${e.mood}`) || t("tracker.moodLabels.default");
-          const hasTagKeys = Array.isArray(e.tagKeys);
-          const displayNote = hasTagKeys
-            ? [
-                e.tagKeys.map((k) => t(`tracker.tags.${k}`)).join(" • "),
-                e.rawNote || "",
-              ]
-                .filter(Boolean)
-                .join(" — ")
-            : e.note;
+          const label = t(`tracker.moodLabels.${e.mood}`);
+          const displayNote = [e.tagKeys.map(k => t(`tracker.tags.${k}`)).join(" • "), e.rawNote]
+            .filter(Boolean).join(" — ");
           return (
             <div
-              key={i}
+              key={`${e.date}-${entries.length - i}`}
               className="p-4 rounded-xl bg-surfaceSubtle border border-default flex items-start gap-3.5"
             >
               <div className="w-10 h-10 rounded-lg bg-surface border border-default flex items-center justify-center text-xl shrink-0">
@@ -72,6 +67,19 @@ export default function MoodHistory() {
             </div>
           );
         })}
+      </div>
+      {error && <p role="alert">{t("tracker.storageError")}</p>}
+      {damaged && <p role="alert">{t("tracker.damaged")}</p>}
+      <div className="flex gap-4 mt-4 text-xs text-primary">
+        {limit < entries.length && <button onClick={() => setLimit(limit + 8)}>{t("tracker.more")}</button>}
+        {damaged && entries.length > 0 && (
+          <button onClick={() => window.confirm(t("tracker.recover")) && recoverEntries()}>
+            {t("tracker.recover")}
+          </button>
+        )}
+        <button onClick={() => window.confirm(t("tracker.confirm")) && clearEntries()}>
+          {t("tracker.clear")}
+        </button>
       </div>
     </div>
   );

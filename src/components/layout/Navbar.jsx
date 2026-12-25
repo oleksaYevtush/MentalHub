@@ -4,13 +4,9 @@ import { useLanguage } from "../../context/LanguageContext";
 
 export default function Navbar() {
   const { locale, changeLanguage, supportedLanguages, t } = useLanguage();
-  const [theme, setTheme] = useState(() => {
-    try {
-      return localStorage.getItem("theme") || "light";
-    } catch {
-      return "light";
-    }
-  });
+  const [theme, setTheme] = useState(() =>
+    document.documentElement.classList.contains("dark") ? "dark" : "light"
+  );
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
@@ -87,7 +83,7 @@ export default function Navbar() {
             role="group"
             aria-label="Language"
           >
-            {(supportedLanguages || ["uk", "en", "de", "pl"]).map((lang) => (
+            {supportedLanguages.map((lang) => (
               <button
                 key={lang}
                 type="button"
@@ -181,7 +177,7 @@ export default function Navbar() {
           <div className="pt-2 flex items-center justify-between text-xs text-muted">
             <span>{t("navbar.languageLabel")}</span>
             <div className="flex items-center bg-surfaceSubtle p-0.5 rounded-lg border border-default" role="group" aria-label="Language">
-              {(supportedLanguages || ["uk", "en", "de", "pl"]).map((lang) => (
+              {supportedLanguages.map((lang) => (
                 <button
                   key={lang}
                   type="button"

@@ -355,5 +355,3 @@ const storiesData = {
 export const getSilentStories = (locale = "uk") => {
   return storiesData[locale] || storiesData.uk;
 };
-
-export const silentStories = storiesData.uk;

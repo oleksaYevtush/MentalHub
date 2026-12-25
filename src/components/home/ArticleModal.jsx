@@ -1,26 +1,11 @@
 import { motion, AnimatePresence } from "framer-motion";
-import { useEffect } from "react";
+import useDialog from "../../hooks/useDialog";
 import { useLanguage } from "../../context/LanguageContext";
 
 export default function ArticleModal({ item, onClose }) {
   const { t } = useLanguage();
 
-  useEffect(() => {
-    const handleKey = (e) => e.key === "Escape" && onClose();
-    window.addEventListener("keydown", handleKey);
-    return () => window.removeEventListener("keydown", handleKey);
-  }, [onClose]);
-
-  useEffect(() => {
-    window.__lenis?.stop();
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.body.style.overflow = "";
-      window.__lenis?.start();
-    };
-  }, []);
-
-  if (!item) return null;
+  const dialog = useDialog(onClose);
 
   return (
     <AnimatePresence>
@@ -40,6 +25,11 @@ export default function ArticleModal({ item, onClose }) {
 
         {/* Modal panel */}
         <motion.div
+          ref={dialog}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="dialog-title"
+          tabIndex={-1}
           data-lenis-prevent
           className="relative z-10 bg-surface border border-default text-default rounded-2xl shadow-xl w-full max-w-2xl max-h-[92vh] flex flex-col overflow-hidden paper-texture"
           initial={{ opacity: 0, scale: 0.96, y: 16 }}
@@ -58,7 +48,7 @@ export default function ArticleModal({ item, onClose }) {
                   <span className="text-[11px] font-mono text-muted uppercase tracking-wider">
                     {t("warEffectsSection.atlas")}
                   </span>
-                  <h2 className="text-xl sm:text-2xl font-serif font-semibold text-default leading-tight">
+                  <h2 id="dialog-title" className="text-xl sm:text-2xl font-serif font-semibold text-default leading-tight">
                     {item.title}
                   </h2>
                   <p className="text-xs sm:text-sm text-muted mt-0.5">{item.subtitle}</p>

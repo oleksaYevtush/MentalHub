@@ -9,7 +9,6 @@ export const translations = {
       closeRecord: "Закрити запис",
       hotline: "Гаряча лінія допомоги: ",
       hotlineNumber: "0 800 505 101",
-      free247: "0 800 505 101 (24/7, безкоштовно)",
       backHome: "Повернутися на головну",
       reset: "Скинути",
       menu: "Меню",
@@ -101,28 +100,13 @@ export const translations = {
       exploreAction: "Дослідити механізм",
       reminderTitle: "Важливе нагадування",
       reminderText: "Фізичні симптоми (стиснуті щелепи, головний біль, тахікардія) — це реальні тілесні реакції. Якщо стан погіршується, проконсультуйся з лікарем або терапевтом.",
-      consultation: "Консультація 24/7",
+      consultation: "Консультація",
       calloutTitle: "Важливе нагадування:",
       calloutText: "Фізичні симптоми (стиснуті щелепи, головний біль, тахікардія) — це реальні тілесні реакції. Якщо стан погіршується, проконсультуйся з лікарем або терапевтом.",
-      calloutBtn: "Консультація 24/7",
+      calloutBtn: "Консультація",
       modalBadge: "Психосоматичний атлас"
     },
     silentStoriesSection: {
-      badge: "[ АРХІВ ДОСВІДУ ]",
-      tag: "Хроніки досвіду",
-      tagline: "Свідчення та щоденники",
-      category: "Свідчення та щоденники",
-      title: "Про що ми мовчимо",
-      subtitle: "Думки, які ми часто соромимося вимовити вголос, але які щодня проживають тисячі українців. Ти маєш право відчувати все це.",
-      all: "Усі",
-      clickToRead: "Натисни, щоб читати",
-      resonated: "відгукнулось",
-      solidarityTooltip: "Відчуваю те саме",
-      footnote: "Усі записи анонімізовані. Твої почуття під час війни легітимні, якими б незручними вони не здавалися.",
-      testimony: "Свідчення",
-      testimonyBadge: "Свідчення"
-    },
-    storiesSection: {
       badge: "[ АРХІВ ДОСВІДУ ]",
       tag: "Хроніки досвіду",
       tagline: "Свідчення та щоденники",
@@ -161,18 +145,6 @@ export const translations = {
       soundTooltip: "Тихий звуковий супровід початку фаз",
       protocols: {
         "478": {
-          name: "4-7-8 (Анти-тривога)",
-          subtitle: "Швидке гальмування симпатичної нервової системи",
-          inhale: "Вдихай носом",
-          hold: "Затримай подих",
-          exhale: "Видихай ротом",
-          phases: {
-            inhale: "Вдихай носом",
-            hold: "Затримай подих",
-            exhale: "Видихай ротом"
-          }
-        },
-        p478: {
           name: "4-7-8 (Анти-тривога)",
           subtitle: "Швидке гальмування симпатичної нервової системи",
           inhale: "Вдихай носом",
@@ -224,7 +196,7 @@ export const translations = {
       action: "Розбір та поради",
       registry: "Реєстр психологічних станів",
       modalBadge: "Реєстр психологічних станів",
-      hotlineLabel: "Цілодобова лінія підтримки:",
+      hotlineLabel: "Лінія підтримки:",
       hotlineNumber: "0 800 505 101"
     },
     tipsSection: {
@@ -267,30 +239,10 @@ export const translations = {
         description: "Навіть коротке повідомлення другу знижує рівень кортизолу. Ти не маєш справлятись сам."
       }
     },
-    testPage: {
-      badge: "[ САМООЦІНКА ]",
-      tagline: "Скринінг дистресу",
-      title: "Діагностика рівня стресу та виснаження",
-      description: "Опитувальник допоможе оцінити поточне психоемоційне навантаження. Відповідай чесно, спираючись на те, що ти відчуваєш протягом останніх тижнів.",
-      questionBadge: "ЗАПИТАННЯ {current} З {total}",
-      wellbeingEval: "Оцінка самопочуття",
-      scaleMin: "0 (Зовсім ні)",
-      scaleMax: "4 (Постійно)",
-      resultBadge: "[ РЕЗУЛЬТАТ СКРИНІНГУ ]",
-      localAnalysis: "Локальний аналіз",
-      interpretation: "Інтерпретація та рекомендації:",
-      nextSteps: "Рекомендовані наступні кроки:",
-      stepBreathingTitle: "🌬️ Дихальне святилище",
-      stepBreathingDesc: "Швидке зниження пульсу через техніку 4-7-8",
-      stepTrackerTitle: "📓 Щоденник емоцій",
-      stepTrackerDesc: "Зафіксуй свій стан і думки без оцінок",
-      highLevelAlert: "Твій рівень виснаження високий",
-      highLevelSub: "Не залишайся наодинці з цим станом. Звернись за безкоштовною підтримкою."
-    },
     test: {
       tag: "Самооцінка",
       distressScreening: "Скринінг дистресу",
-      title: "Діагностика рівня стресу та виснаження",
+      title: "Самооцінка рівня стресу та виснаження",
       subtitle: "Опитувальник допоможе оцінити поточне психоемоційне навантаження. Відповідай чесно, спираючись на те, що ти відчуваєш протягом останніх тижнів.",
       questionMeta: "Запитання {current} з {total}",
       assessment: "Оцінка самопочуття",
@@ -345,52 +297,13 @@ export const translations = {
         }
       }
     },
-    trackerPage: {
-      badge: "[ ВНУТРІШНІЙ ХРОНІКЕР ]",
-      tagline: "Контакт із собою",
-      title: "Щоденник внутрішнього стану",
-      description: "Війна змушує пригнічувати почуття заради виживання. Фіксація свого стану без самоосуду — це спосіб повернути суб'єктність і помітити моменти відновлення.",
-      privacyNotice: "🔒 Твої записи повністю конфіденційні та зберігаються тільки в цьому браузері.",
-      newEntryBadge: "[ НОВИЙ ЗАПИС ]",
-      contextLabel: "Контекст дня (обери за бажанням):",
-      savedNote: "✓ Зафіксовано в хроніці",
-      chartBadge: "[ ДИНАМІКА РЕСУРСУ ]",
-      lastEntries: "Останні {num} записів",
-      chartSubtitle: "Візуалізація коливань емоційного фону (шкала 1: виснаження → 5: ресурсність)",
-      historyBadge: "[ АРХІВ СТАНІВ ]",
-      totalEntries: "Всього записів: {num}",
-      tags: {
-        siren: "🚨 Сирена / Обстріл",
-        insomnia: "💤 Безсоння",
-        talk: "☕ Розмова з близькими",
-        rage: "⚡ Лють / Драйв",
-        fog: "🌫️ Туман у голові",
-        armedForces: "🇺🇦 Віра в ЗСУ",
-        blackout: "🕯️ Світло / Блекаут",
-        joy: "🌱 Маленька радість"
-      },
-      moodLabels: {
-        bad: "Виснаження / Тягар",
-        anxious: "Тривога / Неспокій",
-        normal: "Заціпеніння / Рівно",
-        good: "Проблиски світла",
-        great: "Опора / Тепло"
-      },
-      moodShort: {
-        bad: "Виснаження",
-        anxious: "Тривога",
-        normal: "Заціпеніння",
-        good: "Проблиски",
-        great: "Опора"
-      }
-    },
     tracker: {
       tag: "Внутрішній хронікер",
       contactWithSelf: "Контакт із собою",
       heading: "Щоденник внутрішнього стану",
       title: "Як ти почуваєшся прямо зараз?",
       description: "Війна змушує пригнічувати почуття заради виживання. Фіксація свого стану без самоосуду — це спосіб повернути суб'єктність і помітити моменти відновлення.",
-      confidentiality: "🔒 Твої записи повністю конфіденційні та зберігаються тільки в цьому браузері.",
+      confidentiality: "Записи настрою зберігаються без шифрування в цьому браузері. Інші користувачі цього профілю можуть їх прочитати.",
       newEntry: "Новий запис",
       dynamicsTag: "Динаміка ресурсу",
       lastEntries: "Останні {count} записів",
@@ -401,6 +314,12 @@ export const translations = {
       historyTitle: "Історія спостережень",
       placeholder: "Коротка замітка (за бажанням)...",
       contextTitle: "Контекст дня (обери за бажанням):",
+      storageError: "Не вдалося зберегти зміни.",
+      damaged: "Сховище недоступне або записи пошкоджені.",
+      more: "Ще записи",
+      recover: "Зберегти лише читабельні записи?",
+      clear: "Очистити історію",
+      confirm: "Видалити всі записи назавжди?",
       save: "Зберегти",
       saved: "Зафіксовано в хроніці",
       tooltipLabel: "Настрій",
@@ -428,13 +347,7 @@ export const translations = {
         2: "Тривога / Неспокій",
         3: "Заціпеніння / Рівно",
         4: "Проблиски світла",
-        5: "Ресурсність / Опора",
-        bad: "Виснаження / Тягар",
-        anxious: "Тривога / Неспокій",
-        normal: "Заціпеніння / Рівно",
-        good: "Проблиски світла",
-        great: "Опора / Тепло",
-        default: "Зафіксовано"
+        5: "Ресурсність / Опора"
       },
       moods: {
         bad: "Погано",
@@ -448,9 +361,8 @@ export const translations = {
       badge: "АРХІВ І ТУРБОТА",
       description: "Платформа психоемоційної підтримки та документування досвіду українців під час повномасштабної війни. Створено для відновлення внутрішнього ресурсу та взаємної солідарності.",
       tagline: "Платформа психоемоційної підтримки та документування досвіду українців під час повномасштабної війни. Створено для відновлення внутрішнього ресурсу та взаємної солідарності.",
-      confidentiality: "🛡️ Повна конфіденційність: твої записи, тести та настрій зберігаються лише на твоєму пристрої.",
-      privacyNote: "🛡️ Повна конфіденційність: твої записи, тести та настрій зберігаються лише на твоєму пристрої.",
-      hotlinesTitle: "Цілодобові гарячі лінії (Україна)",
+      privacyNote: "Записи настрою зберігаються без шифрування в цьому браузері. Інші користувачі цього профілю можуть їх прочитати.",
+      hotlinesTitle: "Гарячі лінії (Україна)",
       psychHelp: "Психологічна допомога:",
       psychologicalHelp: "Психологічна допомога",
       lifeline: "Запобігання кризам / Lifeline",
@@ -483,7 +395,6 @@ export const translations = {
       closeRecord: "Close entry",
       hotline: "Help hotline: ",
       hotlineNumber: "0 800 505 101",
-      free247: "0 800 505 101 (24/7, toll-free)",
       backHome: "Back to Home",
       reset: "Reset",
       menu: "Menu",
@@ -575,28 +486,13 @@ export const translations = {
       exploreAction: "Explore mechanism",
       reminderTitle: "Important reminder",
       reminderText: "Physical symptoms (clenched jaws, headaches, tachycardia) are real somatic reactions. If your condition deteriorates, consult a family doctor or therapist.",
-      consultation: "24/7 Consultation",
+      consultation: "Consultation",
       calloutTitle: "Important reminder:",
       calloutText: "Physical symptoms (clenched jaws, headaches, tachycardia) are real somatic reactions. If your condition deteriorates, consult a family doctor or therapist.",
-      calloutBtn: "24/7 Consultation",
+      calloutBtn: "Consultation",
       modalBadge: "Psychosomatic Atlas"
     },
     silentStoriesSection: {
-      badge: "[ ARCHIVE OF EXPERIENCE ]",
-      tag: "Experience Archive",
-      tagline: "Testimonies & diaries",
-      category: "Testimonies & diaries",
-      title: "What we keep silent about",
-      subtitle: "Thoughts we are often ashamed to utter aloud, but which thousands of Ukrainians experience daily. You have every right to feel all of this.",
-      all: "All",
-      clickToRead: "Click to read",
-      resonated: "resonated",
-      solidarityTooltip: "I feel the same",
-      footnote: "All entries are anonymized. Your feelings during war are entirely valid, no matter how uncomfortable they may feel.",
-      testimony: "Testimony",
-      testimonyBadge: "Testimony"
-    },
-    storiesSection: {
       badge: "[ ARCHIVE OF EXPERIENCE ]",
       tag: "Experience Archive",
       tagline: "Testimonies & diaries",
@@ -635,18 +531,6 @@ export const translations = {
       soundTooltip: "Gentle acoustic chime at phase transition",
       protocols: {
         "478": {
-          name: "4-7-8 (Anti-Anxiety)",
-          subtitle: "Rapid downregulation of the sympathetic nervous system",
-          inhale: "Inhale through nose",
-          hold: "Hold breath",
-          exhale: "Exhale through mouth",
-          phases: {
-            inhale: "Inhale through nose",
-            hold: "Hold breath",
-            exhale: "Exhale through mouth"
-          }
-        },
-        p478: {
           name: "4-7-8 (Anti-Anxiety)",
           subtitle: "Rapid downregulation of the sympathetic nervous system",
           inhale: "Inhale through nose",
@@ -698,7 +582,7 @@ export const translations = {
       action: "Analysis & self-help",
       registry: "Registry of Psychological States",
       modalBadge: "Registry of Psychological States",
-      hotlineLabel: "24/7 Support Helpline:",
+      hotlineLabel: "Support Helpline:",
       hotlineNumber: "0 800 505 101"
     },
     tipsSection: {
@@ -740,26 +624,6 @@ export const translations = {
         title: "Connect with Loved Ones",
         description: "Even a brief message to a friend lowers cortisol levels. You do not need to shoulder this alone."
       }
-    },
-    testPage: {
-      badge: "[ SELF-ASSESSMENT ]",
-      tagline: "Distress screening",
-      title: "Stress & Exhaustion Assessment",
-      description: "This validated questionnaire evaluates your current psycho-emotional burden. Answer honestly based on your experience over the past two weeks.",
-      questionBadge: "QUESTION {current} OF {total}",
-      wellbeingEval: "Well-being evaluation",
-      scaleMin: "0 (Not at all)",
-      scaleMax: "4 (Constantly)",
-      resultBadge: "[ SCREENING RESULT ]",
-      localAnalysis: "Local analysis",
-      interpretation: "Interpretation and recommendations:",
-      nextSteps: "Recommended next steps:",
-      stepBreathingTitle: "🌬️ Breathing Sanctuary",
-      stepBreathingDesc: "Rapid heart-rate regulation using the 4-7-8 technique",
-      stepTrackerTitle: "📓 Emotion Journal",
-      stepTrackerDesc: "Capture your state and somatic sensations without self-judgment",
-      highLevelAlert: "Your exhaustion level is high",
-      highLevelSub: "Do not remain isolated in this state. Contact free professional support lines."
     },
     test: {
       tag: "Self-Assessment",
@@ -819,52 +683,13 @@ export const translations = {
         }
       }
     },
-    trackerPage: {
-      badge: "[ INNER CHRONICLER ]",
-      tagline: "Connecting with oneself",
-      title: "Inner State Journal",
-      description: "War compels us to suppress emotions for raw survival. Recording your state without self-judgment helps reclaim agency and detect glimpses of recovery.",
-      privacyNotice: "🔒 Your records are completely confidential and stored only within this browser.",
-      newEntryBadge: "[ NEW ENTRY ]",
-      contextLabel: "Daily context tags (optional):",
-      savedNote: "✓ Recorded in chronicle",
-      chartBadge: "[ RESOURCE DYNAMICS ]",
-      lastEntries: "Last {num} entries",
-      chartSubtitle: "Visual trajectory of emotional equilibrium (scale 1: exhaustion → 5: grounded resilience)",
-      historyBadge: "[ ARCHIVE OF STATES ]",
-      totalEntries: "Total entries: {num}",
-      tags: {
-        siren: "🚨 Air raid / Shelling",
-        insomnia: "💤 Insomnia",
-        talk: "☕ Chat with loved ones",
-        rage: "⚡ Rage / Drive",
-        fog: "🌫️ Brain fog",
-        armedForces: "🇺🇦 Faith in Armed Forces",
-        blackout: "🕯️ Blackout / Power cut",
-        joy: "🌱 Small joy"
-      },
-      moodLabels: {
-        bad: "Exhaustion / Heavy burden",
-        anxious: "Anxiety / Restlessness",
-        normal: "Numbness / Steady",
-        good: "Glimmers of light",
-        great: "Anchored / Warmth"
-      },
-      moodShort: {
-        bad: "Exhaustion",
-        anxious: "Anxiety",
-        normal: "Numbness",
-        good: "Glimmers",
-        great: "Anchored"
-      }
-    },
     tracker: {
       tag: "Inner Chronicler",
       contactWithSelf: "Connecting with oneself",
       heading: "Inner State Journal",
       title: "How are you feeling right now?",
       description: "War compels us to suppress emotions for raw survival. Recording your state without self-judgment helps reclaim agency and detect glimpses of recovery.",
-      confidentiality: "🔒 Your records are completely confidential and stored only within this browser.",
+      confidentiality: "Mood entries are stored unencrypted in this browser. Others using this browser profile can read them.",
       newEntry: "New entry",
       dynamicsTag: "Resource Dynamics",
       lastEntries: "Last {count} entries",
@@ -875,6 +700,12 @@ export const translations = {
       historyTitle: "Recent entries",
       placeholder: "Brief note (optional)...",
       contextTitle: "Daily context tags (optional):",
+      storageError: "Changes could not be saved.",
+      damaged: "Storage unavailable or entries damaged.",
+      more: "Show more",
+      recover: "Keep only readable entries?",
+      clear: "Clear history",
+      confirm: "Permanently delete all entries?",
       save: "Save",
       saved: "Recorded in chronicle",
       tooltipLabel: "Mood",
@@ -902,13 +733,7 @@ export const translations = {
         2: "Anxiety / Restlessness",
         3: "Numbness / Steady",
         4: "Glimmers of light",
-        5: "Anchored / Warmth",
-        bad: "Exhaustion / Heavy burden",
-        anxious: "Anxiety / Restlessness",
-        normal: "Numbness / Steady",
-        good: "Glimmers of light",
-        great: "Anchored / Warmth",
-        default: "Logged"
+        5: "Anchored / Warmth"
       },
       moods: {
         bad: "Bad",
@@ -922,9 +747,8 @@ export const translations = {
       badge: "ARCHIVE & CARE",
       description: "Platform for psycho-emotional support and documenting Ukrainian experiences during the full-scale war. Built to restore inner resources and foster mutual solidarity.",
       tagline: "Platform for psycho-emotional support and documenting Ukrainian experiences during the full-scale war. Built to restore inner resources and foster mutual solidarity.",
-      confidentiality: "🛡️ Total confidentiality: your notes, tests, and mood entries are stored strictly on your device.",
-      privacyNote: "🛡️ Total confidentiality: your notes, tests, and mood entries are stored strictly on your device.",
-      hotlinesTitle: "24/7 Crisis Hotlines (Ukraine)",
+      privacyNote: "Mood entries are stored unencrypted in this browser. Others using this browser profile can read them.",
+      hotlinesTitle: "Crisis Hotlines (Ukraine)",
       psychHelp: "Psychological Support:",
       psychologicalHelp: "Psychological Support",
       lifeline: "Crisis Prevention / Lifeline",
@@ -957,7 +781,6 @@ export const translations = {
       closeRecord: "Eintrag schließen",
       hotline: "Krisen-Hotline: ",
       hotlineNumber: "0 800 505 101",
-      free247: "0 800 505 101 (24/7, gebührenfrei)",
       backHome: "Zurück zur Startseite",
       reset: "Zurücksetzen",
       menu: "Menü",
@@ -1049,28 +872,13 @@ export const translations = {
       exploreAction: "Mechanismus erforschen",
       reminderTitle: "Wichtige Erinnerung",
       reminderText: "Körperliche Symptome (verkrampfte Kiefer, Kopfschmerzen, Herzrasen) sind reale körperliche Reaktionen. Wenn Beschwerden anhalten, wende dich an einen Arzt oder Therapeuten.",
-      consultation: "24/7 Beratung",
+      consultation: "Beratung",
       calloutTitle: "Wichtige Erinnerung:",
       calloutText: "Körperliche Symptome (verkrampfte Kiefer, Kopfschmerzen, Herzrasen) sind reale körperliche Reaktionen. Wenn Beschwerden anhalten, wende dich an einen Arzt oder Therapeuten.",
-      calloutBtn: "24/7 Beratung",
+      calloutBtn: "Beratung",
       modalBadge: "Psychosomatischer Atlas"
     },
     silentStoriesSection: {
-      badge: "[ ERFAHRUNGSARCHIV ]",
-      tag: "Erfahrungsarchiv",
-      tagline: "Zeugnisse & Tagebücher",
-      category: "Zeugnisse & Tagebücher",
-      title: "Worüber wir schweigen",
-      subtitle: "Gedanken, die wir uns oft schämen laut auszusprechen, die aber täglich tausende Ukrainer erleben. Du hast das Recht, all das zu fühlen.",
-      all: "Alle",
-      clickToRead: "Klicken zum Lesen",
-      resonated: "mitgefühlt",
-      solidarityTooltip: "Ich fühle genauso",
-      footnote: "Alle Einträge sind anonymisiert. Deine Gefühle im Krieg sind berechtigt, ganz gleich wie unbequem sie wirken.",
-      testimony: "Zeugnis",
-      testimonyBadge: "Zeugnis"
-    },
-    storiesSection: {
       badge: "[ ERFAHRUNGSARCHIV ]",
       tag: "Erfahrungsarchiv",
       tagline: "Zeugnisse & Tagebücher",
@@ -1109,18 +917,6 @@ export const translations = {
       soundTooltip: "Sanfter akustischer Ton zu Beginn jeder Phase",
       protocols: {
         "478": {
-          name: "4-7-8 (Anti-Angst)",
-          subtitle: "Schnelle Dämpfung des sympathischen Nervensystems",
-          inhale: "Durch die Nase einatmen",
-          hold: "Atem anhalten",
-          exhale: "Durch den Mund ausatmen",
-          phases: {
-            inhale: "Durch die Nase einatmen",
-            hold: "Atem anhalten",
-            exhale: "Durch den Mund ausatmen"
-          }
-        },
-        p478: {
           name: "4-7-8 (Anti-Angst)",
           subtitle: "Schnelle Dämpfung des sympathischen Nervensystems",
           inhale: "Durch die Nase einatmen",
@@ -1172,7 +968,7 @@ export const translations = {
       action: "Analyse & Tipps",
       registry: "Register psychischer Zustände",
       modalBadge: "Register psychischer Zustände",
-      hotlineLabel: "24/7 Krisen-Hotline:",
+      hotlineLabel: "Krisen-Hotline:",
       hotlineNumber: "0 800 505 101"
     },
     tipsSection: {
@@ -1215,30 +1011,10 @@ export const translations = {
         description: "Bereits eine kurze Nachricht an einen Freund senkt den Cortisolspiegel. Du musst das nicht allein durchstehen."
       }
     },
-    testPage: {
-      badge: "[ SELBSTBEWERTUNG ]",
-      tagline: "Belastungs-Screening",
-      title: "Stress- & Erschöpfungsdiagnostik",
-      description: "Dieser Fragebogen hilft, deine aktuelle psycho-emotionale Belastung zu ermitteln. Antworte aufrichtig, basierend auf deinen Gefühlen der letzten Wochen.",
-      questionBadge: "FRAGE {current} VON {total}",
-      wellbeingEval: "Wohlbefinden-Bewertung",
-      scaleMin: "0 (Gar nicht)",
-      scaleMax: "4 (Ständig)",
-      resultBadge: "[ SCREENING-ERGEBNIS ]",
-      localAnalysis: "Lokale Auswertung",
-      interpretation: "Interpretation und Empfehlungen:",
-      nextSteps: "Empfohlene nächste Schritte:",
-      stepBreathingTitle: "🌬️ Atem-Zufluchtsort",
-      stepBreathingDesc: "Schnelle Beruhigung des Pulses durch die 4-7-8 Technik",
-      stepTrackerTitle: "📓 Gefühlstagebuch",
-      stepTrackerDesc: "Halte deinen Zustand und deine Gedanken wertfrei fest",
-      highLevelAlert: "Dein Erschöpfungsgrad ist hoch",
-      highLevelSub: "Bleibe mit diesem Zustand nicht allein. Wende dich an kostenlose Krisenhelfer."
-    },
     test: {
       tag: "Selbstbewertung",
       distressScreening: "Belastungs-Screening",
-      title: "Stress- & Erschöpfungsdiagnostik",
+      title: "Selbsteinschätzung von Stress und Erschöpfung",
       subtitle: "Dieser Fragebogen hilft, deine aktuelle psycho-emotionale Belastung zu ermitteln. Antworte aufrichtig, basierend auf deinen Gefühlen der letzten Wochen.",
       questionMeta: "Frage {current} von {total}",
       assessment: "Wohlbefinden-Bewertung",
@@ -1293,52 +1069,13 @@ export const translations = {
         }
       }
     },
-    trackerPage: {
-      badge: "[ INNERER CHRONIST ]",
-      tagline: "Kontakt mit sich selbst",
-      title: "Tagebuch des inneren Zustands",
-      description: "Der Krieg zwingt dazu, Gefühle fürs Überleben zu dämpfen. Das wertfreie Erfassen deines Befindens stärkt die Selbstbestimmung und macht Erholung sichtbar.",
-      privacyNotice: "🔒 Deine Notizen sind vollständig vertraulich und werden ausschließlich in diesem Browser gesichert.",
-      newEntryBadge: "[ NEUER EINTRAG ]",
-      contextLabel: "Tageskontext (optional auswählen):",
-      savedNote: "✓ In Chronik gespeichert",
-      chartBadge: "[ RESSOURCENDYNAMIK ]",
-      lastEntries: "Letzte {num} Einträge",
-      chartSubtitle: "Visualisierung des seelischen Gleichgewichts (Skala 1: Erschöpfung → 5: innere Kraft)",
-      historyBadge: "[ ZUSTANDSLOG ]",
-      totalEntries: "Einträge insgesamt: {num}",
-      tags: {
-        siren: "🚨 Luftalarm / Beschuss",
-        insomnia: "💤 Schlaflosigkeit",
-        talk: "☕ Gespräch mit Liebsten",
-        rage: "⚡ Wut / Tatendrang",
-        fog: "🌫️ Gehirnnebel",
-        armedForces: "🇺🇦 Glaube an Streitkräfte",
-        blackout: "🕯️ Stromausfall / Blackout",
-        joy: "🌱 Kleine Freude"
-      },
-      moodLabels: {
-        bad: "Erschöpfung / Schwere Last",
-        anxious: "Angst / Innere Unruhe",
-        normal: "Erstarrung / Neutral",
-        good: "Lichtblicke",
-        great: "Halt / Geborgenheit"
-      },
-      moodShort: {
-        bad: "Erschöpfung",
-        anxious: "Angst",
-        normal: "Erstarrung",
-        good: "Lichtblicke",
-        great: "Halt"
-      }
-    },
     tracker: {
       tag: "Innerer Chronist",
       contactWithSelf: "Kontakt mit sich selbst",
       heading: "Tagebuch des inneren Zustands",
       title: "Wie fühlst du dich gerade jetzt?",
       description: "Der Krieg zwingt dazu, Gefühle fürs Überleben zu dämpfen. Das wertfreie Erfassen deines Befindens stärkt die Selbstbestimmung und macht Erholung sichtbar.",
-      confidentiality: "🔒 Deine Notizen sind vollständig vertraulich und werden ausschließlich in diesem Browser gesichert.",
+      confidentiality: "Stimmungseinträge werden unverschlüsselt im Browser gespeichert. Andere Personen mit diesem Browserprofil können sie lesen.",
       newEntry: "Neuer Eintrag",
       dynamicsTag: "Ressourcendynamik",
       lastEntries: "Letzte {count} Einträge",
@@ -1349,6 +1086,12 @@ export const translations = {
       historyTitle: "Letzte Einträge",
       placeholder: "Kurze Notiz (optional)...",
       contextTitle: "Tageskontext (optional auswählen):",
+      storageError: "Änderungen konnten nicht gespeichert werden.",
+      damaged: "Speicher nicht verfügbar oder Einträge beschädigt.",
+      more: "Mehr anzeigen",
+      recover: "Nur lesbare Einträge behalten?",
+      clear: "Verlauf löschen",
+      confirm: "Alle Einträge endgültig löschen?",
       save: "Speichern",
       saved: "In Chronik gespeichert",
       tooltipLabel: "Stimmung",
@@ -1376,13 +1119,7 @@ export const translations = {
         2: "Angst / Innere Unruhe",
         3: "Erstarrung / Neutral",
         4: "Lichtblicke",
-        5: "Halt / Geborgenheit",
-        bad: "Erschöpfung / Schwere Last",
-        anxious: "Angst / Innere Unruhe",
-        normal: "Erstarrung / Neutral",
-        good: "Lichtblicke",
-        great: "Halt / Geborgenheit",
-        default: "Erfasst"
+        5: "Halt / Geborgenheit"
       },
       moods: {
         bad: "Schlecht",
@@ -1396,9 +1133,8 @@ export const translations = {
       badge: "ARCHIV & FÜRSORGE",
       description: "Plattform für psycho-emotionale Unterstützung und Dokumentation von Erfahrungen während des Krieges. Geschaffen zur Stärkung innerer Ressourcen und solidarischem Beistand.",
       tagline: "Plattform für psycho-emotionale Unterstützung und Dokumentation von Erfahrungen während des Krieges. Geschaffen zur Stärkung innerer Ressourcen und solidarischem Beistand.",
-      confidentiality: "🛡️ Höchste Vertraulichkeit: deine Aufzeichnungen, Tests und Stimmungsdaten verbleiben nur auf deinem Gerät.",
-      privacyNote: "🛡️ Höchste Vertraulichkeit: deine Aufzeichnungen, Tests und Stimmungsdaten verbleiben nur auf deinem Gerät.",
-      hotlinesTitle: "Rund-um-die-Uhr Notfall-Hotlines (Ukraine)",
+      privacyNote: "Stimmungseinträge werden unverschlüsselt im Browser gespeichert. Andere Personen mit diesem Browserprofil können sie lesen.",
+      hotlinesTitle: "Notfall-Hotlines (Ukraine)",
       psychHelp: "Psychologische Hilfe:",
       psychologicalHelp: "Psychologische Hilfe",
       lifeline: "Krisenprävention / Lifeline",
@@ -1431,7 +1167,6 @@ export const translations = {
       closeRecord: "Zamknij wpis",
       hotline: "Linia wsparcia: ",
       hotlineNumber: "0 800 505 101",
-      free247: "0 800 505 101 (24/7, bezpłatnie)",
       backHome: "Wróć na stronę główną",
       reset: "Resetuj",
       menu: "Menu",
@@ -1523,28 +1258,13 @@ export const translations = {
       exploreAction: "Poznaj mechanizm",
       reminderTitle: "Ważne przypomnienie",
       reminderText: "Objawy fizyczne (zaciśnięte szczęki, bóle głowy, kołatanie serca) to realne reakcje ciała. Jeśli stan się pogarsza, skonsultuj się z lekarzem lub terapeutą.",
-      consultation: "Konsultacja 24/7",
+      consultation: "Konsultacja",
       calloutTitle: "Ważne przypomnienie:",
       calloutText: "Objawy fizyczne (zaciśnięte szczęki, bóle głowy, kołatanie serca) to realne reakcje ciała. Jeśli stan się pogarsza, skonsultuj się z lekarzem lub terapeutą.",
-      calloutBtn: "Konsultacja 24/7",
+      calloutBtn: "Konsultacja",
       modalBadge: "Atlas psychosomatyczny"
     },
     silentStoriesSection: {
-      badge: "[ ARCHIWUM DOŚWIADCZEŃ ]",
-      tag: "Kroniki doświadczeń",
-      tagline: "Świadectwa i dzienniki",
-      category: "Świadectwa i dzienniki",
-      title: "O czym milczymy",
-      subtitle: "Myśli, które często wstydzimy się wypowiedzieć na głos, ale które codziennie przeżywają tysiące osób. Masz prawo czuć to wszystko.",
-      all: "Wszystkie",
-      clickToRead: "Kliknij, aby przeczytać",
-      resonated: "poruszyło",
-      solidarityTooltip: "Czuję to samo",
-      footnote: "Wszystkie wpisy są zanonimizowane. Twoje uczucia w czasie wojny są uzasadnione, niezależnie od tego, jak trudne się wydają.",
-      testimony: "Świadectwo",
-      testimonyBadge: "Świadectwo"
-    },
-    storiesSection: {
       badge: "[ ARCHIWUM DOŚWIADCZEŃ ]",
       tag: "Kroniki doświadczeń",
       tagline: "Świadectwa i dzienniki",
@@ -1583,18 +1303,6 @@ export const translations = {
       soundTooltip: "Delikatny sygnał dźwiękowy na początku każdej fazy",
       protocols: {
         "478": {
-          name: "4-7-8 (Antylękowy)",
-          subtitle: "Szybkie wyciszenie współczulnego układu nerwowego",
-          inhale: "Wdech przez nos",
-          hold: "Zatrzymaj oddech",
-          exhale: "Wydech przez usta",
-          phases: {
-            inhale: "Wdech przez nos",
-            hold: "Zatrzymaj oddech",
-            exhale: "Wydech przez usta"
-          }
-        },
-        p478: {
           name: "4-7-8 (Antylękowy)",
           subtitle: "Szybkie wyciszenie współczulnego układu nerwowego",
           inhale: "Wdech przez nos",
@@ -1646,7 +1354,7 @@ export const translations = {
       action: "Analiza i wskazówki",
       registry: "Rejestr stanów psychicznych",
       modalBadge: "Rejestr stanów psychicznych",
-      hotlineLabel: "Całodobowa linia wsparcia:",
+      hotlineLabel: "Linia wsparcia:",
       hotlineNumber: "0 800 505 101"
     },
     tipsSection: {
@@ -1689,30 +1397,10 @@ export const translations = {
         description: "Nawet krótka wiadomość do przyjaciela obniża poziom kortyzolu. Nie musisz dźwigać tego w pojedynkę."
       }
     },
-    testPage: {
-      badge: "[ SAMOOCENA ]",
-      tagline: "Przesiewowy test stresu",
-      title: "Diagnostyka poziomu stresu i wyczerpania",
-      description: "Kwestionariusz pomoże ocenić bieżące obciążenie psychoemocjonalne. Odpowiadaj szczerze, opierając się na odczuciach z ostatnich tygodni.",
-      questionBadge: "PYTANIE {current} Z {total}",
-      wellbeingEval: "Ocena samopoczucia",
-      scaleMin: "0 (Wcale)",
-      scaleMax: "4 (Stale)",
-      resultBadge: "[ WYNIK BADANIA ]",
-      localAnalysis: "Analiza lokalna",
-      interpretation: "Interpretacja i zalecenia:",
-      nextSteps: "Zalecane kolejne kroki:",
-      stepBreathingTitle: "🌬️ Przystań oddechu",
-      stepBreathingDesc: "Szybkie obniżenie tętna dzięki technice 4-7-8",
-      stepTrackerTitle: "📓 Dziennik emocji",
-      stepTrackerDesc: "Zapisz swój stan i myśli bez oceniania",
-      highLevelAlert: "Twój poziom wyczerpania jest wysoki",
-      highLevelSub: "Nie zostawaj z tym stanem sam/a. Skorzystaj z bezpłatnego wsparcia."
-    },
     test: {
       tag: "Samoocena",
       distressScreening: "Przesiewowy test stresu",
-      title: "Diagnostyka poziomu stresu i wyczerpania",
+      title: "Samoocena poziomu stresu i wyczerpania",
       subtitle: "Kwestionariusz pomoże ocenić bieżące obciążenie psychoemocjonalne. Odpowiadaj szczerze, opierając się na odczuciach z ostatnich tygodni.",
       questionMeta: "Pytanie {current} z {total}",
       assessment: "Ocena samopoczucia",
@@ -1767,52 +1455,13 @@ export const translations = {
         }
       }
     },
-    trackerPage: {
-      badge: "[ WEWNĘTRZNY KRONIKARZ ]",
-      tagline: "Kontakt ze sobą",
-      title: "Dziennik stanu wewnętrznego",
-      description: "Wojna zmusza do tłumienia uczuć w imię przetrwania. Zapisywanie swojego stanu bez samooceny pomaga odzyskać sprawczość i dostrzec chwile regeneracji.",
-      privacyNotice: "🔒 Twoje wpisy są całkowicie poufne i zapisywane wyłącznie w tej przeglądarce.",
-      newEntryBadge: "[ NOWY WPIS ]",
-      contextLabel: "Kontekst dnia (wybierz opcjonalnie):",
-      savedNote: "✓ Zapisano w kronice",
-      chartBadge: "[ DYNAMIKA ZASOBÓW ]",
-      lastEntries: "Ostatnie {num} wpisów",
-      chartSubtitle: "Wizualizacja wahań nastroju (skala 1: wyczerpanie → 5: zasobność)",
-      historyBadge: "[ ARCHIWUM STANÓW ]",
-      totalEntries: "Łącznie wpisów: {num}",
-      tags: {
-        siren: "🚨 Alarm / Ostrzał",
-        insomnia: "💤 Bezsenność",
-        talk: "☕ Rozmowa z bliskimi",
-        rage: "⚡ Złość / Mobilizacja",
-        fog: "🌫️ Mgła w głowie",
-        armedForces: "🇺🇦 Wiara w Siły Zbrojne",
-        blackout: "🕯️ Brak prądu / Blackout",
-        joy: "🌱 Mała radość"
-      },
-      moodLabels: {
-        bad: "Wyczerpanie / Ciężar",
-        anxious: "Lęk / Niepokój",
-        normal: "Odrętwienie / Stabilnie",
-        good: "Przebłyski światła",
-        great: "Oparcie / Ciepło"
-      },
-      moodShort: {
-        bad: "Wyczerpanie",
-        anxious: "Lęk",
-        normal: "Odrętwienie",
-        good: "Przebłyski",
-        great: "Oparcie"
-      }
-    },
     tracker: {
       tag: "Wewnętrzny kronikarz",
       contactWithSelf: "Kontakt ze sobą",
       heading: "Dziennik stanu wewnętrznego",
       title: "Jak się teraz czujesz?",
       description: "Wojna zmusza do tłumienia uczuć w imię przetrwania. Zapisywanie swojego stanu bez samooceny pomaga odzyskać sprawczość i dostrzec chwile regeneracji.",
-      confidentiality: "🔒 Twoje wpisy są całkowicie poufne i zapisywane wyłącznie w tej przeglądarce.",
+      confidentiality: "Wpisy nastroju są przechowywane bez szyfrowania w przeglądarce. Inni użytkownicy tego profilu mogą je odczytać.",
       newEntry: "Nowy wpis",
       dynamicsTag: "Dynamika zasobów",
       lastEntries: "Ostatnie {count} wpisów",
@@ -1823,6 +1472,12 @@ export const translations = {
       historyTitle: "Historia obserwacji",
       placeholder: "Krótka notatka (opcjonalnie)...",
       contextTitle: "Kontekst dnia (wybierz opcjonalnie):",
+      storageError: "Nie udało się zapisać zmian.",
+      damaged: "Pamięć niedostępna lub wpisy uszkodzone.",
+      more: "Pokaż więcej",
+      recover: "Zachować tylko czytelne wpisy?",
+      clear: "Wyczyść historię",
+      confirm: "Trwale usunąć wszystkie wpisy?",
       save: "Zapisz",
       saved: "Zapisano w kronice",
       tooltipLabel: "Nastrój",
@@ -1850,13 +1505,7 @@ export const translations = {
         2: "Lęk / Niepokój",
         3: "Odrętwienie / Stabilnie",
         4: "Przebłyski światła",
-        5: "Zasobność / Oparcie",
-        bad: "Wyczerpanie / Ciężar",
-        anxious: "Lęk / Niepokój",
-        normal: "Odrętwienie / Stabilnie",
-        good: "Przebłyski światła",
-        great: "Oparcie / Ciepło",
-        default: "Zapisano"
+        5: "Zasobność / Oparcie"
       },
       moods: {
         bad: "Źle",
@@ -1870,9 +1519,8 @@ export const translations = {
       badge: "ARCHIWUM I TROSKA",
       description: "Platforma wsparcia psychoemocjonalnego oraz dokumentowania doświadczeń w czasie pełnoskalowej wojny. Stworzona z myślą o odbudowie zasobów wewnętrznych i wzajemnej solidarności.",
       tagline: "Platforma wsparcia psychoemocjonalnego oraz dokumentowania doświadczeń w czasie pełnoskalowej wojny. Stworzona z myślą o odbudowie zasobów wewnętrznych i wzajemnej solidarności.",
-      confidentiality: "🛡️ Pełna poufność: twoje zapiski, testy i wpisy nastroju są przechowywane wyłącznie na twoim urządzeniu.",
-      privacyNote: "🛡️ Pełna poufność: twoje zapiski, testy i wpisy nastroju są przechowywane wyłącznie na twoim urządzeniu.",
-      hotlinesTitle: "Całodobowe linie wsparcia (Ukraina)",
+      privacyNote: "Wpisy nastroju są przechowywane bez szyfrowania w przeglądarce. Inni użytkownicy tego profilu mogą je odczytać.",
+      hotlinesTitle: "Linie wsparcia (Ukraina)",
       psychHelp: "Pomoc psychologiczna:",
       psychologicalHelp: "Pomoc psychologiczna",
       lifeline: "Zapobieganie kryzysom / Lifeline",

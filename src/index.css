@@ -3,13 +3,6 @@
 @tailwind utilities;
 
 :root {
-  /* Requested Color Palette (Bioluminescent Ocean / Jellyfish):
-     Phlox: #CAA9F3
-     Verbena: #B37AD4
-     Periwinkle: #7997E6
-     Atlantis: #206ABC
-     Phthalo Blue: #0E155E
-  */
   --color-phlox: #CAA9F3;           /* Phlox */
   --color-verbena: #B37AD4;         /* Verbena */
   --color-periwinkle: #7997E6;      /* Periwinkle */

@@ -7,7 +7,9 @@ import { Link } from "react-router-dom";
 export default function TestResult() {
   const { t } = useLanguage();
   const { answers, reset } = useTestStore();
-  const { level, labelKey, adviceKey } = calculateStressLevel(answers);
+  const result = calculateStressLevel(answers);
+  if (!result) return <button onClick={reset}>{t("test.retake")}</button>;
+  const { level, labelKey, adviceKey } = result;
 
   return (
     <div className="bg-surface border border-default rounded-2xl p-6 sm:p-10 shadow-xs text-left">

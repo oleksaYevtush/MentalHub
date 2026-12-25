@@ -1,7 +1,9 @@
 import MoodCheckIn from "../components/tracker/MoodCheckIn";
-import MoodChart from "../components/tracker/MoodChart";
+import { lazy, Suspense } from "react";
 import MoodHistory from "../components/tracker/MoodHistory";
 import { useLanguage } from "../context/LanguageContext";
+
+const MoodChart = lazy(() => import("../components/tracker/MoodChart"));
 
 export default function MoodTrackerPage() {
   const { t } = useLanguage();
@@ -28,7 +30,7 @@ export default function MoodTrackerPage() {
         </div>
 
         <MoodCheckIn />
-        <MoodChart />
+        <Suspense fallback={null}><MoodChart /></Suspense>
         <MoodHistory />
       </div>
     </main>

@@ -3,9 +3,13 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite --host 0.0.0.0 --port 3000",
+    "dev": "vite --port 3000",
     "build": "vite build",
-    "preview": "vite preview --host 0.0.0.0 --port 3000"
+    "preview": "vite preview --port 3000",
+    "typecheck": "tsc -p jsconfig.json",
+    "test": "vitest run tests",
+    "lint": "eslint src tests e2e",
+    "e2e": "playwright test"
   },
   "dependencies": {
     "clsx": "^2.1.1",
@@ -13,15 +17,25 @@
     "lenis": "^1.3.26",
     "react": "^18.3.0",
     "react-dom": "^18.3.0",
-    "react-router-dom": "^6.26.0",
-    "recharts": "^2.12.0",
+    "react-is": "18.3.1",
+    "react-router-dom": "7.18.8",
+    "recharts": "3.0.0",
     "zustand": "^4.5.0"
   },
   "devDependencies": {
-    "@vitejs/plugin-react": "^4.3.0",
+    "@playwright/test": "1.56.0",
+    "@types/react": "^18.3.33",
+    "@types/react-dom": "^18.3.7",
+    "@vitejs/plugin-react": "6.0.0",
     "autoprefixer": "^10.4.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "16",
+    "jsdom": "27",
     "postcss": "^8.4.0",
     "tailwindcss": "^3.4.0",
-    "vite": "^5.4.0"
+    "typescript": "^5.9.3",
+    "vite": "8.4.6",
+    "vitest": "4"
   }
 }
