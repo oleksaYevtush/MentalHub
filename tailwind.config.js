@@ -7,6 +7,9 @@ export default {
   ],
   theme: {
     extend: {
+      boxShadow: { "2xs": "0 1px 1px rgb(0 0 0 / 0.03)", xs: "0 1px 2px rgb(0 0 0 / 0.04)" },
+      scale: { 102: "1.02" },
+      backgroundColor: { border: "var(--color-border)" },
       fontFamily: {
         sans: ['"Manrope"', "sans-serif"],
         serif: ['"Lora"', "serif"],
@@ -25,7 +28,6 @@ export default {
         muted: "var(--color-text-muted)",
         bg: "var(--color-bg)",
         default: "var(--color-text)",
-        // Custom Requested Palette (Bioluminescent Ocean):
         phlox: {
           DEFAULT: "#CAA9F3",
           soft: "#F6F0FD",

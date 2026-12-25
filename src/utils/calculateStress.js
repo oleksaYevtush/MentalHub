@@ -1,45 +1,19 @@
-export function calculateStressLevel(answers = []) {
-  // Validate input
-  if (!Array.isArray(answers) || answers.length === 0) {
-    return {
-      level: "low",
-      labelKey: "test.stressLevels.low.label",
-      adviceKey: "test.stressLevels.low.advice",
-    };
+import { questions } from "../data/questions";
+
+export function calculateStressLevel(answers) {
+  if (!Array.isArray(answers) || answers.length !== questions.length) return null;
+
+  let total = 0;
+  for (const value of answers) {
+    if (!Number.isInteger(value) || value < 0 || value > 4) return null;
+    total += value;
   }
 
-  // Filter valid numeric answers
-  const validAnswers = answers.filter((value) => Number.isFinite(value));
-  if (validAnswers.length === 0) {
-    return {
-      level: "low",
-      labelKey: "test.stressLevels.low.label",
-      adviceKey: "test.stressLevels.low.advice",
-    };
-  }
-
-  // Calculate stress percentage
-  const total = validAnswers.reduce((sum, a) => sum + Number(a), 0);
-  const max = validAnswers.length * 4;
-  const percent = max > 0 ? (total / max) * 100 : 0;
-
-  if (percent < 33) {
-    return {
-      level: "low",
-      labelKey: "test.stressLevels.low.label",
-      adviceKey: "test.stressLevels.low.advice",
-    };
-  } else if (percent < 66) {
-    return {
-      level: "medium",
-      labelKey: "test.stressLevels.medium.label",
-      adviceKey: "test.stressLevels.medium.advice",
-    };
-  } else {
-    return {
-      level: "high",
-      labelKey: "test.stressLevels.high.label",
-      adviceKey: "test.stressLevels.high.advice",
-    };
-  }
+  const percent = (total / (answers.length * 4)) * 100;
+  const level = percent < 33 ? "low" : percent < 66 ? "medium" : "high";
+  return {
+    level,
+    labelKey: `test.stressLevels.${level}.label`,
+    adviceKey: `test.stressLevels.${level}.advice`,
+  };
 }

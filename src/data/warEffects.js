@@ -1263,5 +1263,3 @@ const warEffectsData = {
 export const getWarEffects = (locale = "uk") => {
   return warEffectsData[locale] || warEffectsData.uk;
 };
-
-export const warEffects = warEffectsData.uk;

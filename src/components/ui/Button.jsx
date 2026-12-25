@@ -1,8 +1,10 @@
+import { Link } from "react-router-dom";
 import clsx from "clsx";
 
-export default function Button({ children, variant = "primary", size = "md", className, ...props }) {
+export default function Button({ to, children, variant = "primary", size = "md", className = "", ...props }) {
   return (
-    <button
+    <Link
+      to={to}
       className={clsx(
         "inline-flex items-center justify-center font-medium tracking-tight transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-periwinkle/40 cursor-pointer active:scale-[0.98] select-none whitespace-nowrap",
         size === "sm" && "px-3.5 py-1.5 text-xs rounded-lg gap-1.5",
@@ -21,6 +23,6 @@ export default function Button({ children, variant = "primary", size = "md", cla
       {...props}
     >
       {children}
-    </button>
+    </Link>
   );
 }

@@ -3,9 +3,14 @@ import react from "@vitejs/plugin-react";
 
 export default defineConfig({
   plugins: [react()],
-  server: {
-    host: "0.0.0.0",
-    port: 3000,
-    allowedHosts: "all",
+  build: {
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          groups: [{ name: "motion", test: /node_modules[\\/]framer-motion/ }],
+        },
+      },
+    },
   },
+  server: { port: 3000 },
 });

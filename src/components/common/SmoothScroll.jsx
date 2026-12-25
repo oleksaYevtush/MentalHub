@@ -7,6 +7,7 @@ export default function SmoothScroll() {
 
   useEffect(() => {
     const lenis = new Lenis({
+      autoRaf: true,
       duration: 1.2,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       orientation: "vertical",
@@ -16,16 +17,9 @@ export default function SmoothScroll() {
       touchMultiplier: 1.5,
     });
 
-    function raf(time) {
-      lenis.raf(time);
-      requestAnimationFrame(raf);
-    }
-
-    const rafId = requestAnimationFrame(raf);
     window.__lenis = lenis;
 
     return () => {
-      cancelAnimationFrame(rafId);
       lenis.destroy();
       delete window.__lenis;
     };

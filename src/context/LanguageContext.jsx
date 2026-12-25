@@ -1,7 +1,7 @@
 import { createContext, useContext, useState, useEffect } from "react";
 import { translations } from "../data/translations";
 
-const LanguageContext = createContext();
+const LanguageContext = createContext(null);
 
 export const SUPPORTED_LANGUAGES = ["uk", "en", "de", "pl"];
 
@@ -53,24 +53,9 @@ export function LanguageProvider({ children }) {
     }
 
     setLocale(target);
-
-    if (typeof window !== "undefined") {
-      try {
-        window.localStorage.setItem("locale", target);
-      } catch {
-        // Ignore storage errors
-      }
-      document.documentElement.lang = target;
-
-      // Update URL query parameter without full reload
-      try {
-        const url = new URL(window.location.href);
-        url.searchParams.set("lang", target);
-        window.history.replaceState({}, "", url.toString());
-      } catch {
-        // Ignore URL update errors
-      }
-    }
+    const url = new URL(window.location.href);
+    url.searchParams.set("lang", target);
+    window.history.replaceState(window.history.state, "", url);
   };
 
   useEffect(() => {
@@ -147,27 +132,8 @@ export function LanguageProvider({ children }) {
     return value;
   };
 
-  // i18n compatibility wrapper (conforming to standard i18next patterns like i18n.changeLanguage)
-  const i18n = {
-    language: locale,
-    locale,
-    languages: SUPPORTED_LANGUAGES,
-    changeLanguage,
-  };
-
   return (
-    <LanguageContext.Provider
-      value={{
-        locale,
-        language: locale,
-        setLocale,
-        changeLanguage,
-        setLanguage: changeLanguage,
-        supportedLanguages: SUPPORTED_LANGUAGES,
-        i18n,
-        t,
-      }}
-    >
+    <LanguageContext.Provider value={{ locale, changeLanguage, supportedLanguages: SUPPORTED_LANGUAGES, t }}>
       {children}
     </LanguageContext.Provider>
   );

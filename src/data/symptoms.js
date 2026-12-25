@@ -903,5 +903,3 @@ const symptomsData = {
 export const getSymptoms = (locale = "uk") => {
   return symptomsData[locale] || symptomsData.uk;
 };
-
-export const symptoms = symptomsData.uk;

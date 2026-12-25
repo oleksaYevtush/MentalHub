@@ -31,19 +31,40 @@ export default function BreathingExercise() {
   const { t } = useLanguage();
   const [selectedProtocolKey, setSelectedProtocolKey] = useState("478");
   const [isActive, setIsActive] = useState(false);
-  const [phaseIndex, setPhaseIndex] = useState(0);
-  const [secondsLeft, setSecondsLeft] = useState(0);
-  const [cycleCount, setCycleCount] = useState(1);
+  const [elapsed, setElapsed] = useState(0);
   const [soundEnabled, setSoundEnabled] = useState(false);
 
   const audioCtxRef = useRef(null);
 
-  const protocolConfig = PROTOCOL_CONFIGS[selectedProtocolKey];
-  const currentPhaseConfig = protocolConfig.phases[phaseIndex] || protocolConfig.phases[0];
+  const { phases } = PROTOCOL_CONFIGS[selectedProtocolKey];
+  const duration = phases.reduce((sum, phase) => sum + phase.duration, 0);
+  const cycleCount = Math.floor(elapsed / duration) + 1;
+  let offset = elapsed % duration;
+  let currentPhaseConfig = phases[0];
+  for (const phase of phases) {
+    if (offset < phase.duration) {
+      currentPhaseConfig = phase;
+      break;
+    }
+    offset -= phase.duration;
+  }
+  const secondsLeft = currentPhaseConfig.duration - offset;
+  const phaseKey = currentPhaseConfig.key;
+  const currentPhaseLabel = t(`breathing.protocols.${selectedProtocolKey}.phases.${phaseKey}`);
 
-  // Sound generator using Web Audio API
-  const playPhaseSound = (phaseKey) => {
-    if (!soundEnabled) return;
+  useEffect(() => {
+    if (!isActive) return;
+    const interval = setInterval(() => setElapsed(value => value + 1), 1000);
+    return () => clearInterval(interval);
+  }, [isActive]);
+
+  useEffect(() => () => {
+    audioCtxRef.current?.close().catch(() => {});
+    audioCtxRef.current = null;
+  }, []);
+
+  useEffect(() => {
+    if (!isActive || !soundEnabled) return;
     try {
       if (!audioCtxRef.current) {
         const AudioContextClass = window.AudioContext || window.webkitAudioContext;
@@ -52,7 +73,7 @@ export default function BreathingExercise() {
       }
       const ctx = audioCtxRef.current;
       if (ctx.state === "suspended") {
-        ctx.resume();
+        ctx.resume().catch(() => {});
       }
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
@@ -77,60 +98,18 @@ export default function BreathingExercise() {
     } catch {
       // AudioContext fallback
     }
-  };
-
-  useEffect(() => {
-    if (!isActive) {
-      setPhaseIndex(0);
-      setSecondsLeft(0);
-      setCycleCount(1);
-      return;
-    }
-
-    setSecondsLeft(currentPhaseConfig.duration);
-    playPhaseSound(currentPhaseConfig.key);
-
-    const interval = setInterval(() => {
-      setSecondsLeft((prev) => {
-        if (prev > 1) {
-          return prev - 1;
-        }
-
-        // Advance phase
-        setPhaseIndex((currIdx) => {
-          const nextIdx = (currIdx + 1) % protocolConfig.phases.length;
-          if (nextIdx === 0) {
-            setCycleCount((c) => c + 1);
-          }
-          const nextPhase = protocolConfig.phases[nextIdx];
-          playPhaseSound(nextPhase.key);
-          return nextIdx;
-        });
-
-        const nextPhaseIdx = (phaseIndex + 1) % protocolConfig.phases.length;
-        return protocolConfig.phases[nextPhaseIdx].duration;
-      });
-    }, 1000);
-
-    return () => clearInterval(interval);
-  }, [isActive, phaseIndex, selectedProtocolKey]);
+  }, [phaseKey, soundEnabled, isActive]);
 
   const toggleStart = () => {
-    setIsActive((prev) => !prev);
+    setElapsed(0);
+    setIsActive(active => !active);
   };
 
   const handleProtocolChange = (key) => {
+    setElapsed(0);
     setIsActive(false);
     setSelectedProtocolKey(key);
-    setPhaseIndex(0);
   };
-
-  const phaseKey = currentPhaseConfig.key;
-  const currentPhaseLabel =
-    t(`breathing.protocols.${selectedProtocolKey}.phases.${phaseKey}`) ||
-    t(`breathing.protocols.${selectedProtocolKey}.${phaseKey}`) ||
-    t(`breathing.protocols.p${selectedProtocolKey}.${phaseKey}`) ||
-    phaseKey;
 
   return (
     <div className="flex flex-col items-center">
@@ -255,8 +234,7 @@ export default function BreathingExercise() {
           <button
             onClick={() => {
               setIsActive(false);
-              setPhaseIndex(0);
-              setCycleCount(1);
+              setElapsed(0);
             }}
             className="px-3.5 py-3 rounded-xl border border-default bg-surface hover:bg-surfaceSubtle text-muted text-xs font-mono cursor-pointer"
             title={t("breathing.reset")}

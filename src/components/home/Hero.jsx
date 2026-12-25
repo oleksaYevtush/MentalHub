@@ -1,5 +1,4 @@
-import { useState } from "react";
-import { Link } from "react-router-dom";
+import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Button from "../ui/Button";
 import { useLanguage } from "../../context/LanguageContext";
@@ -8,45 +7,41 @@ const CHECKIN_CONFIGS = [
   {
     id: "exhaustion",
     sectionId: "silent-stories",
-    colorHex: "#CAA9F3",
-    colorName: "Phlox",
     bgClass: "bg-phlox/15 border-phlox/50 text-default",
     dotClass: "bg-phlox ring-phlox/30",
   },
   {
     id: "anxiety",
     sectionId: "breathing-section",
-    colorHex: "#206ABC",
-    colorName: "Atlantis",
     bgClass: "bg-atlantis/15 border-atlantis/50 text-default",
     dotClass: "bg-atlantis ring-atlantis/30",
   },
   {
     id: "guilt",
     sectionId: "silent-stories",
-    colorHex: "#B37AD4",
-    colorName: "Verbena",
     bgClass: "bg-verbena/15 border-verbena/50 text-default",
     dotClass: "bg-verbena ring-verbena/30",
   },
   {
     id: "numbness",
     sectionId: "war-effects",
-    colorHex: "#7997E6",
-    colorName: "Periwinkle",
     bgClass: "bg-periwinkle/15 border-periwinkle/50 text-default",
     dotClass: "bg-periwinkle ring-periwinkle/30",
   },
 ];
 
 export default function Hero() {
+  const timer = useRef(null);
+  useEffect(() => () => clearTimeout(timer.current), []);
+
   const { t } = useLanguage();
   const [activeCheckinId, setActiveCheckinId] = useState("exhaustion");
   const [groundedMessage, setGroundedMessage] = useState(null);
 
   const handleQuickGround = (msg) => {
     setGroundedMessage(msg);
-    setTimeout(() => setGroundedMessage(null), 3500);
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => setGroundedMessage(null), 3500);
   };
 
   const scrollTo = (id) => {
@@ -89,17 +84,13 @@ export default function Hero() {
 
             {/* Action Buttons */}
             <div className="flex flex-wrap items-center gap-3 pt-2 mb-8">
-              <Link to="/test">
-                <Button size="lg" variant="primary">
-                  {t("hero.buttons.test")}
-                  <span className="text-xs opacity-75 font-mono ml-1">→</span>
-                </Button>
-              </Link>
-              <Link to="/tracker">
-                <Button size="lg" variant="outline">
-                  {t("hero.buttons.tracker")}
-                </Button>
-              </Link>
+              <Button to="/test" size="lg" variant="primary">
+                {t("hero.buttons.test")}
+                <span className="text-xs opacity-75 font-mono ml-1">→</span>
+              </Button>
+              <Button to="/tracker" size="lg" variant="outline">
+                {t("hero.buttons.tracker")}
+              </Button>
               <button
                 onClick={() => scrollTo("breathing-section")}
                 className="text-xs font-mono text-atlantis dark:text-phlox hover:underline underline-offset-4 px-2 py-2 cursor-pointer transition-colors"

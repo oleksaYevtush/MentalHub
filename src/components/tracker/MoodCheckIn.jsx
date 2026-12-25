@@ -1,26 +1,18 @@
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import EmojiScale from "./EmojiScale";
-import useMoodStore from "../../store/useMoodStore";
+import useMoodStore, { tagKeys, maxNoteLength } from "../../store/useMoodStore";
 import { useLanguage } from "../../context/LanguageContext";
 
-const TAG_KEYS = [
-  "siren",
-  "insomnia",
-  "talk",
-  "rage",
-  "brainFog",
-  "faith",
-  "blackout",
-  "joy",
-];
-
 export default function MoodCheckIn() {
+  const timer = useRef(null);
+  useEffect(() => () => clearTimeout(timer.current), []);
+
   const { locale, t } = useLanguage();
   const [mood, setMood] = useState(null);
   const [note, setNote] = useState("");
   const [selectedTagKeys, setSelectedTagKeys] = useState([]);
   const [isSavedRecently, setIsSavedRecently] = useState(false);
-  const { addEntry } = useMoodStore();
+  const addEntry = useMoodStore(state => state.addEntry);
 
   const toggleTag = (key) => {
     setSelectedTagKeys((prev) =>
@@ -30,23 +22,14 @@ export default function MoodCheckIn() {
 
   const handleSave = () => {
     if (!mood) return;
-    const localizedTags = selectedTagKeys.map((k) => t(`tracker.tags.${k}`));
-    const finalNote = localizedTags.length > 0
-      ? `${localizedTags.join(" • ")}${note ? ` — ${note}` : ""}`
-      : note;
-
-    addEntry({
-      mood,
-      note: finalNote,
-      tagKeys: selectedTagKeys,
-      rawNote: note,
-      date: new Date().toISOString(),
-    });
+    setIsSavedRecently(false);
+    if (!addEntry({ mood, tagKeys: selectedTagKeys, rawNote: note, date: new Date().toISOString() })) return;
     setMood(null);
     setNote("");
     setSelectedTagKeys([]);
     setIsSavedRecently(true);
-    setTimeout(() => setIsSavedRecently(false), 3000);
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => setIsSavedRecently(false), 3000);
   };
 
   const dateLocaleMap = {
@@ -81,7 +64,7 @@ export default function MoodCheckIn() {
           {t("tracker.contextTitle")}
         </div>
         <div className="flex flex-wrap gap-1.5">
-          {TAG_KEYS.map((key) => {
+          {tagKeys.map((key) => {
             const isSelected = selectedTagKeys.includes(key);
             return (
               <button
@@ -106,6 +89,7 @@ export default function MoodCheckIn() {
         <textarea
           className="w-full border border-default rounded-xl p-3.5 text-sm text-default bg-surfaceSubtle resize-none placeholder:text-muted focus:outline-none focus:border-primary transition-colors font-sans"
           rows={3}
+          maxLength={maxNoteLength}
           placeholder={t("tracker.placeholder")}
           value={note}
           onChange={(e) => setNote(e.target.value)}
