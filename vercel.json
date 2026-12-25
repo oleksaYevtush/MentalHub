@@ -1,1 +1,7 @@
-{"rewrites":[{"source":"/(garden|tracker|test)/?","destination":"/index.html"}]}
+{
+  "rewrites": [
+    { "source": "/garden", "destination": "/index.html" },
+    { "source": "/tracker", "destination": "/index.html" },
+    { "source": "/test", "destination": "/index.html" }
+  ]
+}
