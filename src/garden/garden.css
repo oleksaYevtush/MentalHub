@@ -1,0 +1,491 @@
+.garden {
+  min-height: 100svh;
+  padding: 16px 3vw max(20px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: radial-gradient(ellipse at center, #d3efe6, transparent 73%), var(--color-bg);
+  color: var(--color-text);
+  font-size: 14px;
+}
+.dark .garden,
+.garden.sky-night {
+  background: radial-gradient(ellipse at center, #214858, #0e1633);
+  color: #f4efff;
+}
+.garden.sky-rain {
+  background: radial-gradient(ellipse at center, #b7c7de, transparent 80%), var(--color-bg);
+}
+.garden header,
+.garden nav,
+.controls,
+.pages,
+.banner,
+.options,
+.pick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+}
+.garden header {
+  width: min(100%, 1150px);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+}
+.garden header > a {
+  justify-self: start;
+  font-weight: 700;
+}
+.options {
+  justify-self: end;
+}
+.garden h1,
+.garden h2 {
+  font-family: Lora, serif;
+  font-size: clamp(23px, 2vw, 34px);
+  font-weight: 600;
+}
+.garden button:not(.actor),
+.garden select,
+.garden a {
+  min-height: 42px;
+}
+.garden a {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.garden :is(header, nav, .controls, .pages, .actions, .pick) > button,
+.options button,
+.garden select,
+.dismiss,
+.banner a {
+  padding: 8px 15px;
+  border-radius: 16px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  font-weight: 600;
+  box-shadow: 0 3px 8px #1537380a;
+}
+.garden .controls [aria-pressed="true"],
+.garden button.mainAction {
+  background: #235c53;
+  color: white;
+  border-color: #235c53;
+}
+.garden button:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+.garden :is(button, a, select):focus-visible {
+  outline: 3px solid #a44a9a;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px white;
+}
+.garden:has(.banner) .isle {
+  width: min(100%, 1100px, calc((100svh - 326px) * 1.5));
+}
+.garden .isle {
+  isolation: isolate;
+  position: relative;
+  width: min(100%, 1100px, calc((100svh - 282px) * 1.5));
+  min-width: min(100%, 500px);
+  aspect-ratio: 3/2;
+  overflow: hidden;
+  border-radius: 28px;
+  box-shadow:
+    0 18px 44px #14294526,
+    0 0 0 4px #ffffff99;
+  container-type: inline-size;
+}
+.base,
+.isle canvas,
+.tint,
+.glow {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.sprite,
+.base,
+.isle canvas {
+  image-rendering: pixelated;
+}
+.sprite {
+  display: block;
+  background-repeat: no-repeat;
+}
+.actor {
+  position: absolute;
+  transform: translateX(-50%);
+  transform-origin: bottom center;
+  filter: drop-shadow(0 5px 3px #191f203b);
+  border-radius: 45%;
+}
+.actor:after {
+  content: "";
+  position: absolute;
+  bottom: -4%;
+  left: 50%;
+  width: 76%;
+  height: 11%;
+  transform: translateX(-50%);
+  border-radius: 100%;
+  background: #28231938;
+  filter: blur(3px);
+  z-index: -1;
+}
+.actor:not(.decor):is(:hover, :focus-visible) {
+  filter: drop-shadow(0 0 5px #fff8bd);
+  z-index: 890 !important;
+}
+.actor:focus-visible {
+  outline: 2px dashed #fff;
+}
+.decor {
+  pointer-events: none;
+}
+.book {
+  position: absolute;
+  width: 46%;
+  left: 39%;
+  top: 30%;
+  transform: rotate(-4deg);
+}
+.tree > .sprite {
+  animation: sway 8s ease-in-out infinite alternate;
+  transform-origin: 28% 90%;
+}
+.isle canvas {
+  z-index: 1100;
+}
+.tint {
+  z-index: 900;
+  background: #ffd77e12;
+  transition: background 1s;
+}
+.rain .tint {
+  background: linear-gradient(#463e799e, #66609966, #46698580);
+}
+.night .tint {
+  background: linear-gradient(130deg, #131345ba, #1829549e 63%, #25317e94);
+}
+.night .base {
+  filter: hue-rotate(35deg) saturate(0.73);
+}
+.rain .base {
+  filter: saturate(0.55);
+}
+.base {
+  transition: filter 1s;
+}
+.glow {
+  z-index: 950;
+  background:
+    radial-gradient(circle at 37% 34%, #ffd15a99, transparent 10%),
+    radial-gradient(ellipse at 87% 10%, #fffeea61, transparent 27%);
+  mix-blend-mode: screen;
+}
+.night .glow,
+.rain .glow {
+  background:
+    radial-gradient(circle at 37% 34%, #ffe278 1%, #ffa03299 4%, transparent 17%),
+    radial-gradient(ellipse at 90% 6%, #c3e9ff83, transparent 24%),
+    radial-gradient(ellipse at 51% 56%, #9df3d740, transparent 35%);
+}
+.isle b {
+  position: absolute;
+  top: 0;
+  right: 4%;
+  font: bold clamp(13px, 2cqw, 26px) Manrope;
+  color: white;
+  text-shadow:
+    0 1px 3px #603400,
+    0 0 4px gold;
+}
+.shoot b {
+  background: #205045;
+  border: 2px solid white;
+  border-radius: 50%;
+  width: 1.6em;
+  line-height: 1.4;
+  text-shadow: none;
+}
+.bloom {
+  animation: emerge 0.65s ease-out;
+}
+.kitty > .sprite {
+  animation: breathe 3s ease-in-out infinite alternate;
+}
+.kitty.happy b {
+  color: #ff7498;
+  font-size: 3.5cqw;
+  top: -35%;
+  animation: emerge 0.3s;
+}
+.pages {
+  font-size: 13px;
+  position: relative;
+  text-align: center;
+  min-height: 25px;
+}
+.garden dialog {
+  background: var(--color-surface);
+  color: var(--color-text);
+  border-radius: 26px;
+  padding: 24px;
+  width: min(515px, 94vw);
+  max-height: 92dvh;
+  overscroll-behavior: contain;
+  margin: auto 3vw auto auto;
+  box-shadow: 0 24px 60px #0c1b3633;
+}
+.garden dialog::backdrop {
+  background: #091c314f;
+}
+.garden dialog h2 {
+  margin: 0 42px 18px 0;
+  outline: 0;
+}
+.garden .dismiss {
+  float: right;
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  font-size: 22px;
+  line-height: 1;
+}
+.actions {
+  display: grid;
+  gap: 13px;
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+}
+.actions > * {
+  min-width: 0;
+}
+.actions a {
+  justify-self: center;
+}
+.portrait {
+  width: 145px;
+  margin: auto;
+}
+.pick {
+  justify-content: start;
+  margin-top: 12px;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.pick label {
+  display: grid;
+  gap: 4px;
+  max-width: 100%;
+}
+.pick select {
+  max-width: 100%;
+  padding: 6px;
+}
+.garden [role="alert"] {
+  color: #952540;
+  background: #fff4ed;
+  border-radius: 12px;
+  padding: 10px;
+}
+@keyframes sway {
+  from {
+    rotate: -0.45deg;
+  }
+  to {
+    rotate: 0.45deg;
+  }
+}
+@keyframes breathe {
+  from {
+    scale: 1 0.97;
+  }
+  to {
+    scale: 1 1.025;
+  }
+}
+@keyframes emerge {
+  from {
+    scale: 0.15;
+    opacity: 0.1;
+  }
+  to {
+    scale: 1;
+    opacity: 1;
+  }
+}
+.garden.quiet * {
+  animation: none !important;
+  transition: none !important;
+}
+@media (max-width: 700px) {
+  .garden {
+    padding: 12px 2vw 24px;
+    gap: 16px;
+    justify-content: start;
+    font-size: 13px;
+  }
+  .garden header {
+    grid-template-columns: 1fr auto;
+  }
+  .garden h1 {
+    grid-row: 2;
+    grid-column: 1/-1;
+    text-align: center;
+    font-size: 27px;
+  }
+  .garden .isle {
+    border-radius: 16px;
+  }
+  .garden .controls {
+    gap: 4px;
+  }
+  .garden .controls button,
+  .garden .options button,
+  .garden select {
+    padding: 6px 10px;
+  }
+  .garden dialog {
+    width: 100%;
+    max-width: 100%;
+    margin: auto 0 0;
+    border-radius: 24px 24px 0 0;
+    padding: 18px 14px max(25px, env(safe-area-inset-bottom));
+  }
+  .garden nav {
+    max-width: 420px;
+  }
+  .garden nav button {
+    min-height: 46px;
+  }
+  .garden .banner {
+    text-align: center;
+  }
+  .pages {
+    max-width: 90%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .garden * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.crown {
+  position: absolute;
+  left: 18%;
+  width: 115%;
+  top: 0;
+  clip-path: inset(0 0 42% 0);
+  mask-image: linear-gradient(#000 44%, transparent 57%);
+  pointer-events: none;
+}
+.tree {
+  z-index: 300 !important;
+}
+.tree:hover {
+  filter: drop-shadow(0 0 5px #ffd5e8);
+}
+.actor.shoot b {
+  right: -0.3em;
+  top: -0.32em;
+}
+.night .tint {
+  background: linear-gradient(125deg, #211657a6, #11276182 65%, #25317e8a);
+}
+.garden .banner a {
+  border-radius: 22px;
+  padding: 6px 17px;
+}
+.garden .controls button {
+  border-radius: 22px;
+}
+.garden .mainAction {
+  box-shadow: 0 5px 14px #12483427;
+}
+.garden nav button:hover,
+.garden .actions button:hover {
+  border-color: var(--color-primary);
+}
+.garden dialog[open] {
+  animation: arrive 0.18s ease-out;
+}
+@keyframes arrive {
+  from {
+    opacity: 0.3;
+    translate: 12px;
+  }
+}
+@media (max-width: 700px) {
+  .garden:has(.banner) .isle,
+  .garden .isle {
+    width: 100%;
+  }
+  .garden nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 96%;
+  }
+  .garden nav a {
+    grid-column: 1/-1;
+    justify-self: center;
+  }
+  .garden .actor:not(.decor)::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    translate: -50% -50%;
+    min-width: 38px;
+    min-height: 38px;
+  }
+}
+
+.kitty:not(.happy) svg {
+  animation: step 0.25s steps(2) infinite;
+}
+@keyframes step {
+  50% {
+    translate: 0 -3%;
+  }
+}
+.garden .gardenNotice {
+  color: var(--color-text);
+  background: var(--color-surface);
+  padding: 10px;
+}
+.garden .actor.bloom b {
+  pointer-events: none;
+}
+.garden header select {
+  min-width: 66px;
+}
+
+.kitty.watch .sprite {
+  animation: watch 4s ease-in-out infinite;
+}
+@keyframes watch {
+  0%,
+  100% {
+    rotate: 0deg;
+  }
+  40%,
+  65% {
+    rotate: -4deg;
+    scale: 1 1.025;
+  }
+}

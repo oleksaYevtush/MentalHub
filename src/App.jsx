@@ -1,5 +1,5 @@
 import { lazy, Suspense } from "react";
-import { Routes, Route, Navigate } from "react-router-dom";
+import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import Layout from "./components/layout/Layout";
 import SmoothScroll from "./components/common/SmoothScroll";
 import HomePage from "./pages/HomePage";
@@ -7,7 +7,13 @@ import HomePage from "./pages/HomePage";
 const StressTestPage = lazy(() => import("./pages/StressTestPage"));
 const MoodTrackerPage = lazy(() => import("./pages/MoodTrackerPage"));
 
+const Garden = lazy(() => import("./garden/Garden"));
+
 export default function App() {
+  const { pathname } = useLocation();
+  if (/^\/garden\/?$/i.test(pathname)) {
+    return <Suspense fallback={<div role="status">…</div>}><Garden /></Suspense>;
+  }
   return (
     <Layout>
       <SmoothScroll />

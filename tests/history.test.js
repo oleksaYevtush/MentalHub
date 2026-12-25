@@ -56,3 +56,21 @@ test("malformed JSON remains available for recovery", async () => {
   expect(store.getState().addEntry(fresh)).toBe(false);
   expect(localStorage.getItem("mood-storage")).toBe("{");
 });
+
+test("legacy ids survive repeated reads, planting and an interrupted update", async () => {
+  const store = await load([entry, entry]);
+  const ids = store.getState().entries.map(row => row.id);
+  expect(new Set(ids).size).toBe(2);
+  const { readHistory } = await import("../src/store/useMoodStore");
+  expect(readHistory().entries.map(row => row.id)).toEqual(ids);
+  const { plantAll } = await import("../src/garden/model");
+  expect(store.getState().updateGarden(plantAll)).toBe(true);
+  const before = localStorage.getItem("mood-storage");
+  expect(store.getState().updateGarden(plantAll)).toBe(true);
+  expect(localStorage.getItem("mood-storage")).toEqual(before);
+  const spy = vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => { throw new Error("quota"); });
+  try {
+    expect(store.getState().updateGarden(rows => rows.slice(1))).toBe(false);
+    expect(readHistory().entries.map(row => row.id)).toEqual(ids);
+  } finally { spy.mockRestore(); }
+});

@@ -35,14 +35,14 @@ export default function MoodHistory() {
       </h2>
 
       <div className="space-y-3">
-        {recent.map((e, i) => {
+        {recent.map((e) => {
           const emoji = moodEmojis[e.mood] || "📝";
           const label = t(`tracker.moodLabels.${e.mood}`);
           const displayNote = [e.tagKeys.map(k => t(`tracker.tags.${k}`)).join(" • "), e.rawNote]
             .filter(Boolean).join(" — ");
           return (
             <div
-              key={`${e.date}-${entries.length - i}`}
+              key={e.id}
               className="p-4 rounded-xl bg-surfaceSubtle border border-default flex items-start gap-3.5"
             >
               <div className="w-10 h-10 rounded-lg bg-surface border border-default flex items-center justify-center text-xl shrink-0">

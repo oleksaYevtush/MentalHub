@@ -1,5 +1,7 @@
 export const translations = {
   uk: {
+    plantCTA: "Посадити спогад",
+    gardenCTA: "Відкрити сад емоцій",
     meta: {
       title: "MentalHub — Ментальне здоров'я під час війни",
       description: "Платформа підтримки ментального здоров'я під час війни з трекером настрою, тестами рівня стресу та дихальними практиками."
@@ -386,6 +388,8 @@ export const translations = {
   },
 
   en: {
+    plantCTA: "Plant this memory",
+    gardenCTA: "Explore Emotional Garden",
     meta: {
       title: "MentalHub — Mental Health During Wartime",
       description: "Wartime mental health support platform with a mood tracker, stress screening test, and guided breathing practices."
@@ -772,6 +776,8 @@ export const translations = {
   },
 
   de: {
+    plantCTA: "Erinnerung pflanzen",
+    gardenCTA: "Emotionsgarten öffnen",
     meta: {
       title: "MentalHub — Psychische Gesundheit im Krieg",
       description: "Plattform für psychologische Unterstützung im Krieg mit Stimmungstracker, Stresstest und geführten Atemübungen."
@@ -1158,6 +1164,8 @@ export const translations = {
   },
 
   pl: {
+    plantCTA: "Zasadź wspomnienie",
+    gardenCTA: "Otwórz ogród emocji",
     meta: {
       title: "MentalHub — Zdrowie psychiczne w czasie wojny",
       description: "Platforma wsparcia zdrowia psychicznego w czasie wojny z dziennikiem nastroju, testem stresu i praktykami oddechowymi."

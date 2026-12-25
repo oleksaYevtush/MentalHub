@@ -1,16 +1,19 @@
+import { Link } from "react-router-dom";
 import { useState, useEffect, useRef } from "react";
 import EmojiScale from "./EmojiScale";
 import useMoodStore, { tagKeys, maxNoteLength } from "../../store/useMoodStore";
 import { useLanguage } from "../../context/LanguageContext";
 
-export default function MoodCheckIn() {
+/** @param {{ initial?: import("../../garden/model").Entry, onSave?: (draft: Pick<import("../../garden/model").Entry, "mood"|"rawNote"|"tagKeys">)=>boolean, children?: (note:string)=>import("react").ReactNode, action?: string }} props */
+export default function MoodCheckIn({ initial, onSave, children, action } = {}) {
   const timer = useRef(null);
   useEffect(() => () => clearTimeout(timer.current), []);
 
   const { locale, t } = useLanguage();
-  const [mood, setMood] = useState(null);
-  const [note, setNote] = useState("");
-  const [selectedTagKeys, setSelectedTagKeys] = useState([]);
+  const [mood, setMood] = useState(initial?.mood ?? 0);
+  const [note, setNote] = useState(initial?.rawNote ?? "");
+  const [selectedTagKeys, setSelectedTagKeys] = useState(initial?.tagKeys ?? []);
+  const [savedId, remember] = useState("");
   const [isSavedRecently, setIsSavedRecently] = useState(false);
   const addEntry = useMoodStore(state => state.addEntry);
 
@@ -23,8 +26,15 @@ export default function MoodCheckIn() {
   const handleSave = () => {
     if (!mood) return;
     setIsSavedRecently(false);
-    if (!addEntry({ mood, tagKeys: selectedTagKeys, rawNote: note, date: new Date().toISOString() })) return;
-    setMood(null);
+    const draft = { mood, tagKeys: selectedTagKeys, rawNote: note };
+    if (onSave) {
+      onSave(draft);
+      return;
+    }
+    const id = crypto.randomUUID();
+    if (!addEntry({ ...draft, id, date: new Date().toISOString() })) return;
+    remember(id);
+    setMood(0);
     setNote("");
     setSelectedTagKeys([]);
     setIsSavedRecently(true);
@@ -88,6 +98,7 @@ export default function MoodCheckIn() {
       <div className="mt-4">
         <textarea
           className="w-full border border-default rounded-xl p-3.5 text-sm text-default bg-surfaceSubtle resize-none placeholder:text-muted focus:outline-none focus:border-primary transition-colors font-sans"
+          aria-label={t("tracker.placeholder")}
           rows={3}
           maxLength={maxNoteLength}
           placeholder={t("tracker.placeholder")}
@@ -96,7 +107,7 @@ export default function MoodCheckIn() {
         />
       </div>
 
-      {/* Save Button */}
+      {children?.(note)}
       <div className="mt-4 flex items-center justify-between gap-3">
         <button
           onClick={handleSave}
@@ -107,7 +118,7 @@ export default function MoodCheckIn() {
               : "bg-surfaceSubtle text-muted border border-default cursor-not-allowed opacity-60"
           }`}
         >
-          {t("tracker.save")}
+          {action || t("tracker.save")}
         </button>
 
         {isSavedRecently && (
@@ -116,6 +127,9 @@ export default function MoodCheckIn() {
           </span>
         )}
       </div>
+      {savedId && <Link className="block text-primary mt-3 underline" to={`/garden?lang=${locale}`} state={{ plant: savedId }}>
+        {t("plantCTA")}
+      </Link>}
     </div>
   );
 }

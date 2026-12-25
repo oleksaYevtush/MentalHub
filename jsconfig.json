@@ -1,7 +1,9 @@
 {
   "compilerOptions": {
     "allowJs": true,
+    "maxNodeModuleJsDepth": 0,
     "checkJs": true,
+    "types": ["vite/client"],
     "noEmit": true,
     "target": "ES2022",
     "module": "ESNext",
