@@ -1,7 +1,9 @@
 import { createContext, useContext, useState, useEffect } from "react";
 import { translations } from "../data/translations";
 
-const LanguageContext = createContext(null);
+/** @typedef {{locale:string, changeLanguage:(language:string)=>void, supportedLanguages:string[], t:(path:string, params?:Record<string, string|number>)=>string}} LanguageValue */
+/** @type {import("react").Context<LanguageValue|null>} */
+const LanguageContext = createContext(/** @type {LanguageValue|null} */ (null));
 
 export const SUPPORTED_LANGUAGES = ["uk", "en", "de", "pl"];
 

@@ -34,7 +34,7 @@ export default function Hero() {
   const timer = useRef(null);
   useEffect(() => () => clearTimeout(timer.current), []);
 
-  const { t } = useLanguage();
+  const { locale, t } = useLanguage();
   const [activeCheckinId, setActiveCheckinId] = useState("exhaustion");
   const [groundedMessage, setGroundedMessage] = useState(null);
 
@@ -90,6 +90,11 @@ export default function Hero() {
               </Button>
               <Button to="/tracker" size="lg" variant="outline">
                 {t("hero.buttons.tracker")}
+              </Button>
+              <Button to={`/garden?lang=${locale}`} size="md" variant="outline"
+                className="motion-safe:hover:-translate-y-0.5 focus-visible:ring-2">
+                <img src="/sprout.svg" width="20" height="20" alt="" />
+                {t("gardenCTA")}
               </Button>
               <button
                 onClick={() => scrollTo("breathing-section")}

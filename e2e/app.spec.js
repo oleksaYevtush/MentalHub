@@ -37,7 +37,13 @@ test("dialog restores focus and breathing advances", async ({ page }) => {
   await page.keyboard.press("Escape");
   await expect(trigger).toBeFocused();
   const section = page.locator("#breathing-section");
+  // Observe the one-second phase boundary without depending on polling speed.
+  await page.clock.install({ time: new Date("2026-01-01T12:00:00Z") });
+  await page.clock.pauseAt(new Date("2026-01-01T12:00:01Z"));
   await section.getByText("Start practice").click();
+  await expect(section.getByText("4s", { exact: true })).toBeVisible();
+  await page.clock.runFor(4000);
+  await expect(section.getByText("Hold breath", { exact: true })).toBeVisible();
   await expect(section.getByText("7s", { exact: true })).toBeVisible({ timeout: 7000 });
   await section.getByText("Stop practice").click();
   await expect(section.getByText("Start practice")).toBeVisible();
