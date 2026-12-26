@@ -23,8 +23,11 @@ test.afterAll(async () => { await server?.close(); });
 test.use({ baseURL: "http://127.0.0.1:4174" });
 
 test("optional account, private copies and local sign-out", async ({ page }) => {
+  test.setTimeout(60000);
   const user = { id: "5785f82b-96dd-4c73-806a-fde123cfbd9d", email: "reader@example.org" };
   const records = [];
+  const events = [];
+  let owner = false;
   let oauth;
   let file;
   await page.route(endpoint + "/**", async route => {
@@ -42,6 +45,23 @@ test("optional account, private copies and local sign-out", async ({ page }) => 
     if (url.pathname.endsWith("/avatar.jpg")) {
       file = request.postDataBuffer();
       return route.fulfill({ json: { Key: url.pathname } });
+    }
+    if (url.pathname.endsWith("/rpc/site_activity_summary")) {
+      return route.fulfill({ json: owner ? [{ month: "2026-12", kind: "journal", total: 17 }] : null });
+    }
+    if (url.pathname.endsWith("/activity_events")) {
+      if (request.method() === "POST") {
+        events.push(request.postDataJSON());
+        return route.fulfill({ status: 201 });
+      }
+      expect(url.searchParams.get("user_id")).toBe("eq." + user.id);
+      if (request.method() === "DELETE") {
+        events.length = 0;
+        return route.fulfill({ status: 204 });
+      }
+      return route.fulfill({ json: events.map((event, id) => ({
+        id, kind: event.kind, recorded_at: "2026-12-12T10:00:00Z",
+      })).reverse() });
     }
     if (url.pathname.endsWith("/personal_records")) {
       if (request.method() === "POST") {
@@ -70,6 +90,11 @@ test("optional account, private copies and local sign-out", async ({ page }) => 
   expect(oauth.get("code_challenge_method")).toBe("s256");
   await expect(page).not.toHaveURL(/code=/);
   await profile.click();
+  const tracking = page.getByRole("checkbox", { name: "Record activity from this device" });
+  await expect(tracking).not.toBeChecked();
+  await expect(page.getByText("New actions appear here", { exact: false })).toBeVisible();
+  await expect(page.locator("summary").filter({ hasText: /^Site statistics$/ })).toHaveCount(0);
+  await tracking.check();
   const input = page.locator('input[type="file"]');
   await input.setInputFiles({ name: "bad.txt", mimeType: "text/plain", buffer: Buffer.from("invalid") });
   await expect(page.getByRole("alert")).toBeVisible();
@@ -102,7 +127,38 @@ test("optional account, private copies and local sign-out", async ({ page }) => 
   expect(records[1]).toMatchObject({ kind: "stress", value: 40 });
   expect(records[1]).not.toHaveProperty("answers");
   records[1].tags = [];
+  await expect.poll(() => events).toEqual([
+    { user_id: user.id, kind: "journal" },
+    { user_id: user.id, kind: "stress" },
+  ]);
+  await page.goto("/garden?lang=en");
+  await page.getByText("Plant your first memory").click();
+  const panel = page.getByRole("dialog");
+  await panel.locator("button").nth(2).click();
+  await panel.locator("textarea").fill("Quiet walk");
+  await panel.getByText("Plant this memory").click();
+  await expect.poll(() => events.at(-1)).toEqual({ user_id: user.id, kind: "garden" });
+  await page.goto("/?lang=en");
+  const section = page.locator("#breathing-section");
+  await page.clock.install();
+  await section.getByText("Start practice").click();
+  await page.clock.runFor(3000);
+  await section.getByText("Stop practice").click();
+  expect(events).toHaveLength(3);
+  await section.getByText("Start practice").click();
+  await page.clock.runFor(20000);
+  await expect.poll(() => events.at(-1)).toEqual({ user_id: user.id, kind: "breathing" });
+  await page.clock.runFor(20000);
+  await section.getByText("Stop practice").click();
+  expect(events).toHaveLength(4);
+  owner = true;
   await profile.click();
+  await expect(page.getByText("Test completed")).toBeVisible();
+  await page.locator("summary").filter({ hasText: /^Site statistics$/ }).click();
+  await expect(page.getByText("17", { exact: true })).toBeVisible();
+  page.once("dialog", d => d.accept());
+  await page.getByText("Clear activity history").click();
+  await expect.poll(() => events.length).toBe(0);
   await expect(page.getByText("A quiet afternoon")).toBeVisible();
   page.once("dialog", d => d.accept());
   await page.getByText("Delete copy").last().click();

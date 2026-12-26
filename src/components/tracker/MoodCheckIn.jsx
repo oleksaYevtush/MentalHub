@@ -1,3 +1,4 @@
+import { recordActivity } from "../../account/activity";
 import { Link } from "react-router-dom";
 import { useState, useEffect, useRef } from "react";
 import EmojiScale from "./EmojiScale";
@@ -33,6 +34,7 @@ export default function MoodCheckIn({ initial, onSave, children, action } = {}) 
     }
     const id = crypto.randomUUID();
     if (!addEntry({ ...draft, id, date: new Date().toISOString() })) return;
+    void recordActivity("journal");
     remember(id);
     setMood(0);
     setNote("");

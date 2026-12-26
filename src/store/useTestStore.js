@@ -1,3 +1,4 @@
+import { recordActivity } from "../account/activity";
 import { create } from "zustand";
 import { questions } from "../data/questions";
 
@@ -14,8 +15,10 @@ const useTestStore = create((set, get) => ({
   },
 
   nextQuestion: () => {
+    if (get().isFinished) return;
     const next = get().currentQuestion + 1;
     if (next >= questions.length) {
+      void recordActivity("stress");
       set({
         currentQuestion: questions.length - 1,
         isFinished: true,

@@ -1,3 +1,4 @@
+import { recordActivity } from "../account/activity";
 import { useState, useEffect, useRef, useMemo } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { useReducedMotion } from "framer-motion";
@@ -145,6 +146,7 @@ function World({ demo, requested }: { demo: boolean; requested?: string }) {
   function update(fn: (rows: Entry[]) => Entry[]) {
     const ok = demo ? true : useMoodStore.getState().updateGarden(fn);
     if (demo) write(fn(entries));
+    if (ok && !demo) void recordActivity("garden");
     warn(!ok);
     if (ok) close();
     return ok;
@@ -301,7 +303,7 @@ function World({ demo, requested }: { demo: boolean; requested?: string }) {
             {demoLink}
           </div>
         )}
-        {panel === "breath" && <BreathingExercise />}
+        {panel === "breath" && <BreathingExercise demo={demo} />}
         {panel === "stats" && (
           <div className="actions">
             <p>

@@ -1,3 +1,4 @@
+import ActivityPanel from "./ActivityPanel";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useLanguage } from "../context/LanguageContext";
@@ -85,6 +86,7 @@ function Panel({ setOpenForRetry, user, photo, photoError, setPhoto, close, text
           className="w-full py-3 rounded-xl text-white font-semibold bg-gradient-to-r from-atlantis to-verbena">
           {busy ? "…" : user ? text.logout : text.google}
         </button>
+        {user && <ActivityPanel userId={user.id} />}
         {user ? <Archive userId={user.id} /> : <button className="w-full text-sm" onClick={close}>{text.guest}</button>}
       </div>
     </div>, document.body);

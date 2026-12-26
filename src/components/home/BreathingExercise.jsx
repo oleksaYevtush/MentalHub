@@ -1,3 +1,4 @@
+import { recordActivity } from "../../account/activity";
 import { useState, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { useLanguage } from "../../context/LanguageContext";
@@ -27,7 +28,7 @@ const PROTOCOL_CONFIGS = {
   },
 };
 
-export default function BreathingExercise() {
+export default function BreathingExercise({ demo = false } = {}) {
   const { t } = useLanguage();
   const [selectedProtocolKey, setSelectedProtocolKey] = useState("478");
   const [isActive, setIsActive] = useState(false);
@@ -39,6 +40,10 @@ export default function BreathingExercise() {
   const { phases } = PROTOCOL_CONFIGS[selectedProtocolKey];
   const duration = phases.reduce((sum, phase) => sum + phase.duration, 0);
   const cycleCount = Math.floor(elapsed / duration) + 1;
+  useEffect(() => {
+    if (!demo && isActive && elapsed === duration) void recordActivity("breathing");
+  }, [demo, isActive, elapsed, duration]);
+
   let offset = elapsed % duration;
   let currentPhaseConfig = phases[0];
   for (const phase of phases) {
