@@ -1,5 +1,26 @@
 import { test, expect } from "@playwright/test";
 
+test("garden introduction stays centered across viewport sizes and rotations", async ({ page }) => {
+  await page.goto("/garden?lang=uk");
+  const panel = page.getByRole("dialog");
+  await expect(panel).toBeVisible();
+  await panel.evaluate(el => Promise.all(el.getAnimations().map(animation => animation.finished)));
+  for (const [width, height] of [
+    [726, 703], [320, 480], [360, 800], [390, 844], [430, 932], [568, 320],
+    [667, 375], [699, 900], [700, 900], [701, 900], [768, 1024], [844, 390],
+    [1024, 768], [1280, 720], [1440, 900], [1920, 1080], [2560, 1440],
+  ]) {
+    await page.setViewportSize({ width, height });
+    const box = await panel.boundingBox();
+    const size = `${width}×${height}`;
+    expect(Math.abs(box.x + box.width / 2 - width / 2), size).toBeLessThanOrEqual(1);
+    expect(Math.abs(box.y + box.height / 2 - height / 2), size).toBeLessThanOrEqual(1);
+    expect(box.x, size).toBeGreaterThan(0);
+    expect(box.y, size).toBeGreaterThan(0);
+    expect(await panel.evaluate(el => el.scrollWidth <= el.clientWidth), size).toBe(true);
+  }
+});
+
 test("garden lifecycle and private demo isolation", async ({ page }) => {
   await page.goto("/?lang=en");
   await page.getByText("Explore Emotional Garden").click();

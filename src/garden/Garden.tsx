@@ -270,6 +270,7 @@ function World({ demo, requested }: { demo: boolean; requested?: string }) {
       </nav>
       <dialog
         ref={dialog}
+        className={panel === "intro" ? "garden-intro" : undefined}
         aria-labelledby="gardenTitle"
         onCancel={(e) => {
           e.preventDefault();
