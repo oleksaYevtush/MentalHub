@@ -5,6 +5,7 @@ import SmoothScroll from "./components/common/SmoothScroll";
 import HomePage from "./pages/HomePage";
 
 const StressTestPage = lazy(() => import("./pages/StressTestPage"));
+const CalendarPage = lazy(() => import("./pages/CalendarPage"));
 const MoodTrackerPage = lazy(() => import("./pages/MoodTrackerPage"));
 
 const Garden = lazy(() => import("./garden/Garden"));
@@ -21,6 +22,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/test" element={<StressTestPage />} />
+          <Route path="/calendar" element={<CalendarPage />} />
           <Route path="/tracker" element={<MoodTrackerPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

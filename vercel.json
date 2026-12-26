@@ -1,5 +1,6 @@
 {
   "rewrites": [
+    { "source": "/calendar", "destination": "/index.html" },
     { "source": "/garden", "destination": "/index.html" },
     { "source": "/tracker", "destination": "/index.html" },
     { "source": "/test", "destination": "/index.html" }

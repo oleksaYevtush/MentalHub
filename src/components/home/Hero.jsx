@@ -97,6 +97,9 @@ export default function Hero() {
                 <img src="/sprout.svg" width="20" height="20" alt="" />
                 {t("gardenCTA")}
               </Button>
+              <Button to="/calendar" size="lg" variant="outline" className="max-w-full !whitespace-normal text-center">
+                {t("calendar.title")}
+              </Button>
               <button
                 onClick={() => scrollTo("breathing-section")}
                 className="text-xs font-mono text-atlantis dark:text-phlox hover:underline underline-offset-4 px-2 py-2 cursor-pointer transition-colors"

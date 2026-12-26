@@ -1,6 +1,23 @@
 export const translations = {
   uk: {
     plantCTA: "Посадити спогад",
+    calendar: {
+      title: "Календар емоцій",
+      hint: "Обери день, щоб позначити емоцію або додати нотатку.",
+      prev: "Попередній місяць",
+      next: "Наступний місяць",
+      today: "Сьогодні",
+      days: "Заповнено днів",
+      frequent: "Найчастіше",
+      remove: "Видалити запис",
+      confirm: "Видалити запис за цей день?",
+      joy: "Радість",
+      calm: "Спокій",
+      sadness: "Сум",
+      anxiety: "Тривога",
+      anger: "Злість",
+      exhaustion: "Втома",
+    },
     gardenCTA: "Відкрити сад емоцій",
     meta: {
       title: "MentalHub — Ментальне здоров'я під час війни",
@@ -389,6 +406,23 @@ export const translations = {
 
   en: {
     plantCTA: "Plant this memory",
+    calendar: {
+      title: "Emotion calendar",
+      hint: "Choose a day to mark an emotion or add a note.",
+      prev: "Previous month",
+      next: "Next month",
+      today: "Today",
+      days: "Days recorded",
+      frequent: "Most frequent",
+      remove: "Delete entry",
+      confirm: "Delete this day’s entry?",
+      joy: "Joy",
+      calm: "Calm",
+      sadness: "Sadness",
+      anxiety: "Anxiety",
+      anger: "Anger",
+      exhaustion: "Fatigue",
+    },
     gardenCTA: "Explore Emotional Garden",
     meta: {
       title: "MentalHub — Mental Health During Wartime",
@@ -777,6 +811,23 @@ export const translations = {
 
   de: {
     plantCTA: "Erinnerung pflanzen",
+    calendar: {
+      title: "Emotionskalender",
+      hint: "Wähle einen Tag für ein Gefühl oder eine Notiz.",
+      prev: "Vorheriger Monat",
+      next: "Nächster Monat",
+      today: "Heute",
+      days: "Erfasste Tage",
+      frequent: "Am häufigsten",
+      remove: "Eintrag löschen",
+      confirm: "Diesen Tageseintrag löschen?",
+      joy: "Freude",
+      calm: "Ruhe",
+      sadness: "Traurigkeit",
+      anxiety: "Angst",
+      anger: "Wut",
+      exhaustion: "Müdigkeit",
+    },
     gardenCTA: "Emotionsgarten öffnen",
     meta: {
       title: "MentalHub — Psychische Gesundheit im Krieg",
@@ -1165,6 +1216,23 @@ export const translations = {
 
   pl: {
     plantCTA: "Zasadź wspomnienie",
+    calendar: {
+      title: "Kalendarz emocji",
+      hint: "Wybierz dzień, aby zaznaczyć emocję lub dodać notatkę.",
+      prev: "Poprzedni miesiąc",
+      next: "Następny miesiąc",
+      today: "Dzisiaj",
+      days: "Zapisane dni",
+      frequent: "Najczęściej",
+      remove: "Usuń wpis",
+      confirm: "Usunąć wpis z tego dnia?",
+      joy: "Radość",
+      calm: "Spokój",
+      sadness: "Smutek",
+      anxiety: "Lęk",
+      anger: "Złość",
+      exhaustion: "Zmęczenie",
+    },
     gardenCTA: "Otwórz ogród emocji",
     meta: {
       title: "MentalHub — Zdrowie psychiczne w czasie wojny",
