@@ -18,6 +18,7 @@
     "clsx": "^2.1.1",
     "framer-motion": "^11.3.0",
     "locomotive-scroll": "^5.1.2",
+    "pdfmake": "^0.3.16",
     "react": "^18.3.0",
     "react-dom": "^18.3.0",
     "react-is": "18.3.1",

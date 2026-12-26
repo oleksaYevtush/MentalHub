@@ -157,6 +157,15 @@ test("optional account, private copies and local sign-out", async ({ page }) => 
   await page.locator("summary").filter({ hasText: /^Site statistics$/ }).click();
   await expect(page.getByText("17", { exact: true })).toBeVisible();
   page.once("dialog", d => d.accept());
+  const local = page.getByLabel(/Include test, journal/);
+  await expect(local).not.toBeChecked();
+  await local.check();
+  const pending = page.waitForEvent("download", { timeout: 15000 });
+  await page.getByRole("button", { name: "Download PDF" }).click();
+  const report = await pending;
+  expect(report.suggestedFilename()).toMatch(/^MentalHub-.*[.]pdf$/);
+  expect(await report.failure()).toBeNull();
+  await report.saveAs(test.info().outputPath("report.pdf"));
   await page.getByText("Clear activity history").click();
   await expect.poll(() => events.length).toBe(0);
   await expect(page.getByText("A quiet afternoon")).toBeVisible();

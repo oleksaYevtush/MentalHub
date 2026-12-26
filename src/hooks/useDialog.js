@@ -22,7 +22,7 @@ export default function useDialog(onClose) {
       if (event.key === "Escape") onClose();
       if (event.key !== "Tab") return;
       const dialog = ref.current;
-      const controls = dialog.querySelectorAll("button:not(:disabled), a[href]");
+      const controls = dialog.querySelectorAll("button:not(:disabled), input:not(:disabled):not([type=hidden]), a[href]");
       const first = controls[0];
       const last = controls[controls.length - 1];
       if (!dialog.contains(document.activeElement) || document.activeElement === dialog ||
