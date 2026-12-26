@@ -1,3 +1,4 @@
+import SaveCopy from "../../account/SaveCopy";
 import { useState } from "react";
 import useMoodStore from "../../store/useMoodStore";
 import { formatDate } from "../../utils/formatDate";
@@ -63,6 +64,10 @@ export default function MoodHistory() {
                     {displayNote}
                   </p>
                 )}
+                <SaveCopy record={{
+                  kind: "mood", source_id: e.id, recorded_at: e.date,
+                  value: e.mood, note: e.rawNote, tags: e.tagKeys,
+                }} />
               </div>
             </div>
           );

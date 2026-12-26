@@ -1,3 +1,4 @@
+import SaveCopy from "../../account/SaveCopy";
 import Badge from "../ui/Badge";
 import useTestStore from "../../store/useTestStore";
 import { calculateStressLevel } from "../../utils/calculateStress";
@@ -6,7 +7,7 @@ import { Link } from "react-router-dom";
 
 export default function TestResult() {
   const { t } = useLanguage();
-  const { answers, reset } = useTestStore();
+  const { answers, completion, reset } = useTestStore();
   const result = calculateStressLevel(answers);
   if (!result) return <button onClick={reset}>{t("test.retake")}</button>;
   const { level, labelKey, adviceKey } = result;
@@ -82,6 +83,10 @@ export default function TestResult() {
           </a>
         </div>
       )}
+
+      {completion && <SaveCopy record={{
+        ...completion, kind: "stress", value: answers.reduce((sum, answer) => sum + answer, 0),
+      }} />}
 
       {/* Actions */}
       <div className="pt-4 border-t border-default flex flex-col sm:flex-row items-center gap-3">

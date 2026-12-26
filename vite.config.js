@@ -7,7 +7,7 @@ export default defineConfig({
     rolldownOptions: {
       output: {
         codeSplitting: {
-          groups: [{ name: "motion", test: /node_modules[\\/]framer-motion/ }],
+          groups: [{ name: "supabase", test: /node_modules[\\/]@supabase/ }, { name: "motion", test: /node_modules[\\/]framer-motion/ }],
         },
       },
     },

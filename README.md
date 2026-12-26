@@ -24,7 +24,7 @@ Living through war is exhausting. 😮‍💨 Mental Hub is a calm corner of the
 | --- | --- |
 | Core | React 18, JavaScript, Vite |
 | Routing and state | React Router, Zustand |
-| Styling and motion | Tailwind CSS, Framer Motion, Lenis |
+| Styling and motion | Tailwind CSS, Framer Motion, Locomotive Scroll |
 | Data visualization | Recharts |
 | Browser APIs | Web Audio API, localStorage |
 

@@ -1,27 +1,39 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
-import Lenis from "lenis";
+import LocomotiveScroll from "locomotive-scroll";
+import "locomotive-scroll/locomotive-scroll.css";
+
+export function scrollToSection(element) {
+  if (window.__locomotiveScroll) {
+    window.__locomotiveScroll.scrollTo(element);
+  } else {
+    element.scrollIntoView();
+  }
+}
 
 export default function SmoothScroll() {
   const location = useLocation();
 
   useEffect(() => {
-    const lenis = new Lenis({
-      autoRaf: true,
-      duration: 1.2,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      orientation: "vertical",
-      gestureOrientation: "vertical",
-      smoothWheel: true,
-      wheelMultiplier: 1,
-      touchMultiplier: 1.5,
-    });
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const syncScroll = () => {
+      window.__locomotiveScroll?.destroy();
+      delete window.__locomotiveScroll;
+      if (reducedMotion.matches) return;
 
-    window.__lenis = lenis;
+      const scroll = new LocomotiveScroll({
+        lenisOptions: { smoothWheel: true, duration: 1.2 },
+      });
+      window.__locomotiveScroll = scroll;
+      if (document.body.style.overflow === "hidden") scroll.stop();
+    };
 
+    syncScroll();
+    reducedMotion.addEventListener("change", syncScroll);
     return () => {
-      lenis.destroy();
-      delete window.__lenis;
+      reducedMotion.removeEventListener("change", syncScroll);
+      window.__locomotiveScroll?.destroy();
+      delete window.__locomotiveScroll;
     };
   }, []);
 
@@ -31,19 +43,13 @@ export default function SmoothScroll() {
       const targetId = location.hash.slice(1);
       const timer = setTimeout(() => {
         const el = document.getElementById(targetId);
-        if (el) {
-          if (window.__lenis) {
-            window.__lenis.scrollTo(el);
-          } else {
-            el.scrollIntoView({ behavior: "smooth" });
-          }
-        }
+        if (el) scrollToSection(el);
       }, 60);
       return () => clearTimeout(timer);
     }
 
-    if (window.__lenis) {
-      window.__lenis.scrollTo(0, { immediate: true });
+    if (window.__locomotiveScroll) {
+      window.__locomotiveScroll.scrollTo(0, { immediate: true });
     } else {
       window.scrollTo(0, 0);
     }

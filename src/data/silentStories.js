@@ -68,23 +68,6 @@ const storiesData = {
         closing: "Те, що ти дратуєшся — не означає, що ти не любиш. Це означає, що тобі потрібна допомога.",
       },
     },
-    {
-      id: "living-but-not-back",
-      quote: "Я начебто живу далі, але не відчуваю, що повернувся до життя.",
-      tag: "Відчуженість",
-      tagColor: "bg-teal-100 text-teal-800 dark:bg-teal-950/50 dark:text-teal-300",
-      story: {
-        title: "Коли тіло рухається, а відчуття — ні",
-        paragraphs: [
-          "Ти встаєш. Їси. Працюєш. Відповідаєш на повідомлення. Іноді навіть смієшся. Але десь усередині є відчуття, що ти дивишся на все це трохи збоку — ніби за склом. Ніби це відбувається, але не зовсім з тобою.",
-          "Це називається дисоціація або емоційне оніміння. І це не ознака того, що ти зламаний/а. Це захист. Психіка, яка отримала забагато — просто тимчасово відключила гучність.",
-          "Деякі люди описують це як «я живу на автопілоті». Або «я роблю все правильне, але не відчуваю, що воно моє». Або «я чекаю, коли знову стане по-справжньому».",
-          "Це чекання може тривати — і це нормально. Відновлення після тривалого стресу не відбувається в один момент. Іноді воно починається з дуже маленьких речей: смак їжі, яку помітив/ла. Або музика, яка раптом торкнулась. Або розмова, після якої стало трохи тепліше.",
-          "Ти не «за склом» назавжди. Це тимчасово — навіть якщо зараз так не відчувається.",
-        ],
-        closing: "Відчуття, що ти «не повернувся/лась» — це не вирок. Це один з етапів на дорозі назад.",
-      },
-    },
   ],
 
   en: [
@@ -154,23 +137,6 @@ const storiesData = {
           "Irritation is a signal light. It does not label you a bad person; it signals that your cup is depleted and you urgently need breathing room and rest.",
         ],
         closing: "Feeling irritated does not mean you stopped loving. It means you need respite and care.",
-      },
-    },
-    {
-      id: "living-but-not-back",
-      quote: "I go through the motions of life, but I don't feel like I've returned to living.",
-      tag: "Alienation",
-      tagColor: "bg-teal-100 text-teal-800 dark:bg-teal-950/50 dark:text-teal-300",
-      story: {
-        title: "When the Body Moves, but the Feelings Are Frozen",
-        paragraphs: [
-          "You get up. You eat. You work. You reply to emails. You might even crack a smile. Yet deep down there is this lingering sense of observing yourself through frosted glass — as if life happens near you, not within you.",
-          "This is dissociation or protective emotional numbing. It is not brokenness; it is an organic psychological shock absorber. When the mind is flooded, it dials down the volume.",
-          "Many describe it as living on autopilot or performing what is expected while feeling fundamentally detached.",
-          "This numbness takes time to thaw, and that is entirely normal. Healing begins with subtle sensory fragments: savoring a spice, feeling warm sunlight, or having a heartfelt conversation.",
-          "You will not remain behind the glass forever. This state is a temporary bridge on your journey back.",
-        ],
-        closing: "Feeling disconnected is not a permanent verdict. It is a known stage on the road home to yourself.",
       },
     },
   ],
@@ -244,23 +210,6 @@ const storiesData = {
         closing: "Gereizt zu sein bedeutet nicht, dass du nicht liebst. Es bedeutet, dass du Entlastung brauchst.",
       },
     },
-    {
-      id: "living-but-not-back",
-      quote: "Ich funktioniere im Alltag, doch ich fühle mich nicht wirklich lebendig.",
-      tag: "Entfremdung",
-      tagColor: "bg-teal-100 text-teal-800 dark:bg-teal-950/50 dark:text-teal-300",
-      story: {
-        title: "Wenn der Körper funktioniert, die Gefühle aber eingefroren sind",
-        paragraphs: [
-          "Du stehst auf. Du isst. Du arbeitest. Du antwortest auf Nachrichten. Manchmal lachst du sogar. Doch innerlich fühlst du dich wie hinter einer dicken Glasscheibe — als geschähe das Leben zwar neben dir, aber nicht mit dir.",
-          "Man nennt das Dissoziation oder emotionale Taubheit. Es ist kein Defekt, sondern ein seelischer Schutzmechanismus. Wenn der Schmerz zu groß wird, dreht die Psyche die Lautstärke herunter.",
-          "Viele empfinden das als Funktionieren auf Autopilot oder als Warten darauf, dass das Leben wieder echt wird.",
-          "Dieses Auftauen braucht Zeit und Geduld. Heilung beginnt oft im ganz Kleinen: an einem vertrauten Duft, an wärmendem Sonnenlicht oder an einem ehrlichen Gespräch.",
-          "Du wirst nicht für immer hinter diesem Glas verweilen. Es ist eine vorübergehende Brücke zurück ins Fühlen.",
-        ],
-        closing: "Das Gefühl der Entfremdung ist kein Urteil. Es ist eine bekannte Zwischenstation auf dem Weg zurück zu dir.",
-      },
-    },
   ],
 
   pl: [
@@ -330,23 +279,6 @@ const storiesData = {
           "Drażliwość to sygnał. Nie świadczy o tym, że jesteś złym człowiekiem. Mówi, że potrzebujesz wsparcia, przestrzeni albo po prostu prawa powiedzieć: «Jestem teraz na granicy sił, daj mi chwilę czasu».",
         ],
         closing: "To, że się denerwujesz, nie znaczy, że nie kochasz. Oznacza, że potrzebujesz wytchnienia i pomocy.",
-      },
-    },
-    {
-      id: "living-but-not-back",
-      quote: "Niby żyję dalej, ale nie czuję, że naprawdę wróciłem/am do życia.",
-      tag: "Wyobcowanie",
-      tagColor: "bg-teal-100 text-teal-800 dark:bg-teal-950/50 dark:text-teal-300",
-      story: {
-        title: "Gdy ciało się porusza, a uczucia są zamrożone",
-        paragraphs: [
-          "Wstajesz. Jesz. Pracujesz. Odpowiadasz na wiadomości. Czasem nawet się śmiejesz. Ale gdzieś w środku jest poczucie, że patrzysz na to wszystko z boku — jakby przez grubą szybę. Jakby to się działo, ale nie do końca z tobą.",
-          "Nazywa się to dysocjacją albo emocjonalnym odrętwieniem. I nie jest oznaką tego, że jesteś zepsuty/a. To obrona. Psychika, która otrzymała zbyt wiele bodźców, po prostu tymczasowo ściszyła głośność.",
-          "Wiele osób opisuje to jako życie na autopilocie albo czekanie, aż wszystko znów stanie się prawdziwe.",
-          "To czekanie może potrwać — i to jest normalne. Powrót do siebie po długotrwałym stresie nie dzieje się z dnia na dzień. Czasem zaczyna się od drobiazgów: smaku jedzenia, muzyki, która nagle poruszy, czy rozmowy, po której robi się nieco cieplej.",
-          "Nie zostaniesz «za szybą» na zawsze. Ten stan jest tymczasowym pomostem na drodze powrotnej.",
-        ],
-        closing: "Poczucie, że «nie wróciłeś/aś do siebie», to nie wyrok. To jeden z etapów drogi powrotnej.",
       },
     },
   ],

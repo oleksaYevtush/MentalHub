@@ -1,3 +1,4 @@
+import { scrollToSection } from "../common/SmoothScroll";
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Button from "../ui/Button";
@@ -46,7 +47,7 @@ export default function Hero() {
 
   const scrollTo = (id) => {
     const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: "smooth" });
+    if (el) scrollToSection(el);
   };
 
   const activeConfig = CHECKIN_CONFIGS.find((c) => c.id === activeCheckinId) || CHECKIN_CONFIGS[0];
@@ -91,8 +92,8 @@ export default function Hero() {
               <Button to="/tracker" size="lg" variant="outline">
                 {t("hero.buttons.tracker")}
               </Button>
-              <Button to={`/garden?lang=${locale}`} size="md" variant="outline"
-                className="motion-safe:hover:-translate-y-0.5 focus-visible:ring-2">
+              <Button to={`/garden?lang=${locale}`} size="lg" variant="outline"
+                className="max-w-full !whitespace-normal text-center motion-safe:hover:-translate-y-0.5 focus-visible:ring-2">
                 <img src="/sprout.svg" width="20" height="20" alt="" />
                 {t("gardenCTA")}
               </Button>

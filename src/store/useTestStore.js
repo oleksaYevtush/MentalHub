@@ -4,6 +4,7 @@ import { questions } from "../data/questions";
 const useTestStore = create((set, get) => ({
   currentQuestion: 0,
   answers: [],
+  completion: null,
   isFinished: false,
 
   setAnswer: (index, value) => {
@@ -18,13 +19,14 @@ const useTestStore = create((set, get) => ({
       set({
         currentQuestion: questions.length - 1,
         isFinished: true,
+        completion: { source_id: crypto.randomUUID(), recorded_at: new Date().toISOString() },
       });
     } else {
       set({ currentQuestion: next });
     }
   },
 
-  reset: () => set({ currentQuestion: 0, answers: [], isFinished: false }),
+  reset: () => set({ currentQuestion: 0, answers: [], completion: null, isFinished: false }),
 }));
 
 export default useTestStore;

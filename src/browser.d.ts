@@ -1,4 +1,4 @@
 interface Window {
-  __lenis?: import("lenis").default;
+  __locomotiveScroll?: import("locomotive-scroll").default;
   webkitAudioContext?: typeof AudioContext;
 }

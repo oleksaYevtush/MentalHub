@@ -1,3 +1,5 @@
+import { client } from "../../account/client";
+import Account from "../../account/Account";
 import { useState, useEffect } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { useLanguage } from "../../context/LanguageContext";
@@ -53,7 +55,7 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-1 bg-surfaceSubtle/90 p-1 rounded-xl border border-periwinkle/30 shadow-2xs">
+        <nav className={`hidden ${client ? "lg:flex" : "md:flex"} items-center gap-1 bg-surfaceSubtle/90 p-1 rounded-xl border border-periwinkle/30 shadow-2xs`}>
           <NavLink to="/" className={linkClass} end>
             {t("navbar.home")}
           </NavLink>
@@ -70,7 +72,7 @@ export default function Navbar() {
           {/* Emergency Hotline (Desktop) */}
           <a
             href="tel:0800505101"
-            className="hidden lg:inline-flex items-center gap-1.5 text-xs font-mono text-default hover:text-white px-2.5 py-1 rounded-lg border border-verbena/40 bg-verbena/10 hover:bg-verbena transition-all shadow-2xs"
+            className={`hidden ${client ? "xl:inline-flex" : "lg:inline-flex"} items-center gap-1.5 text-xs font-mono text-default hover:text-white px-2.5 py-1 rounded-lg border border-verbena/40 bg-verbena/10 hover:bg-verbena transition-all shadow-2xs`}
             title={t("navbar.hotlineTooltip")}
           >
             <span className="text-verbena hover:text-white font-bold">SOS</span>
@@ -79,7 +81,7 @@ export default function Navbar() {
 
           {/* Language Switcher */}
           <div
-            className="flex items-center bg-surfaceSubtle p-0.5 rounded-lg border border-default"
+            className={`${client ? "hidden sm:flex" : "flex"} items-center bg-surfaceSubtle p-0.5 rounded-lg border border-default`}
             role="group"
             aria-label="Language"
           >
@@ -100,6 +102,8 @@ export default function Navbar() {
               </button>
             ))}
           </div>
+
+          <Account />
 
           {/* Theme Toggle */}
           <button
@@ -123,7 +127,7 @@ export default function Navbar() {
           {/* Mobile Menu Button */}
           <button
             onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="md:hidden p-2 rounded-lg bg-surfaceSubtle border border-default text-default cursor-pointer"
+            className={`${client ? "lg:hidden" : "md:hidden"} p-2 rounded-lg bg-surfaceSubtle border border-default text-default cursor-pointer`}
             aria-label={t("common.menu")}
           >
             {mobileMenuOpen ? (
@@ -141,7 +145,7 @@ export default function Navbar() {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden pt-4 pb-3 border-t border-default mt-3 space-y-2 animate-in fade-in slide-in-from-top-2 duration-150">
+        <div className={`${client ? "lg:hidden" : "md:hidden"} pt-4 pb-3 border-t border-default mt-3 space-y-2 animate-in fade-in slide-in-from-top-2 duration-150`}>
           <div className="flex flex-col gap-1">
             <NavLink
               to="/"

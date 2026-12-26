@@ -7,12 +7,12 @@ export default function useDialog(onClose) {
     const dialog = ref.current;
     const previous = document.activeElement;
     const overflow = document.body.style.overflow;
-    window.__lenis?.stop();
+    window.__locomotiveScroll?.stop();
     document.body.style.overflow = "hidden";
     dialog.focus();
     return () => {
       document.body.style.overflow = overflow;
-      window.__lenis?.start();
+      window.__locomotiveScroll?.start();
       if (previous instanceof HTMLElement) previous.focus({ preventScroll: true });
     };
   }, []);

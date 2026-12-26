@@ -89,3 +89,16 @@ test("failed save keeps the draft and shows an error", async ({ page }) => {
   await expect(page.locator("textarea")).toHaveValue("unsaved note");
   await expect(page.getByRole("alert")).toHaveText("Changes could not be saved.");
 });
+
+test("smooth scrolling respects motion preferences and section links", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/?lang=en");
+  const root = page.locator("html");
+  await expect(root).toHaveClass(/\blenis\b/);
+  await page.mouse.wheel(0, 500);
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(450);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(root).not.toHaveClass(/\blenis\b/);
+  await page.locator('footer a[href*="#breathing-section"]').click();
+  await expect(page.locator("#breathing-section")).toBeInViewport();
+});
