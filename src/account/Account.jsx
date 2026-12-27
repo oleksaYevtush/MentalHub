@@ -1,3 +1,4 @@
+import SyncPanel from "./SyncPanel";
 import Export from "./Export";
 import ActivityPanel from "./ActivityPanel";
 import { useEffect, useRef, useState } from "react";
@@ -87,6 +88,7 @@ function Panel({ setOpenForRetry, user, photo, photoError, setPhoto, close, text
           className="w-full py-3 rounded-xl text-white font-semibold bg-gradient-to-r from-atlantis to-verbena">
           {busy ? "…" : user ? text.logout : text.google}
         </button>
+        {user && <SyncPanel id={user.id} />}
         {user && <Export user={user} />}
         {user && <ActivityPanel userId={user.id} />}
         {user ? <Archive userId={user.id} /> : <button className="w-full text-sm" onClick={close}>{text.guest}</button>}

@@ -1,3 +1,4 @@
+import { calendarPrefix as prefix, readValue, writeValue } from "./workspace";
 import { maxNoteLength } from "./useMoodStore";
 
 export const palette = {
@@ -20,11 +21,9 @@ export function monthDays(year, month) {
   return Array.from({ length }, (_, i) => new Date(year, month, i + 1, 12));
 }
 
-const prefix = "mentalhub-calendar:";
-
-export function readDay(key) {
+export function readDay(key, rawValue = undefined) {
   try {
-    const raw = localStorage.getItem(prefix + key);
+    const raw = rawValue === undefined ? readValue(prefix + key) : rawValue;
     if (raw === null) return null;
     const entry = JSON.parse(raw);
     if (moods.includes(entry?.mood) && typeof entry.note === "string" && entry.note.length <= maxNoteLength)
@@ -36,6 +35,15 @@ export function readDay(key) {
 }
 
 export function writeDay(key, entry) {
-  if (entry === null) localStorage.removeItem(prefix + key);
-  else localStorage.setItem(prefix + key, JSON.stringify(entry));
+  writeValue(prefix + key, entry === null ? null : JSON.stringify(entry));
+}
+
+export function calendarEntries(payload) {
+  return Object.keys(payload).filter(k => k.startsWith(prefix)).sort().map(k => {
+    const key = k.slice(prefix.length);
+    const entry = readDay(key, payload[k]);
+    const date = new Date(key + "T12:00:00");
+    if (!entry || dayKey(date) !== key) throw new Error("Unreadable calendar");
+    return { ...entry, date };
+  });
 }

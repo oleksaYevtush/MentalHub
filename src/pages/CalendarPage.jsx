@@ -1,3 +1,4 @@
+import { useWorkspace } from "../store/workspace";
 import { useEffect, useRef, useState } from "react";
 import Button from "../components/ui/Button";
 import { useLanguage } from "../context/LanguageContext";
@@ -143,6 +144,7 @@ function Month({ year, month, move, today }) {
 
 export default function CalendarPage() {
   const { t } = useLanguage();
+  const version = useWorkspace(state => state.version);
   const today = new Date();
   const [view, setView] = useState(today);
   const year = view.getFullYear();
@@ -157,7 +159,7 @@ export default function CalendarPage() {
         <h1 className="font-serif font-semibold text-3xl sm:text-4xl tracking-tight">{t("calendar.title")}</h1>
         <p className="text-muted mt-2 text-sm">{t("calendar.hint")}</p>
       </header>
-      <Month key={year + "-" + month} year={year} month={month} today={today}
+      <Month key={year + "-" + month + "-" + version} year={year} month={month} today={today}
         move={step => setView(new Date(year, month + step, 1))} />
       <p className="text-xs text-muted">{t("tracker.confidentiality")}</p>
     </div>

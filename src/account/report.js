@@ -1,3 +1,5 @@
+import { calendarEntries } from "../store/calendar";
+import { browserData, journalKey } from "../store/workspace";
 import pdfMake from "pdfmake/build/pdfmake";
 import fonts from "pdfmake/build/vfs_fonts";
 import { labels as gardenLabels } from "../garden/labels";
@@ -21,16 +23,16 @@ async function pages(query) {
 }
 
 export async function createReport(user, local, locale, t) {
-  const history = local ? readHistory() : null;
-  if (history?.damaged) throw new Error("Unreadable history");
+  const guest = local ? browserData() : null;
   const { completion, answers } = useTestStore.getState();
-  const [records, events] = await Promise.all([
+  const [records, events, snapshots] = await Promise.all([
     pages(() => client.from("personal_records")
       .select("source_id,kind,value,note,tags,recorded_at", { count: "exact" }).eq("user_id", user.id)
       .order("recorded_at", { ascending: false }).order("kind").order("source_id")),
     pages(() => client.from("activity_events")
       .select("id,kind,recorded_at", { count: "exact" }).eq("user_id", user.id)
       .order("recorded_at", { ascending: false }).order("id")),
+    pages(() => client.from("personal_sync").select("payload").eq("user_id", user.id)),
   ]);
   const text = labels[locale];
   const garden = gardenLabels(locale);
@@ -62,16 +64,28 @@ export async function createReport(user, local, locale, t) {
   section(t("navbar.stressTest"), tests.map(row => line(date(row.recorded_at), row.value + "/40")));
   section(text.archive + " / " + text.journal, records.filter(row => row.kind === "mood")
     .map(row => journal(row.recorded_at, row.value, row.tags, row.note)));
-  if (history) {
-    if (completion && !tests.some(row => row.source_id === completion.source_id)) {
-      section(device + " / " + t("navbar.stressTest"), [
-        line(date(completion.recorded_at), answers.reduce((sum, value) => sum + value, 0) + "/40"),
-      ]);
-    }
+  if (local && completion && !tests.some(row => row.source_id === completion.source_id)) {
+    section(device + " / " + t("navbar.stressTest"), [
+      line(date(completion.recorded_at), answers.reduce((sum, value) => sum + value, 0) + "/40"),
+    ]);
+  }
+  for (const [source, payload] of [
+    [text.title, snapshots[0]?.payload],
+    [device, guest],
+  ]) {
+    if (!payload) continue;
+    const history = readHistory(payload[journalKey] ?? null);
+    if (history.damaged) throw new Error("Unreadable history");
+    section(source + " / " + t("calendar.title"), calendarEntries(payload).map(day => ({
+      stack: [
+        line(day.date.toLocaleDateString(locale, { dateStyle: "long" }), t("calendar." + day.mood)),
+        { text: day.note },
+      ],
+    })));
     const feeling = entry => garden("feel").split(",")[emotions.indexOf(entry.emotion)];
-    section(device + " / " + text.journal, history.entries.map(entry =>
+    section(source + " / " + text.journal, history.entries.map(entry =>
       journal(entry.date, entry.mood, entry.tagKeys, entry.rawNote, feeling(entry))));
-    section(device + " / " + garden("title"), history.entries.filter(entry => entry.plant)
+    section(source + " / " + garden("title"), history.entries.filter(entry => entry.plant)
       .map(entry => {
         const { created, species: flower, slot } = entry.plant;
         return { stack: [

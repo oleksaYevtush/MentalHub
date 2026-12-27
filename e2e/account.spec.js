@@ -63,6 +63,7 @@ test("optional account, private copies and local sign-out", async ({ page }) => 
         id, kind: event.kind, recorded_at: "2026-12-12T10:00:00Z",
       })).reverse() });
     }
+    if (url.pathname.endsWith("/personal_sync")) return route.fulfill({ json: [] });
     if (url.pathname.endsWith("/personal_records")) {
       if (request.method() === "POST") {
         records.push(request.postDataJSON());
@@ -175,4 +176,95 @@ test("optional account, private copies and local sign-out", async ({ page }) => 
   await page.getByText("Sign out").click();
   await expect(signIn).toBeVisible();
   await expect(save).toHaveCount(0);
+});
+
+test("private sync across two devices, conflict recovery and logout", async ({ page, browser }) => {
+  test.setTimeout(60000);
+  const user = { id: "7637e3cc-ff2a-4e29-a410-d2453fa47f35", email: "reader@example.org" };
+  const baseURL = "http://127.0.0.1:4174";
+  let row;
+  let offline = false;
+  const profile = tab => tab.getByRole("button", { name: "My space" });
+  async function connect(tab, include) {
+    await tab.route(endpoint + "/**", route => {
+      const request = route.request();
+      const url = new URL(request.url());
+      if (url.pathname.endsWith("/authorize"))
+        return route.fulfill({ status: 302, headers: { location: baseURL + "/?code=sample" } });
+      if (url.pathname.endsWith("/token")) return route.fulfill({ json: {
+        access_token: "fixture", refresh_token: "fixture", expires_in: 3600, token_type: "bearer", user,
+      } });
+      if (url.pathname.endsWith("/logout")) return route.fulfill({ status: 204 });
+      if (!url.pathname.endsWith("/personal_sync")) return route.fulfill({ json: [] });
+      if (request.method() === "POST") {
+        row = request.postDataJSON();
+        expect(row.user_id).toBe(user.id);
+        return route.fulfill({ status: 201 });
+      }
+      expect(url.searchParams.get("user_id")).toBe("eq." + user.id);
+      if (offline) return route.fulfill({ status: 403, json: { message: "Unavailable" } });
+      if (request.method() === "PATCH") {
+        expect(url.searchParams.get("revision")).toBe("eq." + row.revision);
+        row = { ...row, ...request.postDataJSON() };
+        return route.fulfill({ json: { revision: row.revision } });
+      }
+      return route.fulfill({ json: row ? [row] : [] });
+    });
+    await tab.goto("/?lang=en");
+    if (include) await tab.evaluate(() => {
+      const plant = { slot: 2, created: "2024-01-02", species: "rose" };
+      const entry = { id: "memory", date: plant.created, mood: 4, rawNote: "Rose memory", tagKeys: [], plant };
+      localStorage.setItem("mood-storage", JSON.stringify({ version: 1, state: { entries: [entry] } }));
+    });
+    await tab.getByRole("button", { name: "Sign in", exact: true }).click();
+    await tab.getByText("Continue with Google").click();
+    await profile(tab).click();
+    if (include) await tab.getByLabel(/Include browser records/).check();
+    await tab.getByText("Enable sync").click();
+    await expect(tab.getByText("Enable sync")).toHaveCount(0);
+    await tab.goto("/calendar?lang=en");
+    await expect(profile(tab)).toBeVisible();
+  }
+  async function save(tab, mood) {
+    await tab.locator('[aria-current="date"]').click();
+    await tab.getByRole("dialog").getByText(mood, { exact: true }).click();
+    await tab.getByRole("button", { name: "Save", exact: true }).click();
+  }
+  const second = await browser.newPage({ baseURL });
+  try {
+    await connect(page, true);
+    expect(row.payload["mood-storage"]).toContain("Rose memory");
+    offline = true;
+    await save(page, "Joy");
+    await profile(page).click();
+    await expect(page.getByText("Changes not yet synced")).toBeVisible();
+    await expect(page.getByRole("button", { name: "Download PDF" })).toBeDisabled();
+    await page.reload();
+    await expect(page.locator('[aria-current="date"]')).toHaveAccessibleName(/Joy/);
+    await profile(page).click();
+    await expect(page.getByText("Changes not yet synced")).toBeVisible();
+    offline = false;
+    await page.evaluate(() => window.dispatchEvent(new Event("online")));
+    await expect(page.getByText("Synced", { exact: true })).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect.poll(() => JSON.stringify(row.payload)).toContain("joy");
+    await connect(second, false);
+    await expect(second.locator('[aria-current="date"]')).toHaveAccessibleName(/Joy/);
+    await second.goto("/tracker?lang=en");
+    await expect(second.getByText("Rose memory", { exact: false }).first()).toBeVisible();
+    await second.goto("/calendar?lang=en");
+    await save(second, "Calm");
+    await expect.poll(() => JSON.stringify(row.payload)).toContain("calm");
+    await save(page, "Anger");
+    await profile(page).click();
+    await expect(page.getByText("Keep cloud version")).toBeVisible();
+    page.once("dialog", d => d.accept());
+    await page.getByText("Keep cloud version").click();
+    await expect(page.locator('[aria-current="date"]')).toHaveAccessibleName(/Calm/);
+    await page.getByText("Sign out").click();
+    await expect(page.locator('[aria-current="date"]')).not.toHaveAccessibleName(/Calm/);
+    await expect(page.getByRole("button", { name: "Sign in", exact: true })).toBeVisible();
+  } finally {
+    await second.close();
+  }
 });

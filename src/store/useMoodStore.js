@@ -1,8 +1,9 @@
+import { journalKey as key, readValue, writeValue } from "./workspace";
 import { emotions, species } from "../garden/model";
 import { create } from "zustand";
 
 const maxStorageBytes = 4 * 1024 * 1024;
-const key = "mood-storage";
+
 export const tagKeys = [
   "siren",
   "insomnia",
@@ -17,9 +18,9 @@ export const maxNoteLength = 4000;
 
 /** @typedef {import("../garden/model").Entry} Entry */
 /** @returns {{entries: Entry[], damaged?: boolean}} */
-export function readHistory() {
+export function readHistory(rawValue = undefined) {
   try {
-    const raw = localStorage.getItem(key);
+    const raw = rawValue === undefined ? readValue(key) : rawValue;
     if (raw === null) return { entries: [] };
     const stored = JSON.parse(raw);
     const rows = stored?.state?.entries;
@@ -91,9 +92,9 @@ const useMoodStore = create((set, get) => {
           set({ error: true });
           return false;
         }
-        localStorage.setItem(key, serialized);
+        writeValue(key, serialized);
       } else {
-        localStorage.removeItem(key);
+        writeValue(key, null);
       }
       set({ entries, damaged: false, error: false });
       return true;

@@ -1,13 +1,14 @@
+import { useWorkspace } from "../store/workspace";
 import { useRef, useState } from "react";
 import { useLanguage } from "../context/LanguageContext";
 import { useAccount } from "./client";
 import { labels } from "./labels";
 
 const copy = {
-  uk: ["Завантажити PDF", "Додати тест, щоденник і сад із цього браузера. Тут можуть бути записи інших людей.", "Файл містить приватні дані. Збережи його в безпечному місці."],
-  en: ["Download PDF", "Include test, journal and garden from this browser. This may include other people's entries.", "This file contains private data. Keep it somewhere safe."],
-  de: ["PDF herunterladen", "Test, Tagebuch und Garten aus diesem Browser hinzufügen. Sie können Einträge anderer Personen enthalten.", "Die Datei enthält private Daten. Bewahre sie sicher auf."],
-  pl: ["Pobierz PDF", "Dodaj test, dziennik i ogród z tej przeglądarki. Mogą zawierać wpisy innych osób.", "Plik zawiera prywatne dane. Przechowuj go w bezpiecznym miejscu."],
+  uk: ["Завантажити PDF", "Додати тест, календар, щоденник і сад із цього браузера. Тут можуть бути записи інших людей.", "Файл містить приватні дані. Збережи його в безпечному місці."],
+  en: ["Download PDF", "Include test, journal, calendar and garden from this browser. This may include other people's entries.", "This file contains private data. Keep it somewhere safe."],
+  de: ["PDF herunterladen", "Test, Kalender, Tagebuch und Garten aus diesem Browser hinzufügen. Sie können Einträge anderer Personen enthalten.", "Die Datei enthält private Daten. Bewahre sie sicher auf."],
+  pl: ["Pobierz PDF", "Dodaj test, kalendarz, dziennik i ogród z tej przeglądarki. Mogą zawierać wpisy innych osób.", "Plik zawiera prywatne dane. Przechowuj go w bezpiecznym miejscu."],
 };
 
 export default function Export({ user }) {
@@ -17,6 +18,7 @@ export default function Export({ user }) {
   const [status, setStatus] = useState("");
   const button = useRef(null);
   const busy = status === "busy";
+  const syncing = useWorkspace(state => state.owner === user.id && state.status !== "saved");
 
   async function download() {
     setStatus("busy");
@@ -41,7 +43,7 @@ export default function Export({ user }) {
         onChange={event => setLocal(event.target.checked)} />
       {option}
     </label>
-    <button ref={button} onClick={download} disabled={busy} aria-busy={busy}
+    <button ref={button} onClick={download} disabled={busy || syncing} aria-busy={busy}
       className="w-full rounded-xl border border-default bg-surface p-3 font-semibold disabled:opacity-50">
       {title}{busy && " …"}
     </button>
