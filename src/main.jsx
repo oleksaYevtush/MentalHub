@@ -9,6 +9,12 @@ import "./index.css";
 
 startSync();
 
+if (import.meta.env.PROD && "serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/sw.js").catch(() => {});
+  });
+}
+
 function Workspace() {
   const owner = useWorkspace(state => state.owner);
   return <App key={owner} />;
