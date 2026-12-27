@@ -122,6 +122,8 @@ test("small screens, settings and no unsolicited model download", async ({ page 
   expect(downloads).toEqual([]);
 });
 
+test.describe("worker failure", () => {
+test.use({ serviceWorkers: "block" });
 test("model failure leaves offline manual planting available", async ({ page, context }) => {
   await page.route("**/emotion.worker*.js", (route) => route.abort());
   await page.goto("/garden?lang=en");
@@ -136,4 +138,5 @@ test("model failure leaves offline manual planting available", async ({ page, co
   await panel.locator("select").last().selectOption("rose");
   await panel.getByText("Plant this memory").click();
   await expect(page.locator(".bloom")).toHaveAttribute("aria-label", "Rose");
+});
 });

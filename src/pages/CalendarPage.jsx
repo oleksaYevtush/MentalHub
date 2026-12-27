@@ -86,8 +86,8 @@ function Month({ year, month, move, today }) {
     }
   }
 
-  return <div className="grid md:grid-cols-[1fr_16rem] gap-5 items-start">
-    <section className={card}>
+  return <div className="grid min-w-0 md:grid-cols-[minmax(0,1fr)_16rem] gap-5 items-start">
+    <section className={card + " min-w-0"}>
       <div className="flex items-center justify-between mb-5">
         <button className={control} aria-label={t("calendar.prev")} onClick={() => move(-1)}>←</button>
         <h2 aria-live="polite" className="font-serif text-lg sm:text-2xl font-semibold first-letter:uppercase">
@@ -95,7 +95,7 @@ function Month({ year, month, move, today }) {
         </h2>
         <button className={control} aria-label={t("calendar.next")} onClick={() => move(1)}>→</button>
       </div>
-      <div className="grid grid-cols-7 gap-1 sm:gap-2 text-center text-sm">
+      <div className="grid grid-cols-[repeat(7,minmax(0,1fr))] gap-1 sm:gap-2 text-center text-sm">
         {Array.from({ length: 7 }, (_, i) => <span key={i} className="pb-2 text-xs text-muted font-mono uppercase">
           {new Date(2024, 0, 1 + i).toLocaleDateString(locale, { weekday: "short" })}
         </span>)}
