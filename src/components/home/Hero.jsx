@@ -1,3 +1,4 @@
+import Dawn from "./Dawn";
 import { scrollToSection } from "../common/SmoothScroll";
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -53,64 +54,53 @@ export default function Hero() {
   const activeConfig = CHECKIN_CONFIGS.find((c) => c.id === activeCheckinId) || CHECKIN_CONFIGS[0];
 
   return (
-    <section className="relative overflow-hidden pt-10 sm:pt-16 pb-14 sm:pb-20 px-4 sm:px-8 border-b border-periwinkle/30 ocean-ambient transition-colors duration-300">
-      <div className="max-w-6xl mx-auto relative z-10">
-        {/* Top Masthead Meta */}
-        <div className="flex flex-wrap items-center justify-between gap-3 pb-6 border-b border-periwinkle/30 mb-8 sm:mb-12 text-xs font-mono text-muted">
-          <div className="flex items-center gap-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-verbena ring-2 ring-phlox/50 animate-pulse" />
-            <span className="uppercase tracking-wider">{t("hero.masthead")}</span>
-          </div>
-          <div className="flex items-center gap-4">
-            <span className="hidden sm:inline">{t("common.anonymous")}</span>
-            <span className="font-semibold text-default">2022—2026</span>
-          </div>
-        </div>
-
-        {/* Main Editorial Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-          {/* Left Column: Manifesto & Narrative */}
-          <div className="lg:col-span-7">
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[3.2rem] font-serif font-semibold text-default leading-[1.18] tracking-tight mb-5">
+    <section className="pb-14 sm:pb-20 border-b border-periwinkle/30 ocean-ambient">
+      <div className="dawn-hero">
+        <div className="dawn-view">
+          <Dawn />
+          <div className="dawn-copy">
+            <div className="dawn-kicker font-mono text-muted uppercase tracking-widest">
+              <span aria-hidden="true" className="inline-block w-2 h-2 mr-2 rounded-full bg-verbena ring-2 ring-phlox/50" />
+              {t("hero.masthead")}
+            </div>
+            <h1 className="font-serif font-semibold tracking-tight">
               {t("hero.titleStart")}
-              <em className="font-serif italic font-normal text-transparent bg-clip-text bg-gradient-to-r from-atlantis via-periwinkle to-verbena dark:from-periwinkle dark:via-phlox dark:to-verbena underline decoration-periwinkle/50 underline-offset-6">
-                {t("hero.titleEm")}
-              </em>
+              <em className="font-normal text-atlantis dark:text-phlox">{t("hero.titleEm")}</em>
               {t("hero.titleEnd")}
             </h1>
-
-            <p className="text-base sm:text-lg text-muted leading-relaxed mb-6 font-sans max-w-xl">
-              {t("hero.subtitle")}
-            </p>
-
-            {/* Action Buttons */}
-            <div className="flex flex-wrap items-center gap-3 pt-2 mb-8">
-              <Button to="/test" size="lg" variant="primary">
-                {t("hero.buttons.test")}
-                <span className="text-xs opacity-75 font-mono ml-1">→</span>
-              </Button>
-              <Button to="/tracker" size="lg" variant="outline">
-                {t("hero.buttons.tracker")}
-              </Button>
-              <Button to={`/garden?lang=${locale}`} size="lg" variant="outline"
-                className="max-w-full !whitespace-normal text-center motion-safe:hover:-translate-y-0.5 focus-visible:ring-2">
-                <img src="/sprout.svg" width="20" height="20" alt="" />
-                {t("gardenCTA")}
-              </Button>
-              <Button to="/calendar" size="lg" variant="outline" className="max-w-full !whitespace-normal text-center">
-                {t("calendar.title")}
-              </Button>
-              <button
-                onClick={() => scrollTo("breathing-section")}
-                className="text-xs font-mono text-atlantis dark:text-phlox hover:underline underline-offset-4 px-2 py-2 cursor-pointer transition-colors"
-              >
-                {t("hero.buttons.breathingCta")}
-              </button>
-            </div>
-
-            {/* Micro-Grounding Bar */}
-            <div className="p-4 rounded-xl bg-surface/90 border border-periwinkle/40 shadow-xs backdrop-blur-xs">
-              <div className="flex items-center justify-between mb-2.5">
+            <p>{t("hero.subtitle")}</p>
+          </div>
+        </div>
+        <div className="dawn-actions rounded-2xl border border-periwinkle/40 shadow-sm">
+          <Button to="/test" size="lg" variant="primary">
+            {t("hero.buttons.test")}
+            <span className="text-xs opacity-75 font-mono ml-1">→</span>
+          </Button>
+          <Button to="/tracker" size="lg" variant="outline">
+            {t("hero.buttons.tracker")}
+          </Button>
+          <Button to={`/garden?lang=${locale}`} size="lg" variant="outline"
+            className="max-w-full !whitespace-normal text-center motion-safe:hover:-translate-y-0.5 focus-visible:ring-2">
+            <img src="/sprout.svg" width="20" height="20" alt="" />
+            {t("gardenCTA")}
+          </Button>
+          <Button to="/calendar" size="lg" variant="outline" className="max-w-full !whitespace-normal text-center">
+            {t("calendar.title")}
+          </Button>
+          <button
+            onClick={() => scrollTo("breathing-section")}
+            className="col-span-full justify-self-center text-sm font-medium text-atlantis dark:text-phlox py-2 hover:underline underline-offset-4"
+          >
+            {t("hero.buttons.breathingCta")}
+          </button>
+        </div>
+        <div className="mt-4 font-mono text-xs text-muted">{t("common.anonymous")} · 2022—2026</div>
+      </div>
+      <div className="max-w-6xl mx-auto px-4 sm:px-8">
+        <div className="grid gap-6 mt-8 lg:grid-cols-[2fr_3fr] items-start">
+          <div>
+            <div className="p-5 sm:p-6 rounded-2xl bg-surface/90 border border-periwinkle/40 shadow-xs backdrop-blur-xs">
+              <div className="flex items-center justify-between flex-wrap gap-2 mb-4">
                 <span className="text-[11px] font-mono uppercase text-muted tracking-wider flex items-center gap-1.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-verbena" />
                   {t("hero.grounding.title")}
@@ -121,10 +111,10 @@ export default function Hero() {
                   </span>
                 )}
               </div>
-              <div className="flex flex-wrap gap-2">
+              <div className="grid gap-3 [&>button]:min-h-12 [&>button]:text-sm">
                 <button
                   onClick={() => handleQuickGround(t("hero.grounding.feetMsg"))}
-                  className="text-xs px-3 py-1.5 rounded-lg bg-atlantis/10 hover:bg-atlantis/20 text-atlantis-dark dark:text-atlantis border border-atlantis/30 transition-all cursor-pointer font-medium"
+                  className="text-xs px-3 py-1.5 rounded-lg bg-atlantis/10 hover:bg-atlantis/20 text-atlantis-dark dark:text-periwinkle border border-atlantis/30 transition-all cursor-pointer font-medium"
                 >
                   {t("hero.grounding.feet")}
                 </button>
@@ -144,12 +134,11 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Right Column: "Дзеркало стану" Interactive Radar Widget */}
-          <div className="lg:col-span-5">
+          <div>
             <div className="bg-surface/95 rounded-2xl border border-periwinkle/40 p-6 shadow-sm relative backdrop-blur-xs">
-              <div className="flex items-center justify-between border-b border-periwinkle/30 pb-3 mb-4">
+              <div className="flex items-center justify-between flex-wrap gap-2 border-b border-periwinkle/30 pb-3 mb-4">
                 <span className="text-xs font-mono uppercase tracking-wider text-muted flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-atlantis animate-ping" />
+                  <span className="w-2 h-2 rounded-full bg-atlantis" />
                   {t("hero.mirror.title")}
                 </span>
                 <span className="text-[11px] font-mono text-atlantis dark:text-phlox font-semibold">
@@ -157,14 +146,15 @@ export default function Hero() {
                 </span>
               </div>
 
-              <div className="space-y-2.5 mb-5">
+              <div className="grid sm:grid-cols-2 gap-2.5 mb-5">
                 {CHECKIN_CONFIGS.map((item) => {
                   const isSelected = activeCheckinId === item.id;
                   return (
                     <button
                       key={item.id}
+                      aria-pressed={isSelected}
                       onClick={() => setActiveCheckinId(item.id)}
-                      className={`w-full text-left px-3.5 py-2.5 rounded-xl border transition-all duration-150 cursor-pointer flex items-center justify-between ${
+                      className={`w-full text-left px-3.5 py-2.5 rounded-xl border transition-all duration-150 cursor-pointer flex flex-wrap gap-2 items-center justify-between ${
                         isSelected
                           ? `${item.bgClass} shadow-xs font-semibold`
                           : "bg-surface border-periwinkle/20 text-muted hover:text-default hover:border-periwinkle/50"
@@ -199,7 +189,7 @@ export default function Hero() {
                   <p className="text-xs sm:text-sm text-default font-serif italic leading-relaxed">
                     «{t(`hero.mirror.checkins.${activeCheckinId}.anchor`)}»
                   </p>
-                  <div className="pt-1 flex items-center justify-between">
+                  <div className="pt-1 flex flex-wrap gap-2 items-center justify-between">
                     <button
                       onClick={() => scrollTo(activeConfig.sectionId)}
                       className="text-xs font-mono font-bold text-atlantis dark:text-phlox hover:underline flex items-center gap-1 cursor-pointer"

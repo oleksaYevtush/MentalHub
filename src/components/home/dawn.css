@@ -1,0 +1,159 @@
+.dawn-hero {
+  --space: clamp(18rem, 42svh, 32rem);
+  --sky-opacity: 0.1;
+  color: var(--color-text);
+  isolation: isolate;
+  overflow: hidden;
+  text-align: center;
+}
+
+.dark .dawn-hero {
+  --sky-opacity: 0.6;
+}
+
+.dawn-view {
+  position: relative;
+  padding: clamp(2rem, 5svh, 5rem) 1.25rem calc(var(--space) + 1.25rem);
+}
+
+/* Keep the horizon below the copy even when translations wrap. */
+.dawn-landscape {
+  position: absolute;
+  z-index: -2;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 0;
+  width: max(100%, var(--space) * 4);
+  height: calc(var(--space) * 2);
+  background: url("./dawn.webp") center / 100% 100% no-repeat;
+  mask-image: linear-gradient(transparent, rgb(0 0 0 / var(--sky-opacity)) 38%, #000 55%, #000 84%, transparent);
+}
+
+.dawn-sun, .dawn-mist, .dawn-stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.dawn-sun {
+  background: radial-gradient(ellipse 23% 11% at 50% 53%, #ffcf885e, transparent);
+}
+
+.dawn-mist {
+  background: radial-gradient(ellipse 24% 7% at 21% 65%, #c2dbff63, transparent),
+    radial-gradient(ellipse 20% 6% at 78% 71%, #ffdeeb54, transparent);
+}
+
+.dawn-stars i {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  box-shadow: 0 0 6px 1px var(--color-periwinkle);
+}
+
+.dawn-stars i:nth-child(3n) {
+  width: 3px;
+  height: 3px;
+  background: var(--color-phlox);
+  box-shadow: 0 0 10px 2px var(--color-phlox);
+}
+
+.dawn-toggle {
+  position: absolute;
+  right: clamp(1rem, 4vw, 5rem);
+  bottom: 12%;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: .75rem;
+  border: 1px solid var(--color-card-border);
+  background: var(--color-surface);
+}
+
+.dawn-toggle:hover { background: var(--color-surface-subtle); }
+
+.dawn-copy {
+  position: relative;
+}
+
+.dawn-copy::before {
+  content: "";
+  position: absolute;
+  inset: 15% -6rem -2.5rem;
+  z-index: -1;
+  background: radial-gradient(ellipse 50% 35% at 50% 65%, var(--color-bg), transparent);
+}
+
+.dawn-kicker { font-size: .75rem; }
+
+.dawn-copy h1 {
+  max-width: 16em;
+  margin: 1.25rem auto;
+  font-size: clamp(2rem, 4.4vw, 3.85rem);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.dawn-copy p {
+  max-width: 41rem;
+  margin: auto;
+  line-height: 1.55;
+  text-wrap: balance;
+  font-size: clamp(1rem, 1.25vw, 1.15rem);
+  text-shadow: 0 1px 5px var(--color-bg);
+}
+
+.dawn-actions {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: .75rem;
+  width: min(68rem, 100% - 2rem);
+  margin: max(-5rem, -9svh) auto 0;
+  padding: 1rem 1rem .5rem;
+  background: color-mix(in srgb, var(--color-surface) 90%, transparent);
+  backdrop-filter: blur(16px);
+}
+
+.dawn-hero .dawn-actions a {
+  padding-inline: .6rem;
+  white-space: normal;
+}
+
+@media (max-width: 980px) {
+  .dawn-actions { grid-template-columns: repeat(2, 1fr); max-width: 36rem; margin-top: -2.75rem; }
+  .dawn-hero { --space: clamp(15rem, 36svh, 24rem); }
+}
+@media (max-width: 540px) {
+  .dawn-view { padding-top: 2.25rem; }
+  .dawn-copy h1 { margin-block: 1rem; }
+  .dawn-kicker { font-size: .65rem; }
+  .dawn-actions { gap: .4rem; padding: .55rem; }
+  .dawn-hero .dawn-actions a { font-size: .875rem; padding: .6rem .35rem; gap: .25rem; }
+  .dawn-actions img, .dawn-actions a span { display: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dawn-current { animation: dawn-flow 8s linear infinite; }
+  .dawn-stars i { animation: dawn-rise linear infinite; }
+  .dawn-sun { animation: dawn-glow 6s ease-in-out infinite alternate; }
+  .dawn-mist { animation: dawn-drift 17s ease-in-out infinite alternate; }
+  .dawn-view [data-paused="true"] * { animation-play-state: paused; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dawn-toggle { display: none; }
+}
+.dawn-current:nth-child(2) { --flow-distance: -210; }
+@keyframes dawn-flow { to { stroke-dashoffset: var(--flow-distance, -123); } }
+@keyframes dawn-glow { to { opacity: .15; } }
+@keyframes dawn-drift { from { transform: translateX(-6%); } to { transform: translateX(6%); } }
+@keyframes dawn-rise {
+  0%, 100% { opacity: 0; }
+  40% { opacity: .95; }
+  75% { opacity: .38; }
+  100% { transform: translate(28px, -84px); }
+}

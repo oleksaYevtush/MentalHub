@@ -57,6 +57,8 @@ export const translations = {
     },
     hero: {
       masthead: "Простір взаємопідтримки під час війни",
+      pauseScene: "Призупинити анімацію",
+      resumeScene: "Відновити анімацію",
       titleStart: "Ти не зобов'язаний бути ",
       titleEm: "незламним",
       titleEnd: " щомиті.",
@@ -462,6 +464,8 @@ export const translations = {
     },
     hero: {
       masthead: "Mutual support space during wartime",
+      pauseScene: "Pause background animation",
+      resumeScene: "Resume background animation",
       titleStart: "You don't have to be ",
       titleEm: "resilient",
       titleEnd: " every single moment.",
@@ -867,6 +871,8 @@ export const translations = {
     },
     hero: {
       masthead: "Raum für gegenseitige Unterstützung im Krieg",
+      pauseScene: "Hintergrundanimation pausieren",
+      resumeScene: "Hintergrundanimation fortsetzen",
       titleStart: "Du musst nicht jede Sekunde ",
       titleEm: "unbezwingbar",
       titleEnd: " sein.",
@@ -1272,6 +1278,8 @@ export const translations = {
     },
     hero: {
       masthead: "Przestrzeń wzajemnego wsparcia w czasie wojny",
+      pauseScene: "Wstrzymaj animację",
+      resumeScene: "Wznów animację",
       titleStart: "Nie musisz być ",
       titleEm: "niezłomny/a",
       titleEnd: " w każdej sekundzie.",
