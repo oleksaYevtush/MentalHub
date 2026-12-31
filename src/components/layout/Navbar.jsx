@@ -81,7 +81,7 @@ export default function Navbar() {
 
           {/* Language Switcher */}
           <div
-            className={`${client ? "hidden sm:flex" : "flex"} items-center bg-surfaceSubtle p-0.5 rounded-lg border border-default`}
+            className="hidden sm:flex items-center bg-surfaceSubtle p-0.5 rounded-lg border border-default"
             role="group"
             aria-label="Language"
           >

@@ -221,7 +221,8 @@ test("private sync across two devices, conflict recovery and logout", async ({ p
     await profile(tab).click();
     if (include) await tab.getByLabel(/Include browser records/).check();
     await tab.getByText("Enable sync").click();
-    await expect(tab.getByText("Enable sync")).toHaveCount(0);
+    // The button also loses its label while the initial sync is still in flight.
+    await tab.waitForFunction(id => localStorage.getItem("mentalhub.sync." + id) !== null, user.id);
     await tab.goto("/calendar?lang=en");
     await expect(profile(tab)).toBeVisible();
   }
